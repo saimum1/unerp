@@ -1,0 +1,139 @@
+<div class="report-container">
+    <div class="action-buttons">
+        <button (click)="printPDF()" class="btn btn-primary">Print Report</button>
+    </div>
+
+    <div class="pdf-content" id="pdf-content" style="position: relative; width: 100%; height: 100%;margin-top: 4%;padding: 2rem;">
+          <div class="logo" style="position: absolute; top: 0%; left: 2%;">
+                <img src="assets/images/unifillgrouplogo.png" alt="UNIFILL GROUP" style="width: 5rem; " />
+            </div> 
+        <div class="header" style="padding-top: 2rem;">
+          
+            <div class="title-section" >
+                <h1>AMAN KNITTINGS LTD.</h1>
+                <h2>Machine Breakdown Sheet & Spare Parts Requisition</h2>
+            </div>
+        </div>
+
+        <div class="section-header">Basic Information</div>
+        <table class="info-table">
+            <tr>
+                <td class="label">Machine Brand</td>
+                <td class="value">STOLL FG</td>
+                <td class="label">Repair Start time</td>
+                <td class="value">9/18/2025 8:38:44 PM</td>
+            </tr>
+            <tr>
+                <td class="label">Machine Model</td>
+                <td class="value">CMS 502 HP</td>
+                <td class="label">Technician</td>
+                <td class="value"></td>
+            </tr>
+            <tr>
+                <td class="label">Gauge</td>
+                <td class="value">7.2</td>
+                <td class="label">Technician Incharge</td>
+                <td class="value">Mr.Rahat</td>
+            </tr>
+            <tr>
+                <td class="label">M/C Serial No.</td>
+                <td class="value">02067</td>
+                <td class="label">Operator</td>
+                <td class="value">Example</td>
+            </tr>
+            <tr>
+                <td class="label">Factory Serial No.</td>
+                <td class="value">15</td>
+                <td class="label">Machine BD. No</td>
+                <td class="value">15c0daa8</td>
+            </tr>
+            <tr>
+                <td class="label">Unit Name</td>
+                <td class="value">AWWL</td>
+                <td class="label">Tech Occ. No</td>
+                <td class="value"></td>
+            </tr>
+            <tr>
+                <td class="label">Time of Occurrence</td>
+                <td class="value">9/18/2025 8:35:50 PM</td>
+                <td class="label">Zone</td>
+                <td class="value">H</td>
+            </tr>
+            <tr>
+                <td class="label">Time of Requisition Submit</td>
+                <td class="value">9/18/2025 8:36:51 PM</td>
+                <td class="label">Shift</td>
+                <td class="value">Day</td>
+            </tr>
+        </table>
+
+        <div class="section-header">Problem Description</div>
+        <table class="problem-table">
+            <tr>
+                <td class="label" rowspan="4">Spare Parts & Problem</td>
+                <td class="label" colspan="2">Spare Parts</td>
+            </tr>
+            <tr>
+                <td class="label">Available Inhouse</td>
+                <td class="value">Yes</td>
+            </tr>
+            <tr>
+                <td class="label">Repair Outside</td>
+                <td class="value">No</td>
+            </tr>
+            <tr>
+                <td class="label">Need to Purchase New</td>
+                <td class="value">No</td>
+            </tr>
+            <tr>
+                <td class="value">Example</td>
+                <td class="label">Requisition No.</td>
+                <td class="value">7daad08a</td>
+            </tr>
+            <tr>
+                <td class="label">Require Spare Parts Name & Quantity</td>
+                <td class="label">Date Handover to Purchase Dept</td>
+                <td class="value"></td>
+            </tr>
+            <tr>
+                <td class="value">Electromagnet Yearn Career</td>
+                <td class="label">Date to be Inhouse /Mc No</td>
+                <td class="value"></td>
+            </tr>
+            <tr>
+                <td class="value">1</td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="label">Reason /Root cause of Damage</td>
+                <td class="value" colspan="2">Ex</td>
+            </tr>
+        </table>
+
+        <div class="section-header">Store Requisition Approval</div>
+    
+        <table class="approval-table">
+            <tr>
+                <td class="label" colspan="2" >
+                    <span style="display: flex;justify-content: center;">
+ Approval by specific accessed user through application
+                    </span>
+                   </td>
+              
+            </tr>
+            <tr>
+             
+                <td class="label">Unit Production Head</td>
+                <td class="value status-approved">Approved</td>
+            </tr>
+            <tr>
+                <td class="label">Technician Manager</td>
+                <td class="value status-approved">Approved</td>
+            </tr>
+            <tr>
+                <td class="label">Technical DGM</td>
+                <td class="value status-approved">Approved</td>
+            </tr>
+        </table>
+    </div>
+</div>

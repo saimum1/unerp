@@ -1,0 +1,347 @@
+using garmentsiq.DapperConnection;
+using garmentsiq.IdentityModels;
+using Microsoft.Extensions.Logging;
+using System.Threading.Tasks;
+
+namespace garmentsiq.IdentityServices
+{
+    public class UserRegistrationService
+    {
+        private readonly DapperService _dapper;
+        private readonly IdentityPasswordService _passwordService;
+        private readonly ILogger<UserRegistrationService> _logger;
+        private readonly IMailService _mailService;
+
+        public UserRegistrationService(
+            DapperService dapper,
+            IdentityPasswordService passwordService,
+            ILogger<UserRegistrationService> logger,
+            IMailService mailService
+            )
+        {
+            _dapper = dapper;
+            _passwordService = passwordService;
+            _logger = logger;
+            _mailService = mailService;
+        }
+
+        public async Task<bool> RegisterUserAsync(UserRegisterDto dto)
+        {
+            try
+            {
+                // Hash the password using Identity
+                var hashedPassword = _passwordService.HashPassword(dto.Password);
+
+                string sql = @"
+                    INSERT INTO userinfo
+                    (UserCode, Email, PasswordHash, FullName, PhotoUrl, PermissionGroupId, IsActive, CreatedAt,RoleId , ZoneId, UnitId)
+                    VALUES
+                    (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId);";
+
+                var result = await _dapper.ExecuteAsync(sql, 
+                    Data.DatabaseConnectionName.Accessify,
+                    new
+                    {
+                        dto.UserCode,
+                        dto.Email,
+                        PasswordHash = hashedPassword,
+                        dto.FullName,
+                        dto.PhotoUrl,
+                        dto.PermissionGroupId,
+                        dto.RoleId,
+                        dto.ZoneId,
+                        dto.UnitId
+                    });
+
+                if (result > 0)
+                {
+                    _logger.LogInformation("User {Email} registered successfully.", dto.Email);
+
+                    if(dto.SendMail == true)
+                    {
+                    
+                    try
+                    {
+                        string frontendDomain = dto.ClientDomain ?? "domain not provided"; 
+
+                        string emailBody = $@"
+                            <p>Hello {dto.FullName},</p>
+                            <p>Your user account has been created on <b>{frontendDomain}</b>.</p>
+                            <p><b>Temporary Password:</b> {dto.Password}</p>
+                            <p>Please login and change your password immediately.</p>
+                            <br/>
+                            <p>ERP Team</p>";
+
+                        await _mailService.SendEmailAsync(
+                            dto.Email,
+                            "ERP Account Created",
+                            emailBody
+                        );
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "User created but email not sent to {Email}", dto.Email);
+                    }
+                      
+                    }
+                }
+ 
+
+                return result > 0;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error registering user {UserCode}", dto.UserCode);
+                return false;
+            }
+        }
+
+
+
+
+
+
+
+
+      public async Task<IEnumerable<UserListDto>> GetListOfUser()
+            {
+                try
+                {
+                    string sql = @" SELECT 
+                        Id, 
+                        UserCode, 
+                        Email, 
+                        FullName, 
+                        PhotoUrl, 
+                        PermissionGroupId , RoleId ,isActive, ZoneId, UnitId
+                    FROM userinfo"; 
+
+                    var result = await _dapper.QueryAsync<UserListDto>(
+                        sql,
+                        Data.DatabaseConnectionName.Maintenance,
+                        null
+                    );  
+
+                    return result;
+                } 
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error fetching users");
+                    return Enumerable.Empty<UserListDto>();
+                }
+            }
+      
+
+
+    //    public async Task<bool> DeleteUserByCodeAsync(string userCode)
+    //     {
+    //         if (string.IsNullOrWhiteSpace(userCode))
+    //         {
+    //             _logger.LogWarning("DeleteUserByCodeAsync called with an empty userCode.");
+    //             return false;
+    //         }
+
+    //         try
+    //         {
+    //             string sql = @"
+    //                 update userinfo set IsActive = 0 
+    //                 WHERE Id = @UserCode";
+
+    //             var rowsAffected = await _dapper.ExecuteAsync(
+    //                 sql, 
+    //                 Data.DatabaseConnectionName.Accessify, 
+    //                 new { UserCode = userCode });
+
+    //             return rowsAffected > 0;
+    //         }
+    //         catch (Exception ex)
+    //         {
+    //             _logger.LogError(ex, "An error occurred while attempting to delete user with UserCode: {UserCode}", userCode);
+    //             return false;
+    //         }
+    //     }
+
+
+
+
+        public async Task<bool> DeleteUserByCodeAsync(string userCode)
+        {
+            if (string.IsNullOrWhiteSpace(userCode))
+            {
+                _logger.LogWarning("DeleteUserByCodeAsync called with an empty userCode.");
+                return false;
+            }
+ 
+            try
+            {
+                const string sql = @"
+                    UPDATE userinfo
+                    SET IsActive = CASE 
+                                    WHEN IsActive = 1 THEN 0 
+                                    ELSE 1 
+                                END
+                    WHERE Id = @UserCode;
+                ";
+
+                var rowsAffected = await _dapper.ExecuteAsync(
+                    sql,
+                    Data.DatabaseConnectionName.Maintenance,
+                    new { UserCode = userCode }
+                );
+
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                    "Error toggling active state for UserCode: {UserCode}",
+                    userCode);
+                return false;
+            }
+        }
+
+
+
+ 
+
+
+
+
+
+        // public async Task<bool> UpdateUserAsync(UserEditDto dto)
+        // {
+        //     if (string.IsNullOrWhiteSpace(dto.UserCode))
+        //     {
+        //         _logger.LogWarning("UpdateUserAsync called with an empty UserCode. ",dto);
+        //         return false;
+        //     }
+ 
+        //     try
+        //     {
+        //         string sql = @"
+        //             UPDATE userinfo
+        //             SET 
+        //                 UserCode = ISNULL(@UserCode, UserCode),
+        //                 Email = ISNULL(@Email, Email),
+        //                 FullName = ISNULL(@FullName, FullName),
+        //                 PhotoUrl = ISNULL(@PhotoUrl, PhotoUrl),
+        //                 PermissionGroupId = ISNULL(@PermissionGroupId, PermissionGroupId),
+        //                 UpdatedAt = GETDATE(),
+        //                 RoleId = ISNULL(@RoleId, RoleId)
+        //             WHERE Id = @Id";
+
+        //         var rowsAffected = await _dapper.ExecuteAsync(
+        //             sql,
+        //             Data.DatabaseConnectionName.Accessify, 
+        //             new
+        //             {
+        //                 dto.Id,
+        //                 dto.UserCode,
+        //                 dto.Email,
+        //                 dto.FullName,
+        //                 dto.PhotoUrl,
+        //                 dto.PermissionGroupId,
+        //                 dto.RoleId
+        //             });
+
+        //         return rowsAffected > 0;
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         _logger.LogError(ex, "Error updating user {UserCode}", dto.UserCode);
+        //         return false;
+        //     }
+        // }
+            
+
+public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dto)
+{
+    if (string.IsNullOrWhiteSpace(dto.UserCode))
+    {
+        _logger.LogWarning("UpdateUserAsync called with an empty UserCode.", dto);
+        return (false, "UserCode cannot be empty.");
+    }
+
+    try
+    {
+        // 1️⃣ Check if UserCode already exists for another user
+        string checkUserCodeSql = @"
+            SELECT COUNT(1) 
+            FROM userinfo 
+            WHERE UserCode = @UserCode AND Id <> @Id";
+
+        var userCodeExists = await _dapper.QueryFirstOrDefaultAsync<int>(
+            checkUserCodeSql,
+            Data.DatabaseConnectionName.Maintenance,
+            new { dto.UserCode, dto.Id }
+        );
+
+        if (userCodeExists > 0)
+        {
+            return (false, $"UserCode '{dto.UserCode}' is already taken.");
+        }
+
+        // 2️⃣ Check if Email already exists for another user
+        string checkEmailSql = @"
+            SELECT COUNT(1) 
+            FROM userinfo 
+            WHERE Email = @Email AND Id <> @Id";
+
+        var emailExists = await _dapper.QueryFirstOrDefaultAsync<int>(
+            checkEmailSql,
+            Data.DatabaseConnectionName.Maintenance,
+            new { dto.Email, dto.Id }
+        );
+
+        if (emailExists > 0)
+        {
+            return (false, $"Email '{dto.Email}' is already taken.");
+        }
+
+        // 3️⃣ Perform the update
+        string sql = @"
+            UPDATE userinfo
+            SET 
+                UserCode = ISNULL(@UserCode, UserCode),
+                Email = ISNULL(@Email, Email),
+                FullName = ISNULL(@FullName, FullName),
+                PhotoUrl = ISNULL(@PhotoUrl, PhotoUrl),
+                PermissionGroupId = ISNULL(@PermissionGroupId, PermissionGroupId),
+                UpdatedAt = GETDATE(),
+                RoleId = @RoleId,
+                ZoneId = @ZoneId,
+                UnitId = @UnitId
+            WHERE Id = @Id";
+
+        var rowsAffected = await _dapper.ExecuteAsync(
+            sql,
+            Data.DatabaseConnectionName.Maintenance, 
+            new
+            {
+                dto.Id,
+                dto.UserCode,
+                dto.Email,
+                dto.FullName,
+                dto.PhotoUrl,
+                dto.PermissionGroupId,
+                dto.RoleId ,
+                dto.ZoneId,
+                dto.UnitId
+            });
+
+        if (rowsAffected == 0)
+            return (false, $"User '{dto.UserCode}' not found or could not be updated.");
+
+        return (true, $"User '{dto.UserCode}' updated successfully.");
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error updating user {UserCode}", dto.UserCode);
+        return (false, "An unexpected error occurred while updating the user.");
+    }
+}
+ 
+ 
+ 
+    }
+}

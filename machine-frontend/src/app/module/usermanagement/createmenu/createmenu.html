@@ -1,0 +1,64 @@
+<div class="register-container">
+
+
+  <div class="card register-card">
+    <div class="register-grid">
+
+      <!-- Project Name -->
+      <div class="field" >
+        <label>Project Name <span class="text-red-500">*</span></label>
+
+        <input
+          type="text"
+          pInputText
+          class="w-full"
+          name="projectName"
+          [(ngModel)]="project.name"
+          required
+          #projectName="ngModel"
+          [ngClass]="{ 'ng-invalid ng-dirty': projectName.invalid && projectName.touched }"
+        />
+
+        <small *ngIf="projectName.invalid && projectName.touched" class="p-error">
+          Project Name is required
+        </small>
+      </div>
+
+
+      <!-- Project Description -->
+      <div class="field">
+        <label>Project Description</label>
+        <input type="text" pInputText [(ngModel)]="project.description" placeholder="Optional" />
+      </div>
+
+      <!-- Menus -->
+      <div class="field mt-5 bg-blue-100 shadow-md p-4" *ngFor="let menu of project.menus; let i = index" >
+        <label>Menu Name *</label>
+        <input type="text" pInputText placeholder="Menu Name" [(ngModel)]="menu.name" />
+
+        <label>Permission Key *</label>
+        <input type="text" pInputText placeholder="Permission Key" [(ngModel)]="menu.permissionKey" />
+
+        <label>Function Permission Key *</label>
+        <input type="text" pInputText placeholder="Function Permission Key" [(ngModel)]="menu.functionPermissionKeys" />
+
+        <button pButton type="button" icon="pi pi-trash" class="p-button-danger mt-2" (click)="removeMenu(i)"></button>
+      </div>
+
+      <button pButton type="button" label="Add Menu" icon="pi pi-plus" class="p-button-secondary mt-2" (click)="addMenu()"></button>
+
+      <!-- Submit Button -->
+      <button
+      *ngIf="userStore.hasFunctionPermission('createmenu')"
+
+        pButton
+        type="button"
+        label="{{ updateMode ? 'Update' : 'Create' }} Project"
+        class="p-button-success submit-btn mt-4"
+        (click)="submitProject()"
+        [loading]="showLoader">
+      </button>
+
+    </div>
+  </div>
+</div>

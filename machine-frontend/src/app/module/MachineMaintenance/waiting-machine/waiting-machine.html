@@ -1,0 +1,63 @@
+<div class="waiting-list-container">
+  <p-toast></p-toast>
+
+  <div class="machine-grid">
+    <div 
+      class="machine-card"
+      *ngFor="let item of machines"
+      (click)="openDetails(item)"
+    >
+      <div class="machine-info">
+        <div class="machine-name">{{ item.machineCode || item.machineId || 'Unknown Machine' }}</div>
+
+        <div>
+          <span class="machine-label">Zone:</span>
+          <span class="machine-value">{{ item.zoneName || item.zoneId }}</span>
+        </div>
+
+        <div>
+          <span class="machine-label">Incident Time:</span>
+          <span class="machine-value">{{ item.issueDate | date:'dd-MMM-yyyy HH:mm' }}</span>
+        </div>
+
+        <div>
+          <span class="machine-label">Operator:</span>
+          <span class="machine-value">{{ item.operatorName || item.operatorId }}</span>
+        </div>
+
+        <div>
+          <span class="machine-label">Status:</span>
+          <span class="machine-value status-badge">{{ item.status }}</span>
+        </div>
+
+        <div>
+          <span class="machine-label">Assigned Time:</span>
+          <span class="machine-value">{{ item.assignDate | date:'dd-MMM-yyyy HH:mm' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Dialog -->
+<p-dialog
+  header="Machine Details"
+  [(visible)]="showDetails"
+  [modal]="true"
+  [style]="{ width: '40vw' }"
+  [breakpoints]="{ '960px': '95vw' }"
+  [draggable]="false"
+  [resizable]="false"
+  (onHide)="closeDialog()"
+>
+<app-machine-details
+  *ngIf="selectedMachine"
+  [item]="selectedMachine"
+   pageType="waiting"
+  (saved)="onFormSaved()">
+</app-machine-details>
+
+</p-dialog>
+
+
+
+</div>

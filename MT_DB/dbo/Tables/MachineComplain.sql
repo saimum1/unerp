@@ -1,0 +1,26 @@
+﻿CREATE TABLE [dbo].[MachineComplain] (
+    [CompId]                 INT              IDENTITY (1, 1) NOT NULL,
+    [IssueDate]              DATETIME         NULL,
+    [ZoneId]                 INT              NULL,
+    [MachineID]              INT              NULL,
+    [OperatorId]             INT              NULL,
+    [Shift]                  VARCHAR (10)     NULL,
+    [IssueType]              VARCHAR (20)     NULL,
+    [IssueDescription]       VARCHAR (500)    NULL,
+    [Status]                 VARCHAR (10)     CONSTRAINT [DF_MachineComplain_Status] DEFAULT ('Waiting') NULL,
+    [TechResponsId]          INT              NULL,
+    [TechInChargeId]         INT              NULL,
+    [RepairStartTime]        DATETIME         NULL,
+    [RepairEndTime]          DATETIME         NULL,
+    [TotalDownTime]          TIME (7)         NULL,
+    [RepairRemarks]          VARCHAR (500)    NULL,
+    [IsActive]               BIT              CONSTRAINT [DF_BreakdownLog_IsActive] DEFAULT ((1)) NOT NULL,
+    [CrDt]                   DATETIME         NOT NULL,
+    [CrBy]                   UNIQUEIDENTIFIER NOT NULL,
+    [EditDt]                 DATETIME         NULL,
+    [EditBy]                 UNIQUEIDENTIFIER NULL,
+    [TechAssignedId]         INT              NULL,
+    [TechResponsePunchOutId] INT              NULL,
+    CONSTRAINT [PK__Breakdow__5E5499A81A62D186] PRIMARY KEY CLUSTERED ([CompId] ASC)
+);
+

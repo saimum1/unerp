@@ -1,0 +1,71 @@
+<div class="waiting-list-container">
+  <p-toast></p-toast>
+
+  <div class="machine-grid">
+    <div 
+      class="machine-card"
+      *ngFor="let item of machines"
+      (click)="openDetails(item)"
+    >
+      <div class="machine-info">
+        <!-- Machine Name / Code -->
+        <div class="machine-name"> {{ item.machineCode || item.machineId || 'Unknown Machine' }}</div>
+
+        <!-- Zone -->
+        <div>
+          <span class="machine-label">Zone:</span>
+          <span class="machine-value"> {{ item.zoneName || item.zoneId }}</span>
+        </div>
+
+        <!-- Incident / Assigned Time -->
+        <div>
+          <span class="machine-label">Incident Time:</span>
+          <span class="machine-value"> {{ item.issueDate | date:'dd-MMM-yyyy HH:mm' }}</span>
+        </div>
+
+        <!-- Repair Start Time -->
+        <div>
+          <span class="machine-label">Repair Start:</span>
+          <span class="machine-value"> {{ item.repairStartTime | date:'dd-MMM-yyyy HH:mm' }}</span>
+        </div>
+
+        <!-- Technician / Operator -->
+        <div>
+          <span class="machine-label">Technician:</span>
+          <span class="machine-value"> {{ item.techAssignedName || 'N/A' }}</span>
+        </div>
+        <div>
+          <span class="machine-label">Operator:</span>
+          <span class="machine-value"> {{ item.operatorName || item.operatorId || 'N/A' }}</span>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <span class="machine-label">Status:</span>
+          <span class="machine-value status-badge">{{ item.status }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Machine Details Dialog -->
+  <p-dialog
+    header="Machine Details"
+    [(visible)]="showDetails"
+    [modal]="true"
+    [style]="{ width: '90vw' }"
+    [breakpoints]="{ '960px': '95vw' }"
+    [draggable]="false"
+    [resizable]="false"
+    (onHide)="closeDialog()"
+  >
+    <app-machine-details
+      *ngIf="selectedMachine"
+      [item]="selectedMachine"
+      pageType="inprogress"
+      (refresh)="onFormSaved()"
+      (saved)="onFormSaved()"
+    >
+    </app-machine-details>
+  </p-dialog>
+</div>

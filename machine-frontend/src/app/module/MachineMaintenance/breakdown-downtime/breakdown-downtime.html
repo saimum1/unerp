@@ -1,0 +1,173 @@
+<!-- <div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th (click)="sort('unitName')">Unit Name</th>
+        <th (click)="sort('totalDowntime')">Total Downtime</th>
+        <th (click)="sort('zone')">Zone</th>
+        <th (click)="sort('machineId')">Machine ID</th>
+        <th (click)="sort('mcBrand')">M/C Brand</th>
+        <th (click)="sort('mcModel')">M/C Model</th>
+        <th (click)="sort('gg')">GG</th>
+        <th (click)="sort('factorySerial')">Fac. Serial</th>
+        <th (click)="sort('shift')">Shift</th>
+        <th (click)="sort('operatorName')">Operator Name</th>
+        <th (click)="sort('issueType')">Issue Type</th>
+        <th (click)="sort('issueDescription')">Issue Description</th>
+        <th (click)="sort('status')">Status</th>
+        <th (click)="sort('occurrenceStartTime')">Occurrence Start Time</th>
+        <th (click)="sort('issueRaisedTime')">Issue Raised Time</th>
+        <th (click)="sort('technicianName')">Technician Name</th>
+        <th (click)="sort('technicianId')">Technician ID</th>
+        <th (click)="sort('repairStartTime')">Repair Start Time</th>
+        <th (click)="sort('fixedBy')">Fixed By</th>
+        <th (click)="sort('repairEndTime')">Repair End Time</th>
+        <th (click)="sort('sparePartsUsed')">Spare Parts Used</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of records">
+        <td>{{ r.unitName }}</td>
+        <td>{{ r.totalDowntime }}</td>
+        <td>{{ r.zone }}</td>
+        <td>{{ r.machineId }}</td>
+        <td>{{ r.mcBrand }}</td>
+        <td>{{ r.mcModel }}</td>
+        <td>{{ r.gg }}</td>
+        <td>{{ r.factorySerial }}</td>
+        <td>{{ r.shift }}</td>
+        <td>{{ r.operatorName }}</td>
+        <td>{{ r.issueType }}</td>
+        <td>{{ r.issueDescription }}</td>
+        <td>{{ r.status }}</td>
+        <td>{{ r.occurrenceStartTime }}</td>
+        <td>{{ r.issueRaisedTime }}</td>
+        <td>{{ r.technicianName }}</td>
+        <td>{{ r.technicianId }}</td>
+        <td>{{ r.repairStartTime }}</td>
+        <td>{{ r.fixedBy }}</td>
+        <td>{{ r.repairEndTime }}</td>
+        <td>{{ r.sparePartsUsed }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th (click)="sort('unitName')">
+          Unit Name <span [ngClass]="isSorted('unitName')"></span>
+        </th>
+
+        <th (click)="sort('totalDowntime')">
+          Total Downtime <span [ngClass]="isSorted('totalDowntime')"></span>
+        </th>
+
+        <th (click)="sort('zone')">
+          Zone <span [ngClass]="isSorted('zone')"></span>
+        </th>
+
+        <th (click)="sort('machineId')">
+          Machine ID <span [ngClass]="isSorted('machineId')"></span>
+        </th>
+
+        <th (click)="sort('mcBrand')">
+          M/C Brand <span [ngClass]="isSorted('mcBrand')"></span>
+        </th>
+
+        <th (click)="sort('mcModel')">
+          M/C Model <span [ngClass]="isSorted('mcModel')"></span>
+        </th>
+
+        <th (click)="sort('gg')">
+          GG <span [ngClass]="isSorted('gg')"></span>
+        </th>
+
+        <th (click)="sort('factorySerial')">
+          Fac. Serial <span [ngClass]="isSorted('factorySerial')"></span>
+        </th>
+
+        <th (click)="sort('shift')">
+          Shift <span [ngClass]="isSorted('shift')"></span>
+        </th>
+
+        <th (click)="sort('operatorName')">
+          Operator Name <span [ngClass]="isSorted('operatorName')"></span>
+        </th>
+
+        <th (click)="sort('issueType')">
+          Issue Type <span [ngClass]="isSorted('issueType')"></span>
+        </th>
+
+        <th (click)="sort('issueDescription')">
+          Issue Description <span [ngClass]="isSorted('issueDescription')"></span>
+        </th>
+
+        <th (click)="sort('status')">
+          Status <span [ngClass]="isSorted('status')"></span>
+        </th>
+
+        <th (click)="sort('occurrenceStartTime')">
+          Occurrence Start Time <span [ngClass]="isSorted('occurrenceStartTime')"></span>
+        </th>
+
+        <th (click)="sort('issueRaisedTime')">
+          Issue Raised Time <span [ngClass]="isSorted('issueRaisedTime')"></span>
+        </th>
+
+        <th (click)="sort('technicianName')">
+          Technician Name <span [ngClass]="isSorted('technicianName')"></span>
+        </th>
+
+        <th (click)="sort('technicianId')">
+          Technician ID <span [ngClass]="isSorted('technicianId')"></span>
+        </th>
+
+        <th (click)="sort('repairStartTime')">
+          Repair Start Time <span [ngClass]="isSorted('repairStartTime')"></span>
+        </th>
+
+        <th (click)="sort('fixedBy')">
+          Fixed By <span [ngClass]="isSorted('fixedBy')"></span>
+        </th>
+
+        <th (click)="sort('repairEndTime')">
+          Repair End Time <span [ngClass]="isSorted('repairEndTime')"></span>
+        </th>
+
+        <th (click)="sort('sparePartsUsed')">
+          Spare Parts Used <span [ngClass]="isSorted('sparePartsUsed')"></span>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of records">
+        <td>{{ r.unitName }}</td>
+        <td>{{ r.totalDowntime }}</td>
+        <td>{{ r.zone }}</td>
+        <td>{{ r.machineId }}</td>
+        <td>{{ r.mcBrand }}</td>
+        <td>{{ r.mcModel }}</td>
+        <td>{{ r.gg }}</td>
+        <td>{{ r.factorySerial }}</td>
+        <td>{{ r.shift }}</td>
+        <td>{{ r.operatorName }}</td>
+        <td>{{ r.issueType }}</td>
+        <td>{{ r.issueDescription }}</td>
+        <td>{{ r.status }}</td>
+        <td>{{ r.occurrenceStartTime }}</td>
+        <td>{{ r.issueRaisedTime }}</td>
+        <td>{{ r.technicianName }}</td>
+        <td>{{ r.technicianId }}</td>
+        <td>{{ r.repairStartTime }}</td>
+        <td>{{ r.fixedBy }}</td>
+        <td>{{ r.repairEndTime }}</td>
+        <td>{{ r.sparePartsUsed }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
