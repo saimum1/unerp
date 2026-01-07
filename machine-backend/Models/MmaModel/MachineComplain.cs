@@ -21,6 +21,7 @@ namespace garmentsiq.Models
 
         [MaxLength(10)]
         public string? Shift { get; set; }
+        public string? OperatorName { get; set; }
 
         [MaxLength(20)]
         public string? IssueType { get; set; }

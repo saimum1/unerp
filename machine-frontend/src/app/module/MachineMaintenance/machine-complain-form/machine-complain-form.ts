@@ -280,6 +280,7 @@ import { ConfirmDialog } from 'primeng/confirmdialog';
 
 import { environment } from 'src/environments/environment';
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+import { Fieldset } from "primeng/fieldset";
 
 @Component({
   selector: 'app-machine-complain-form',
@@ -292,8 +293,9 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
     SelectModule,
     TextareaModule,
     ToastModule,
-    ConfirmDialog
-  ],
+    ConfirmDialog,
+    
+],
   providers: [ConfirmationService],
   templateUrl: './machine-complain-form.html',
   styleUrls: ['./machine-complain-form.scss']
@@ -371,12 +373,12 @@ export class MachineComplainForm implements OnInit, OnChanges {
       unitId: [null, Validators.required],
       zoneId: [null, Validators.required],
       machineId: [null, Validators.required],
-      operatorId: [null, Validators.required],
       shift: [null, Validators.required],
       issueType: [null, Validators.required],
       issueDate: [now.toISOString().slice(0, 16), Validators.required],
       issueDescription: ['', Validators.required],
-      techassignedid: [null, Validators.required]
+      techassignedid: [null, Validators.required],
+      operatorName: [null, Validators.required],
     });
   }
 
@@ -397,7 +399,6 @@ setupListeners() {
     this.form.patchValue({
       zoneId: null,
       machineId: null,
-      operatorId: null,
       techassignedid: null
     });
 
@@ -416,7 +417,6 @@ setupListeners() {
 
     this.form.patchValue({
       machineId: null,
-      operatorId: null,
       techassignedid: null
     });
 
@@ -510,12 +510,13 @@ setupListeners() {
           unitId: d.unitId,
           zoneId: d.zoneId,
           machineId: d.machineId,
-          operatorId: d.operatorId,
+          operatorId: 1,
+          operatorName: d.operatorName,
           shift: d.shift,
           issueType: d.issueType,
           issueDescription: d.issueDescription,
           issueDate: dt.toISOString().slice(0, 16),
-          techassignedid: d.techAssignedId
+          techassignedid: d.techAssignedId,
         });
 
         this.loadUsersByType('TECHNICIAN');

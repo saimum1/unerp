@@ -11,6 +11,7 @@ namespace garmentsiq.Dto
         public int? OperatorId { get; set; }
         public int? DisplaySlNo { get; set; }
         public string? Shift { get; set; }
+        public string? OperatorName { get; set; }
         public string? IssueType { get; set; }
         public string? IssueDescription { get; set; }
         public string? Status { get; set; }

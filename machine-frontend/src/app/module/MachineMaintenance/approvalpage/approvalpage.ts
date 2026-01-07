@@ -148,12 +148,31 @@ loadRepairInfo() {
           // Compute aging based on compliandetails
           const createdDate = r.compliandetails?.crDt || r.createdDate;
           const repairEnd = r.repairEndTime || r.compliandetails?.repairEndTime;
-
+        let currentUserStatus = '';
+          switch (this.approvalType) {
+            case 'TECHNICAL_OFFICER':
+              currentUserStatus = r.technicalOfficerAppStatus ;
+              break;
+         
+            case 'TECH_IN_CHARGE':
+              currentUserStatus = r.techInChargeAppStatus ;
+              break;
+            case 'PRODUCTION_MANAGER':
+              currentUserStatus = r.pmApvStatus ;
+              break;
+            case 'DGM':
+              currentUserStatus = r.dgmApvStatus ;
+              break;
+            case 'TECHNICAL_MANAGER':
+              currentUserStatus = r.technicalManagerAppStatus ;
+              break;
+          }
           return {
             ...r,
             approvalCategories: this.mapApprovalCategories(r),
             showDropdown: false,
-            aging: this.computeAging(createdDate, repairEnd)
+            aging: this.computeAging(createdDate, repairEnd),
+            currentUserStatus 
           };
         });
 

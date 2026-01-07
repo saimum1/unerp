@@ -280,6 +280,13 @@
           <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" *ngIf="userStore.hasFunctionPermission(['tech_officer_approval','sprecive_status_permission','tech_in_charge_approval','product_manager_approval' , 'technical_manager_approval','tech_in_approval','tech_dgm_approval']) && approvalType !== 'TECHNICIAN' && approvalType !== 'STORE_OFFICER' && approvalType !== 'SP_RECEIVING_OFFICER'">
             <div class="field">
               <select
+              
+                [disabled]="repair.currentUserStatus === 'APPROVED' "
+                [style.color]="
+                  repair.currentUserStatus === 'APPROVED' ? 'green' :
+                  repair.currentUserStatus === 'REJECTED' ? 'red' : 'black'
+                "
+                
                 [ngModel]="
                   approvalType === 'TECH_IN_CHARGE' ? repair.techInChargeAppStatus :
                   approvalType === 'PM' ? repair.pmApvStatus :
@@ -297,10 +304,12 @@
             </div>
           </td>
 
+
           <!-- SP Receiving Officer Dropdown -->
           <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER'">
             <div class="field">
-              <select
+              <select 
+
                 [(ngModel)]="repair.isReceived"
                 (change)="onSPRecvChange(repair, $event)"
                 class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
@@ -309,7 +318,15 @@
                 <option *ngFor="let option of sprecCategoryOptions" [value]="option.value">{{ option.label }}</option>
               </select>
             </div>
-          </td>
+          </td> 
+
+
+
+
+
+
+
+         
 
           <!-- TECHNICIAN Approval Status -->
           <td *ngIf="approvalType === 'TECHNICIAN'" style="padding:12px; white-space:nowrap; font-size:14px;">

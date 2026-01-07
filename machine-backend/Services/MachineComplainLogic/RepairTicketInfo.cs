@@ -59,7 +59,7 @@ public async Task<IEnumerable<RepairTicketViewI>> GetWaitingListAsync(string sta
     m.Status AS MachineStatus,
 
     o.OperatorId, 
-    o.Operator AS OperatorName,
+    mc.OperatorName AS OperatorName,
 
     mc.Shift, 
     mc.IssueType, 

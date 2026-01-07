@@ -234,7 +234,7 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
                 m.MachineCode,
                 
                 mc.OperatorId,
-                op.FullName AS OperatorName,
+                mc.OperatorName AS OperatorName,
                 
                 mc.TechAssignedId,
                 tech.FullName AS TechAssignedName,
@@ -261,7 +261,6 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
             INNER JOIN Unit u ON mc.UnitId = u.UnitId
             INNER JOIN Zone z ON mc.ZoneId = z.ZoneId
             INNER JOIN Machine m ON mc.MachineID = m.MachineId
-            LEFT JOIN Userinfo op ON mc.OperatorId = op.Id
             LEFT JOIN Userinfo tech ON mc.TechAssignedId = tech.Id
             LEFT JOIN Userinfo techResp ON mc.TechResponsId = techResp.Id
             LEFT JOIN Userinfo techInCharge ON mc.TechInChargeId = techInCharge.Id
@@ -409,6 +408,7 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
                 UnitId = dto.UnitId,
                 MachineID = dto.MachineID,
                 OperatorId = dto.OperatorId,
+                OperatorName = dto.OperatorName,
 
                 Shift = dto.Shift,
                 IssueType = dto.IssueType,
@@ -440,6 +440,7 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
             entity.UnitId = dto.UnitId;
             entity.MachineID = dto.MachineID;
             entity.OperatorId = dto.OperatorId;
+            entity.OperatorName = dto.OperatorName;
 
             entity.Shift = dto.Shift;
             entity.IssueType = dto.IssueType;

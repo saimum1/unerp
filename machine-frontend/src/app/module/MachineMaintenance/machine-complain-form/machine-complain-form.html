@@ -23,11 +23,24 @@
         <p-select    formControlName="machineId" [options]="machineOptions" placeholder="Select Machine" [filter]="true" [disabled]="!form.get('zoneId')?.value || isdisabled"></p-select>
       </div>
 
-      <div class="field">
+      <!-- <div class="field">
         <label>Operator <span class="text-red-500">*</span></label>
         <p-select  [disabled]="isdisabled" formControlName="operatorId" [options]="operatorOptions" placeholder="Select Operator" [disabled]="!form.get('zoneId')?.value || isdisabled"></p-select>
-      </div>
+      
+      </div> -->
+
+    <div class="field">
+      <label>Operator <span class="text-red-500">*</span></label>
+      <input
+        type="text"
+        pInputTextarea
+        formControlName="operatorName"   
+        [disabled]="isdisabled"
+        placeholder="Type operator name" />
     </div>
+        </div>
+
+
 
     <!-- Row 3 -->
     <div class="grid-row">
