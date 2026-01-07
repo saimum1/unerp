@@ -10,11 +10,13 @@
     ></p-button>
 
     <p-button
+        [style]="{'background-color': 'green'}"
       *ngIf="userStore.hasFunctionPermission('punch_out_permission') &&   item.punchIn && !item.punchOut"
       label="fixed"
       size="small"
       icon="pi pi-sign-out"
-      severity="danger"
+ 
+      
       (onClick)="punchInOut('Punch Out')"
     ></p-button>
 

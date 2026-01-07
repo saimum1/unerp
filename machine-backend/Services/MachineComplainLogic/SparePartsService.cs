@@ -697,19 +697,25 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
         string? statusColumn = null;
         bool isStoreOfficer = false;
         bool isTechOfficer = false;
+        bool isPM = false;
+        bool isTechDGM = false;
+        bool isTechManager = false;
 
         switch (dto.ApprovalType?.ToUpper())
         {
             case "PM":
                 statusColumn = "PMApvStatus";
+                isPM = true;
                 break;
 
             case "DGM":
                 statusColumn = "DGMApvStatus";
+                isTechDGM = true;
                 break;
 
             case "TECHNICAL_MANAGER":
                 statusColumn = "TechnicalManagerAppStatus";
+                isTechManager = true;
                 break;
 
             case "STORE_OFFICER":
@@ -808,17 +814,16 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
         }
 
         // =========================
-        // 5. Special TECHNICAL_OFFICER logic
+        // 5. Special OFFICER logic
         // =========================
-        if (isTechOfficer)
-        {
-            // Only include rows where all required approvals are approved
-            repairSql.Append(@"
-                AND (
-                   TechInChargeAppStatus = 'APPROVED'
-                )
-            ");
-        }
+   
+
+         if (isTechOfficer)  repairSql.Append(@"AND (  TechInChargeAppStatus = 'APPROVED')");
+         if (isTechManager)  repairSql.Append(@"AND (  TechnicalOfficerAppStatus = 'APPROVED')");
+         if (isPM)  repairSql.Append(@"AND (  TechnicalManagerAppStatus = 'APPROVED')");
+         if (isTechDGM)  repairSql.Append(@"AND (  PMApvStatus = 'APPROVED')");
+
+
 
         repairSql.Append(" ORDER BY ReqDate DESC;");
 
