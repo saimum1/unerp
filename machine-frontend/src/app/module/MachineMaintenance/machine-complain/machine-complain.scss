@@ -3,12 +3,11 @@
     width: 100%;
     display: flex;
     justify-content: center;   /* centers the table */
-    padding: 2px;
+
 }
 
 .machine-complain-card {
-    width: 100%;
-    max-width: 1400px;          /* prevent table from spreading too wide */
+    width: 100%;        /* prevent table from spreading too wide */
     margin: 0 auto;
 }
 

@@ -170,6 +170,14 @@
       </div>
 
 
+      <div class="field">
+        <label>Category</label>
+        <select  [(ngModel)]="user.userType"  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option  [ngValue]="null" selected>Select a category</option>
+          <option *ngFor="let p of userTypeOptions" [value]="p?.value">{{p?.label}}</option>
+        </select>
+      </div>
+
       <!-- ROLE -->
       <div class="field">
         <label>Role ID</label>

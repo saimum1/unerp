@@ -33,6 +33,37 @@ namespace garmentsiq.Services
         }
 
 
+
+
+            public async Task<IEnumerable<UserListDto>> GetAllByUnitAndZoneAsync(int? unitId, int? zoneId)
+            {
+                string sql = @"
+                    SELECT Id, UserCode, FullName, UserType, ZoneId, UnitId
+                    FROM userinfo
+                    WHERE IsActive = 1
+                ";
+
+                if (unitId.HasValue)
+                    sql += " AND UnitId = @UnitId";
+                if (zoneId.HasValue)
+                    sql += " AND ZoneId = @ZoneId";
+
+                // var result = await _dapper.QueryAsync<UserListDto>(
+                //     sql,
+                //     new { UnitId = unitId, ZoneId = zoneId },
+                //     Data.DatabaseConnectionName.Maintenance
+                // );
+
+                   var result = await _dapper.QueryAsync<UserListDto>(
+                        sql,
+                        Data.DatabaseConnectionName.Maintenance,
+                        new { UnitId = unitId, ZoneId = zoneId }
+                    );  
+
+                return result;
+            }
+
+
         public async Task<IEnumerable<UserListDto>> GetAllbyUnitandZoneAsync()
         {
               
@@ -117,57 +148,170 @@ namespace garmentsiq.Services
 
 
 
-        public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
-        {
-            using var context = CreateContext();
+        // public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
+        // {
+        //     using var context = CreateContext();
 
-            var data =
-                from mc in context.MachineComplain
-                join z in context.Zone on mc.ZoneId equals z.ZoneId
-                join u in context.Unit on z.UnitId equals u.UnitId
-                join m in context.Machine on mc.MachineID equals m.MachineId
-                join o in context.Operator on mc.OperatorId equals o.OperatorId
-                join usr in context.Userinfo on mc.TechAssignedId equals usr.Id into techGroup
-                where mc.IsActive
-                select new MachineComplainViewDto
-                {
-                    CompId = mc.CompId,
-                    IssueDate = mc.IssueDate,
+        //     var data =
+        //         from mc in context.MachineComplain
+        //         join z in context.Zone on mc.ZoneId equals z.ZoneId
+        //         join u in context.Unit on z.UnitId equals u.UnitId
+        //         join m in context.Machine on mc.MachineID equals m.MachineId
+        //         join o in context.Operator on mc.OperatorId equals o.OperatorId
+        //         join usr in context.Userinfo on mc.TechAssignedId equals usr.Id into techGroup
+        //         where mc.IsActive
+        //         select new MachineComplainViewDto
+        //         {
+        //             CompId = mc.CompId,
+        //             IssueDate = mc.IssueDate,
 
-                    UnitId = u.UnitId,
-                    UnitName = u.UnitName ?? string.Empty,
+        //             UnitId = u.UnitId,
+        //             UnitName = u.UnitName ?? string.Empty,
 
-                    ZoneId = z.ZoneId,
-                    ZoneName = z.ZoneName ?? string.Empty,
+        //             ZoneId = z.ZoneId,
+        //             ZoneName = z.ZoneName ?? string.Empty,
 
-                    MachineId = m.MachineId,
-                    MachineCode = m.MachineCode ?? string.Empty,
+        //             MachineId = m.MachineId,
+        //             MachineCode = m.MachineCode ?? string.Empty,
 
-                    OperatorId = o.OperatorId,
-                    OperatorName = o.OperatorName ?? string.Empty,
-                    TechAssignedName = techGroup.Select(t => t.FullName).FirstOrDefault() ?? string.Empty,
+        //             OperatorId = o.OperatorId,
+        //             OperatorName = o.OperatorName ?? string.Empty,
+        //             TechAssignedName = techGroup.Select(t => t.FullName).FirstOrDefault() ?? string.Empty,
 
-                    IssueType = mc.IssueType ?? string.Empty,
-                    Shift = mc.Shift ?? string.Empty,
-                    IssueDescription = mc.IssueDescription ?? string.Empty,
-                    Status = mc.Status ?? string.Empty,
-                    TechAssignedId = mc.TechAssignedId ?? null,
-                    RepairStartTime = mc.RepairStartTime,
-                    RepairEndTime = mc.RepairEndTime,
-                    TotalDownTime = mc.TotalDownTime,
-                    RepairRemarks = mc.RepairRemarks ?? string.Empty,
+        //             IssueType = mc.IssueType ?? string.Empty,
+        //             Shift = mc.Shift ?? string.Empty,
+        //             IssueDescription = mc.IssueDescription ?? string.Empty,
+        //             Status = mc.Status ?? string.Empty,
+        //             TechAssignedId = mc.TechAssignedId ?? null,
+        //             RepairStartTime = mc.RepairStartTime,
+        //             RepairEndTime = mc.RepairEndTime,
+        //             TotalDownTime = mc.TotalDownTime,
+        //             RepairRemarks = mc.RepairRemarks ?? string.Empty,
 
-                    CreatedBy = techGroup.Select(t => t.FullName).FirstOrDefault() ?? string.Empty,
-                    EditedBy = techGroup.Select(t => t.FullName).FirstOrDefault() ?? string.Empty,
-                    CreatedDate = mc.CrDt,
-                    EditedDate = mc.EditDt,
+        //             CreatedBy = techGroup.Select(t => t.FullName).FirstOrDefault() ?? string.Empty,
+        //             EditedBy = techGroup.Select(t => t.FullName).FirstOrDefault() ?? string.Empty,
+        //             CreatedDate = mc.CrDt,
+        //             EditedDate = mc.EditDt,
+        //             DisplaySlNo = mc.DisplaySlNo
 
-                };
+        //         };
 
-            return await data
-                .OrderByDescending(x => x.IssueDate)
-                .ToListAsync();
-        }
+        //     return await data
+        //         .OrderByDescending(x => x.IssueDate)
+        //         .ToListAsync();
+        // }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
+{
+    try
+    {
+        string sql = @"
+            SELECT 
+                mc.CompId,
+                mc.IssueDate,
+                mc.DisplaySlNo,
+                
+                mc.UnitId,
+                u.UnitName,
+                mc.ZoneId,
+                z.Zone as ZoneName,
+                mc.MachineID AS MachineId,
+                m.MachineCode,
+                
+                mc.OperatorId,
+                op.FullName AS OperatorName,
+                
+                mc.TechAssignedId,
+                tech.FullName AS TechAssignedName,
+                mc.TechResponsId,
+                techResp.FullName AS TechResponsName,
+                mc.TechInChargeId,
+                techInCharge.FullName AS TechInChargeName,
+
+                mc.Shift,
+                mc.IssueType,
+                mc.IssueDescription,
+                mc.Status,
+                mc.RepairStartTime,
+                mc.RepairEndTime,
+                mc.TotalDownTime,
+                mc.RepairRemarks,
+
+                crUser.FullName AS CreatedBy,
+                edUser.FullName AS EditedBy,
+                mc.CrDt AS CreatedDate,
+                mc.EditDt AS EditedDate
+
+            FROM MachineComplain mc
+            INNER JOIN Unit u ON mc.UnitId = u.UnitId
+            INNER JOIN Zone z ON mc.ZoneId = z.ZoneId
+            INNER JOIN Machine m ON mc.MachineID = m.MachineId
+            LEFT JOIN Userinfo op ON mc.OperatorId = op.Id
+            LEFT JOIN Userinfo tech ON mc.TechAssignedId = tech.Id
+            LEFT JOIN Userinfo techResp ON mc.TechResponsId = techResp.Id
+            LEFT JOIN Userinfo techInCharge ON mc.TechInChargeId = techInCharge.Id
+            LEFT JOIN Userinfo crUser ON mc.CrBy = crUser.Guid
+            LEFT JOIN Userinfo edUser ON mc.EditBy = edUser.Guid
+            WHERE mc.IsActive = 1
+            ORDER BY mc.IssueDate DESC;
+        ";
+
+        var result = await _dapper.QueryAsync<MachineComplainViewDto>(
+            sql,
+            Data.DatabaseConnectionName.Maintenance
+        );
+
+        // Ensure EF-like null-handling
+        var list = result.Select(x => {
+            x.UnitName ??= string.Empty;
+            x.ZoneName ??= string.Empty;
+            x.MachineCode ??= string.Empty;
+            x.OperatorName ??= string.Empty;
+            x.TechAssignedName ??= string.Empty;
+            x.RepairRemarks ??= string.Empty;
+            x.CreatedBy ??= string.Empty;
+            x.EditedBy ??= string.Empty;
+            x.IssueType ??= string.Empty;
+            x.Shift ??= string.Empty;
+            x.IssueDescription ??= string.Empty;
+            return x;
+        }).ToList();
+
+        return list;
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error fetching MachineComplain details via Dapper");
+        return new List<MachineComplainViewDto>();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         // [HttpGet("{CompId:int}")]
@@ -190,9 +334,13 @@ namespace garmentsiq.Services
             // optional default
             //entity.CrDt ??= DateTime.Now;
 
+            var maxDisplayNo = await context.MachineComplain.CountAsync() + 1;
+
+            entity.DisplaySlNo = maxDisplayNo;
+ 
             entity.CrDt = DateTime.Now;
             entity.CrBy = dto.userId;
-
+ 
             context.MachineComplain.Add(entity);
             await context.SaveChangesAsync();
 
@@ -276,7 +424,7 @@ namespace garmentsiq.Services
 
                 RepairRemarks = dto.RepairRemarks,
 
-                IsActive = dto.IsActive,
+                IsActive = true,
 
                 CrDt = dto.CrDt,
                 CrBy = dto.CrBy,
@@ -308,7 +456,7 @@ namespace garmentsiq.Services
 
             entity.RepairRemarks = dto.RepairRemarks;
 
-            entity.IsActive = dto.IsActive;
+            entity.IsActive = true;
 
                entity.EditDt = DateTime.Now;
             entity.EditBy = dto.userId;

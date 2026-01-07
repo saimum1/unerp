@@ -1,8 +1,6 @@
-<div class="machine-complain-wrapper">
 
-  
-  <div class="card machine-complain-card">
-    <div class="card">
+
+    <div class="card" >
       <p-table
         #dt
         [value]="viewrows"
@@ -75,6 +73,7 @@
         <!-- Table Header -->
         <ng-template #header>
           <tr>
+            <th pSortableColumn="compId">Serial<p-sortIcon field="compId"></p-sortIcon></th>
             <th pSortableColumn="compId">Id<p-sortIcon field="compId"></p-sortIcon></th>
             <th pSortableColumn="compId">Unit<p-sortIcon field="compId"></p-sortIcon></th>
             <th pSortableColumn="zoneId">Zone<p-sortIcon field="zoneId"></p-sortIcon></th>
@@ -99,6 +98,7 @@
        
           <ng-template #body let-r>
           <tr>
+            <td>{{'MC'+'_'+ r.displaySlNo + '_' + (r.createdDate | date:'ddMMyyy') }}</td>
             <td>{{ r.compId }}</td>
             <td>{{ r.unitName }}</td>
             <td>{{ r.zoneName }}</td>
@@ -182,6 +182,5 @@
 
       </p-dialog>
     </div>
-  </div>
+  
 
-</div>

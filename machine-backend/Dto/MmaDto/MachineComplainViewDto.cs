@@ -2,6 +2,7 @@ public class MachineComplainViewDto
 {
     public int CompId { get; set; }
     public DateTime? IssueDate { get; set; }
+    public int? DisplaySlNo { get; set; }
 
     public int UnitId { get; set; }
     public string UnitName { get; set; } = string.Empty;
@@ -12,7 +13,7 @@ public class MachineComplainViewDto
     public int MachineId { get; set; }
     public string MachineCode { get; set; } = string.Empty;
 
-    public int OperatorId { get; set; }
+    public int? OperatorId { get; set; }
     public string OperatorName { get; set; } = string.Empty;
 
     public string Shift { get; set; } = string.Empty;

@@ -9,7 +9,7 @@ namespace garmentsiq.Dto
         public int? UnitId { get; set; }
         public int? MachineID { get; set; }
         public int? OperatorId { get; set; }
-
+        public int? DisplaySlNo { get; set; }
         public string? Shift { get; set; }
         public string? IssueType { get; set; }
         public string? IssueDescription { get; set; }

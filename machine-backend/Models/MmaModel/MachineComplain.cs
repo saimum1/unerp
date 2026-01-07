@@ -14,7 +14,7 @@ namespace garmentsiq.Models
 
         public int? ZoneId { get; set; }
         public int? UnitId { get; set; }
-
+        public int? DisplaySlNo { get; set; }
         public int? MachineID { get; set; }
 
         public int? OperatorId { get; set; }

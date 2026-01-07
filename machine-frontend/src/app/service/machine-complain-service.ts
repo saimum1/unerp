@@ -69,6 +69,7 @@ export interface MachineComplainViewI {
   editedBy: string;
   createdDate: string;
   editedDate: string;
+  displaySlNo:number;
 }
 
 

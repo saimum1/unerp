@@ -86,10 +86,10 @@ public async Task<bool> SaveRepairInfoAsync(RepairInfoDto dto)
         // Insert into RepairInfo table and get the inserted RepairId
         string repairSql = @"
             INSERT INTO RepairInfo
-                (CompId, DamagePart, ProblemDescription, AvailableInHouse, RepairableInHouse, PurchaseNew, PartsPriority, RootCause, ReqDate, IsActive, CrDt, CrBy,Status ,DGMApvStatus,PMApvStatus,TechnicalManagerAppStatus)
+                (CompId, DamagePart, ProblemDescription, AvailableInHouse, RepairableInHouse, PurchaseNew, PartsPriority, RootCause, ReqDate, IsActive, CrDt, CrBy,Status ,DGMApvStatus,PMApvStatus,TechnicalManagerAppStatus,TechInChargeAppStatus,TechnicalOfficerAppStatus)
             OUTPUT INSERTED.RepairId
             VALUES 
-                (@CompId, @DamagePart, @ProblemDescription, @AvailableInHouse, @RepairableInHouse, @PurchaseNew, @PartsPriority, @RootCause, GETDATE(), 1, GETDATE(), @UserId,@Status,'PENDING','PENDING','PENDING');
+                (@CompId, @DamagePart, @ProblemDescription, @AvailableInHouse, @RepairableInHouse, @PurchaseNew, @PartsPriority, @RootCause, GETDATE(), 1, GETDATE(), @UserId,@Status,'PENDING','PENDING','PENDING','PENDING','PENDING');
         ";
 
         // This will return the generated RepairId
@@ -696,6 +696,7 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
         // =========================
         string? statusColumn = null;
         bool isStoreOfficer = false;
+        bool isTechOfficer = false;
 
         switch (dto.ApprovalType?.ToUpper())
         {
@@ -713,6 +714,10 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
 
             case "STORE_OFFICER":
                 isStoreOfficer = true;
+                break;
+
+            case "TECHNICAL_OFFICER":
+                isTechOfficer = true;
                 break;
         }
 
@@ -798,6 +803,19 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
                     (DGMApvStatus IS NULL OR DGMApvStatus = 'APPROVED')
                     AND
                     (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
+                )
+            ");
+        }
+
+        // =========================
+        // 5. Special TECHNICAL_OFFICER logic
+        // =========================
+        if (isTechOfficer)
+        {
+            // Only include rows where all required approvals are approved
+            repairSql.Append(@"
+                AND (
+                   TechInChargeAppStatus = 'APPROVED'
                 )
             ");
         }

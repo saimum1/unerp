@@ -44,10 +44,16 @@ export class RegisterUserComponent implements OnInit {
     zoneid: null as number | null,
     permissionGroupId: null as number | null,
     roleid: null as number | null,
+    userType: ''
   };
 
   zoneOptions: any[] = [];
   unitOptions: any[] = [];
+
+  userTypeOptions: any[] = [
+    {label: 'Operator', value: 'OPERATOR'},
+    {label: 'Technician', value: 'TECHNICIAN'},
+  ];
 
   @Input() selectedata: any = {};
   submitted: boolean = false;
@@ -73,7 +79,8 @@ export class RegisterUserComponent implements OnInit {
         fullName: this.selectedata.fullName || '',
         photoUrl: this.selectedata.photoUrl || '',
         permissionGroupId: this.selectedata.permissionGroupId || null,
-        roleid: this.selectedata.roleId || null
+        roleid: this.selectedata.roleId || null,
+        userType: this.selectedata.userType || ''
       };
       this.loadZones(this.selectedata.unitId || 0);
       this.updatemode = true;
@@ -117,7 +124,8 @@ export class RegisterUserComponent implements OnInit {
       fullName: '',
       photoUrl: '',
       permissionGroupId: null,
-      roleid: null
+      roleid: null,
+      userType: ''
     };
     this.updatemode = false;
     this.submitted = false;

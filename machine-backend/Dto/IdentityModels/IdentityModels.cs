@@ -11,6 +11,7 @@ namespace garmentsiq.IdentityModels
         public int? RoleId { get; set; }
         public bool? SendMail { get; set; } = false;
         public string? ClientDomain { get; set; }= string.Empty;
+        public string? UserType { get; set; }= string.Empty;
                  public int? ZoneId { get; set; }= null;
 
         public int? UnitId { get; set; }= null;
@@ -29,6 +30,7 @@ namespace garmentsiq.IdentityModels
         public bool isActive { get; set; }
          public int? ZoneId { get; set; }= null;
         public int? UnitId { get; set; }= null;
+        public string? UserType { get; set; }= string.Empty;
     }
 
     public class UserEditDto
@@ -46,6 +48,7 @@ namespace garmentsiq.IdentityModels
         public int? ZoneId { get; set; }= null;
 
         public int? UnitId { get; set; }= null;
+        public string? UserType { get; set; }= string.Empty;
     }
 
 

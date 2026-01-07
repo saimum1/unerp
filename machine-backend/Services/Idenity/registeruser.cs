@@ -34,9 +34,9 @@ namespace garmentsiq.IdentityServices
 
                 string sql = @"
                     INSERT INTO userinfo
-                    (UserCode, Email, PasswordHash, FullName, PhotoUrl, PermissionGroupId, IsActive, CreatedAt,RoleId , ZoneId, UnitId)
+                    (UserCode, Email, PasswordHash, FullName, PhotoUrl, PermissionGroupId, IsActive, CreatedAt,RoleId , ZoneId, UnitId ,UserType)
                     VALUES
-                    (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId);";
+                    (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
 
                 var result = await _dapper.ExecuteAsync(sql, 
                     Data.DatabaseConnectionName.Accessify,
@@ -50,7 +50,8 @@ namespace garmentsiq.IdentityServices
                         dto.PermissionGroupId,
                         dto.RoleId,
                         dto.ZoneId,
-                        dto.UnitId
+                        dto.UnitId,
+                        dto.UserType
                     });
 
                 if (result > 0)
@@ -113,7 +114,7 @@ namespace garmentsiq.IdentityServices
                         Email, 
                         FullName, 
                         PhotoUrl, 
-                        PermissionGroupId , RoleId ,isActive, ZoneId, UnitId
+                        PermissionGroupId , RoleId ,isActive, ZoneId, UnitId, UserType
                     FROM userinfo"; 
 
                     var result = await _dapper.QueryAsync<UserListDto>(
@@ -310,7 +311,8 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 UpdatedAt = GETDATE(),
                 RoleId = @RoleId,
                 ZoneId = @ZoneId,
-                UnitId = @UnitId
+                UnitId = @UnitId,
+                UserType = @UserType
             WHERE Id = @Id";
 
         var rowsAffected = await _dapper.ExecuteAsync(
@@ -326,7 +328,8 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 dto.PermissionGroupId,
                 dto.RoleId ,
                 dto.ZoneId,
-                dto.UnitId
+                dto.UnitId,
+                dto.UserType
             });
 
         if (rowsAffected == 0)

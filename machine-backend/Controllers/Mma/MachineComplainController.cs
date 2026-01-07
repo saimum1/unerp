@@ -34,24 +34,38 @@ namespace garmentsiq.Controllers
 
 
 
-        [HttpGet("unitzoneuser")]
-        public async Task<IActionResult> GetAllbyUnitandZone()
-        {
-            var result = await _service.GetAllbyUnitandZoneAsync();
-              if (result == null)
-                return StatusCode(500, new { success = false, message = "Failed to fetch users." });
+        // [HttpGet("unitzoneuser")]
+        // public async Task<IActionResult> GetAllbyUnitandZone()
+        // {
+        //     var result = await _service.GetAllbyUnitandZoneAsync();
+        //       if (result == null)
+        //         return StatusCode(500, new { success = false, message = "Failed to fetch users." });
 
-            return Ok(new
-            {
-                success = true,
-                message = "Users fetched successfully.",
-                data = result
-            });
-        }
+        //     return Ok(new
+        //     {
+        //         success = true,
+        //         message = "Users fetched successfully.",
+        //         data = result
+        //     });
+        // }
 
 
 
-      
+      [HttpGet("unitzoneuser")]
+public async Task<IActionResult> GetAllByUnitAndZone([FromQuery] int? unitId, [FromQuery] int? zoneId)
+{
+    var result = await _service.GetAllByUnitAndZoneAsync(unitId, zoneId);
+    if (result == null)
+        return StatusCode(500, new { success = false, message = "Failed to fetch users." });
+
+    return Ok(new
+    {
+        success = true,
+        message = "Users fetched successfully.",
+        data = result
+    });
+}
+
         
 
         
