@@ -68,6 +68,25 @@ namespace garmentsiq.Controllers
     }
 
 
+ [HttpPut("partsupdate")]
+    public async Task<IActionResult> UpdateStorePartsDetails([FromBody] StoreDetailsPartsDto dto)
+    {
+        _logger.LogInformation("Updating SparePartId {SparePartId}", dto.SparePartId);
+ 
+        if (dto == null || dto.SparePartId <= 0)
+
+            return BadRequest(new { message = "Invalid request" });
+
+        var success = await _service.UpdateStorePartsDetailsAsync(dto);
+
+        if (!success)
+            return BadRequest(new { message = "Failed to update store details" });
+
+        return Ok(new { message = "Store details updated successfully" });
+    }
+
+
+
 
       [HttpPut("sp-receive-category")]
     public async Task<IActionResult> UpdateSpReceiveCategory(

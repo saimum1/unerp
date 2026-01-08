@@ -108,10 +108,19 @@ namespace garmentsiq.Dto
 
     public class SparePartDto
     {
+        public int SparePartId { get; set; }
         public int RepairId { get; set; }
         public int PartId { get; set; }
         public int Qty { get; set; }
         public string? PartsName { get; set; }
+
+        public bool?  AvailableINStore { get; set; }
+        public int?            PartsAvailableStore { get; set; }
+        public   string?         Remarks { get; set; }
+        public int?            RevisedRemarkedby    { get; set; }
+         public string?           RevisedRemarkedbyName      { get; set; }
+         public string? PartsAvailableStoreName { get; set; } 
+        
 
     }
 
@@ -160,6 +169,16 @@ public class StoreDetailsDto
 
 
 
+public class StoreDetailsPartsDto
+{
+    public int? SparePartId { get; set; }
+    public int UserId { get; set; }
+    public int RepairId { get; set; }
+    public int? PartId { get; set; }
+    public bool AvailableINStore { get; set; }
+    public int? PartsAvailableStore { get; set; }
+    public string? Remarks { get; set; }
+}
 
 
 public class SpReceiveCategoryDto

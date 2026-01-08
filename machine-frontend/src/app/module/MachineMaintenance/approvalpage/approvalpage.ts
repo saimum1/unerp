@@ -3,7 +3,7 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, Input, SimpleChanges } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormGroup, FormsModule } from '@angular/forms';
 import { ConfirmationService, MessageService, SharedModule } from 'primeng/api';
 import { environment } from 'src/environments/environment';
 import { Dialog } from "primeng/dialog";
@@ -12,20 +12,33 @@ import { Reportview } from "../reportview/reportview";
 import { ConfirmDialog } from "primeng/confirmdialog";
 import { TableModule } from "primeng/table";
 import { SpForm } from "../sp-form/sp-form";
+import { Select } from "primeng/select";
+import { Textarea } from "primeng/textarea";
 
 
 
 
 @Component({
   selector: 'app-approvalpage',
-  imports: [CommonModule, FormsModule, Dialog, Reportview, SharedModule, ConfirmDialog, TableModule, SpForm],
+  imports: [CommonModule, FormsModule, Dialog, Reportview, SharedModule, ConfirmDialog, TableModule, SpForm, Select, Textarea],
   templateUrl: './approvalpage.html',
   styleUrl: './approvalpage.scss',
   providers: [ ConfirmationService]
 })
 export class Approvalpage {
 
-  
+showPartPopup = false;
+selectedPart: any = {};
+
+
+yesNoOptions = [
+  { label: 'Yes', value: true },
+  { label: 'No', value: false }
+];
+
+storeOptions = []; // load from API
+
+
 categoryOptions = [
     { label: 'Technical Manager', value: 'TECHNICAL_MANAGER' },
     { label: 'Production Manager', value: 'PM' },
@@ -34,7 +47,7 @@ categoryOptions = [
 
 sprecCategoryOptions = [
     { label: 'Yes', value: true },
-    { label: 'No', value: false }
+    { label: 'No', value: false } 
   ];
 
     userStore = inject(UserStore);
@@ -66,6 +79,8 @@ pendingRejectItem: any = null;
 showRejectForm=false;
 rejectedItem:any=null;
 
+  unitOptions: any[] = [];
+
 
   @Input() approvalType: string = '';
   @Input() approvalEmpId!: number; 
@@ -82,9 +97,26 @@ rejectedItem:any=null;
 
   ngOnInit(): void {
     this.loadRepairInfo();
+    this.loadUnits();
     
   }
 
+
+  formatDateTimeLocal(date: string | Date): string {
+  if (!date) return this.getCurrentDateTimeLocal(); // fallback to now if null
+  const d = new Date(date);
+  const pad = (n: number) => n.toString().padStart(2, '0');
+
+  const year = d.getFullYear();
+  const month = pad(d.getMonth() + 1);
+  const day = pad(d.getDate());
+  const hours = pad(d.getHours());
+  const minutes = pad(d.getMinutes());
+
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+  
 
   getCurrentDateTimeLocal(): string {
   const now = new Date();
@@ -157,7 +189,7 @@ loadRepairInfo() {
             case 'TECH_IN_CHARGE':
               currentUserStatus = r.techInChargeAppStatus ;
               break;
-            case 'PRODUCTION_MANAGER':
+            case 'PM':
               currentUserStatus = r.pmApvStatus ;
               break;
             case 'DGM':
@@ -278,6 +310,15 @@ loadRepairInfo() {
   }
 
 
+    loadUnits() {
+    this.http.get<any[]>(`${this.apiUrl}/api/v1/unit/active`)
+      .subscribe(res => {
+        this.unitOptions = res.map(u => ({
+          label: u.unitName,
+          value: u.unitId
+        }));
+      });
+  }
 
 submitRejection() {
   if (!this.rejectRemarks.trim()) {
@@ -539,6 +580,61 @@ onSPRecvChange(repair: any, event: Event) {
       // this.msg.add({ severity: 'info', summary: 'Rejected', detail: 'You have rejected' });
     }
   })
+}
+
+hasApproval(stage: string): boolean {
+  return this.selectedRepair?.approvalCategories?.includes(stage);
+}
+
+
+
+
+openPartPopup(part: any) {
+  console.log("selcetd part",part)
+  this.selectedPart = { ...part };
+  this.showPartPopup = true;
+}
+
+
+
+// store parts
+savePartDetails() {
+  if (!this.selectedPart) return;
+
+  // Validate remarks if not available
+  if (this.selectedPart.availableInHouse === false && !this.selectedPart.remarks?.trim()) {
+    this.msg.add({
+      severity: 'warn',
+      summary: 'Validation',
+      detail: 'Remarks are required if the part is not available in store.'
+    });
+    return;
+  }
+
+  
+  const payload = {
+    SparePartId: this.selectedPart.sparePartId,
+    RepairId: this.selectedPart.repairId,
+    PartId: this.selectedPart.partId,
+    AvailableINStore: this.selectedPart.availableINStore,
+    PartsAvailableStore: this.selectedPart.partsAvailableStore || null,
+    Remarks: this.selectedPart.remarks || null,
+    userId: this.user?.id
+  };
+
+  console.log("store parts details",payload,this.selectedPart)
+  this.http.put(`${this.apiUrl}/api/v1/spareparts/partsupdate`, payload)  
+    .subscribe({
+      next: (res: any) => {
+        this.msg.add({ severity: 'success', summary: 'Success', detail: res.message });
+        // Optionally refresh the table
+        this.loadRepairInfo();
+        this.showPartPopup = false;
+      },
+      error: (err) => {
+        this.msg.add({ severity: 'error', summary: 'Error', detail: 'Failed to save part details' });
+      }
+    });
 }
 
 }

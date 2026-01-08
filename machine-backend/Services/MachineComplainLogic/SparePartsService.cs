@@ -691,15 +691,16 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
 
     try
     {
-        // =========================
+        // ========================
         // 1. Resolve optional filter
-        // =========================
+        // ========================
         string? statusColumn = null;
         bool isStoreOfficer = false;
         bool isTechOfficer = false;
         bool isPM = false;
         bool isTechDGM = false;
         bool isTechManager = false;
+        bool sprecieving = false;
 
         switch (dto.ApprovalType?.ToUpper())
         {
@@ -725,6 +726,10 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
             case "TECHNICAL_OFFICER":
                 isTechOfficer = true;
                 break;
+
+            case "SP_RECEIVING_OFFICER":
+                sprecieving = true;
+                break;    
         }
 
         // =========================
@@ -818,14 +823,26 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
         // =========================
    
 
-         if (isTechOfficer)  repairSql.Append(@"AND (  TechInChargeAppStatus = 'APPROVED')");
-         if (isTechManager)  repairSql.Append(@"AND (  TechnicalOfficerAppStatus = 'APPROVED')");
-         if (isPM)  repairSql.Append(@"AND (  TechnicalManagerAppStatus = 'APPROVED')");
-         if (isTechDGM)  repairSql.Append(@"AND (  PMApvStatus = 'APPROVED')");
+        //  if (isTechOfficer)  repairSql.Append(@"AND (  TechInChargeAppStatus = 'APPROVED')");
+        //  if (isTechManager)  repairSql.Append(@"AND (  TechnicalOfficerAppStatus = 'APPROVED')");
+        //  if (isPM)  repairSql.Append(@"AND (  TechnicalManagerAppStatus = 'APPROVED')");
+        //  if (isTechDGM)  repairSql.Append(@"AND (  PMApvStatus = 'APPROVED')");
+
+
+        // if (isTechOfficer)    repairSql.Append(" AND (TechInChargeAppStatus = 'APPROVED' ) ");
+        // if (isTechManager)    repairSql.Append(" AND (TechnicalOfficerAppStatus = 'APPROVED' OR TechnicalOfficerAppStatus IS NULL) ");
+        // if (isPM)             repairSql.Append(" AND (TechnicalManagerAppStatus = 'APPROVED' OR TechnicalManagerAppStatus IS NULL) ");
+        // if (isTechDGM)        repairSql.Append(" AND (TechInChargeAppStatus = 'APPROVED' or TechnicalOfficerAppStatus = 'APPROVED' OR TechnicalManagerAppStatus = 'APPROVED' OR TechnicalManagerAppStatus IS NULL or PMApvStatus = 'APPROVED' OR PMApvStatus IS NULL) ");
+
+        if (sprecieving)      repairSql.Append(@" AND StoreDeliveryDate IS NOT NULL ");
+        if (isTechOfficer)    repairSql.Append(@" AND (TechInChargeAppStatus = 'APPROVED' ) ");
+        if (isTechManager)    repairSql.Append(@" AND TechnicalManagerAppStatus = 'PENDING' or TechnicalManagerAppStatus = 'APPROVED' or TechnicalManagerAppStatus = 'REJECTED' ");
+        if (isPM)             repairSql.Append(@" AND PMApvStatus = 'PENDING' or PMApvStatus = 'APPROVED' or PMApvStatus = 'REJECTED' ");
+        if (isTechDGM)        repairSql.Append(@" AND DGMApvStatus = 'PENDING'   or DGMApvStatus = 'APPROVED' or DGMApvStatus = 'REJECTED' ");
 
 
 
-        repairSql.Append(" ORDER BY ReqDate DESC;");
+        repairSql.Append(" ORDER BY ReqDate DESC;"); 
 
         // =========================
         // 5. Execute query
@@ -846,15 +863,24 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
 
         string spareSql = @"
             SELECT 
+                s.SparePartId,
                 s.RepairId,
                 s.PartId,
+                s.AvailableINStore,
+                s.PartsAvailableStore,
+                s.Remarks,
+                s.RevisedRemarkedby,
+                u.FullName as RevisedRemarkedbyName ,
                 s.Quantity AS Qty,
-                sp.Parts AS PartsName
+                sp.Parts AS PartsName,
+                ut.UnitName as PartsAvailableStoreName
             FROM SparePartsInfo s
             INNER JOIN SpareParts sp ON s.PartId = sp.PartId
+            Left join userinfo u  on u.id = s.RevisedRemarkedby
+            Left join Unit ut  on ut.UnitId = s.PartsAvailableStore
             WHERE s.RepairId IN @RepairIds
               AND s.IsActive = 1
-        ";
+        "; 
 
         _logger.LogInformation(
             "Fetching spare parts for RepairIds: {RepairIds}",
@@ -875,7 +901,15 @@ public async Task<List<RepairInfoDto>> GetRepairsWithSparePartsAllAsync(
                 {
                     PartId = sp.PartId,
                     Qty = sp.Qty,
-                    PartsName = sp.PartsName
+                    PartsName = sp.PartsName,
+                    RepairId = sp.RepairId,
+                    SparePartId = sp.SparePartId,
+                    AvailableINStore = sp.AvailableINStore,
+                    PartsAvailableStore = sp.PartsAvailableStore,
+                    Remarks = sp.Remarks,
+                    RevisedRemarkedby = sp.RevisedRemarkedby,
+                    RevisedRemarkedbyName = sp.RevisedRemarkedbyName,
+                    PartsAvailableStoreName = sp.PartsAvailableStoreName
                 })
                 .ToList();
         }
@@ -1159,6 +1193,47 @@ public async Task<bool> SetApprovalWaitingAsync(RepairApprovalWaitingDto dto)
     }
 }
 
+
+
+
+ public async Task<bool> UpdateStorePartsDetailsAsync(StoreDetailsPartsDto dto)
+    {
+        _logger.LogInformation("Updating SparePartId {SparePartId}", dto.SparePartId);
+        try
+        {
+            string sql = @"
+                UPDATE SparePartsInfo
+                SET 
+                    AvailableINStore = @AvailableINStore,
+                    PartsAvailableStore = CASE WHEN @AvailableINStore = 1 THEN @PartsAvailableStore ELSE NULL END,
+                    Remarks = CASE WHEN @AvailableINStore = 0 THEN @Remarks ELSE NULL END,
+                    RevisedRemarkedby = @UserId,
+                    EditDt = GETDATE()
+                WHERE SparePartId = @SparePartId
+                  AND IsActive = 1;
+            ";
+
+            int rows = await _dapper.ExecuteAsync(
+                sql,
+                Data.DatabaseConnectionName.Maintenance,
+                new
+                {
+                    dto.SparePartId,
+                    dto.AvailableINStore,
+                    dto.PartsAvailableStore,
+                    dto.Remarks,
+                    dto.UserId
+                }
+            );
+
+            return rows > 0;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error updating SparePartId {SparePartId}", dto.SparePartId);
+            return false;
+        }
+    }
 
 
     public async Task<bool> UpdateStoreDetailsAsync(StoreDetailsDto dto)

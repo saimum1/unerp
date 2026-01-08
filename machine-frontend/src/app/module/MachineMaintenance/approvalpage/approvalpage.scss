@@ -3,6 +3,17 @@
   font-size: 12px;
 }
 
+ .field {
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      color: #333;
+    }
+  }
 /* INPUT-LIKE HEADER */
 .select-header {
   width: 120px;               /* 🔥 YOU CONTROL THIS */
