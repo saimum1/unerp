@@ -26,7 +26,7 @@ namespace garmentsiq.IdentityServices
         }
 
         public async Task<bool> RegisterUserAsync(UserRegisterDto dto)
-        {
+        { 
             try
             {
                 // Hash the password using Identity
@@ -39,7 +39,7 @@ namespace garmentsiq.IdentityServices
                     (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
 
                 var result = await _dapper.ExecuteAsync(sql, 
-                    Data.DatabaseConnectionName.Accessify,
+                    Data.DatabaseConnectionName.Maintenance,
                     new
                     {
                         dto.UserCode,
