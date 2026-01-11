@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 export interface ZoneI {
   zoneId: number;
@@ -13,7 +14,7 @@ export interface ZoneI {
   providedIn: 'root'
 })
 export class ZoneService {
-  private baseUrl = 'http://localhost:5006/api/v1';
+  private baseUrl = environment.productionApiUrl + '/api/v1';
 
   constructor(private http: HttpClient) {}
 

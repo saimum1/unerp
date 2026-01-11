@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 export interface UnitI {
   unitId: number;
@@ -10,7 +11,7 @@ export interface UnitI {
 
 @Injectable({ providedIn: 'root'})
 export class UnitService {
-   private baseUrl = 'http://localhost:5006/api/v1';
+   private baseUrl = environment.productionApiUrl;
 
   constructor(private http: HttpClient) {}
 

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 export interface DropdownItem {
   id: number;
@@ -17,7 +18,7 @@ export interface MachineOperatorDropdown {
 })
 export class DropDownService {
 
-  private baseUrl = 'http://localhost:5006/api/v1/dropdown';
+  private baseUrl = environment.productionApiUrl;
 
   constructor(private http: HttpClient) {}
 

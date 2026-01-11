@@ -25,7 +25,7 @@ export class AppMenu {
        
        
         {
-            label: 'User Setting',
+            label: '',
             icon: 'pi pi-th-large',
             // permissionKey: 'user-settings',  
             items: [
@@ -65,9 +65,9 @@ export class AppMenu {
                 }
             ]
         },
-          {separator: true},
+       
         {
-            label: 'Machine Maintenance',
+            label: '',
             icon: 'pi pi-cog',
             items: [
                 {
@@ -136,6 +136,15 @@ export class AppMenu {
                         }
                     ]
                 },
+              
+
+                {
+                      label: 'Approval',
+                    icon: 'pi pi-users',
+                    items: [
+
+                
+              
                 {
                     label: 'Tech In Charge',
                     icon: 'pi pi-briefcase',
@@ -166,13 +175,18 @@ export class AppMenu {
                     routerLink: ['/techdgmapproval']
                 },
              
-                {
+            
+                
+                    ]
+                },
+
+                     {
                     label: 'Store Officer',
                     icon: 'pi pi-box',
                    permissionKey: 'storeofficerpage',
                             command: () => this.userStore.setCurrentMenu('storeofficerpage'),
                     routerLink: ['/storeofficer']
-                }            
+                } 
             ]
         },
     ]);

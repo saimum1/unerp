@@ -78,7 +78,7 @@ export interface MachineComplainViewI {
 })
 export class MachineComplainService {
   
-  private apiUrl = 'http://localhost:5006/api/v1/MachineComplain';
+  private apiUrl = environment.productionApiUrl + '/api/v1/MachineComplain';
   // private apiUrl = environment.productionApiUrl + '/api/v1/MachineComplain';
   //private apiUrlActive = 'http://localhost:5006/api/v1/MachineComplain/active';
 
