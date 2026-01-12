@@ -1,18 +1,15 @@
-
-
-  <div class="card" >
-    
+<div class="card">
     <p-table
-      #dt
-      [value]="repairInfo"
-      [paginator]="true"
-      [rows]="10"
-      styleClass="p-datatable-sm"
-      [showCurrentPageReport]="true"
-      responsiveLayout="scroll"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-      [rowsPerPageOptions]="[10, 25, 50]"
-      [globalFilterFields]="[
+        #dt
+        [value]="repairInfo"
+        [paginator]="true"
+        [rows]="10"
+        styleClass="p-datatable-sm"
+        [showCurrentPageReport]="true"
+        responsiveLayout="scroll"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [globalFilterFields]="[
         'compId',
         'repairId',
         'crDt',
@@ -20,68 +17,66 @@
         'isReceived'
       ]"
     >
+        <!-- Table Header -->
+        <ng-template #header>
+            <tr>
+                <th pSortableColumn="compId">Complain ID<p-sortIcon field="compId"></p-sortIcon></th>
+                <th pSortableColumn="repairId">Repair ID<p-sortIcon field="repairId"></p-sortIcon></th>
+                <th pSortableColumn="crDt">Requisition Date<p-sortIcon field="crDt"></p-sortIcon></th>
+                <th pSortableColumn="aging">Machine Downtime<p-sortIcon field="aging"></p-sortIcon></th>
+                <th>Damage Part<p-sortIcon field="damagePart"></p-sortIcon></th>
+                <th>Problem Description<p-sortIcon field="problemDescription"></p-sortIcon></th>
+                <th>Available<p-sortIcon field="availableInHouse"></p-sortIcon></th>
+                <th>Repairable<p-sortIcon field="repairableInHouse"></p-sortIcon></th>
+                <th>Purchase New<p-sortIcon field="purchaseNew"></p-sortIcon></th>
+                <th>Parts Priority<p-sortIcon field="partsPriority"></p-sortIcon></th>
+                <th>Root Cause<p-sortIcon field="rootCause"></p-sortIcon></th>
+                <th *ngIf="approvalType === 'STORE_OFFICER'" pSortableColumn="isReceived">Is Received<p-sortIcon field="isReceived"></p-sortIcon></th>
+                <th
+                    *ngIf="userStore.hasFunctionPermission(['tech_officer_approval','sprecive_status_permission','tech_in_charge_approval','product_manager_approval','technical_manager_approval','tech_in_approval','tech_dgm_approval','storeOfficerForm']) && approvalType !== 'TECHNICIAN'"
+                    pSortableColumn="action"
+                >
+                    Action<p-sortIcon field="action"></p-sortIcon>
+                </th>
+                <th *ngIf="approvalType === 'TECHNICIAN'" pSortableColumn="approvalStatus">Approval Status<p-sortIcon field="approvalStatus"></p-sortIcon></th>
+                <th *ngIf="approvalType === 'TECHNICIAN' || approvalType === 'TECH_IN_CHARGE'"></th>
+                <th *ngIf="userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER'">Approval List</th>
+            </tr>
+        </ng-template>
 
-      <!-- Table Header -->
-      <ng-template #header>
-        <tr>
-          <th pSortableColumn="compId">Complain ID<p-sortIcon field="compId"></p-sortIcon></th>
-          <th pSortableColumn="repairId">Repair ID<p-sortIcon field="repairId"></p-sortIcon></th>
-          <th pSortableColumn="crDt">Requisition Date<p-sortIcon field="crDt"></p-sortIcon></th>
-          <th pSortableColumn="aging">Machine Downtime<p-sortIcon field="aging"></p-sortIcon></th>
-          <th >Damage Part<p-sortIcon field="damagePart"></p-sortIcon></th>
-          <th >Problem Description<p-sortIcon field="problemDescription"></p-sortIcon></th>
-          <th >Available<p-sortIcon field="availableInHouse"></p-sortIcon></th>
-          <th >Repairable<p-sortIcon field="repairableInHouse"></p-sortIcon></th>
-          <th >Purchase New<p-sortIcon field="purchaseNew"></p-sortIcon></th>
-          <th >Parts Priority<p-sortIcon field="partsPriority"></p-sortIcon></th>
-          <th >Root Cause<p-sortIcon field="rootCause"></p-sortIcon></th>
-          <th *ngIf="approvalType === 'STORE_OFFICER'" pSortableColumn="isReceived">Is Received<p-sortIcon field="isReceived"></p-sortIcon></th>
-          <th *ngIf="userStore.hasFunctionPermission(['tech_officer_approval','sprecive_status_permission','tech_in_charge_approval','product_manager_approval','technical_manager_approval','tech_in_approval','tech_dgm_approval','storeOfficerForm']) && approvalType !== 'TECHNICIAN'" pSortableColumn="action">Action<p-sortIcon field="action"></p-sortIcon></th>
-          <th *ngIf="approvalType === 'TECHNICIAN'" pSortableColumn="approvalStatus">Approval Status<p-sortIcon field="approvalStatus"></p-sortIcon></th>
-          <th *ngIf="approvalType === 'TECHNICIAN' || approvalType === 'TECH_IN_CHARGE'"></th>
-          <th *ngIf="userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER'">Approval List</th>
-        </tr>
-      </ng-template>
+        <ng-template #body let-repair>
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.compId }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.repairId }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ repair.aging }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.damagePart }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.problemDescription }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.availableInHouse ? 'Yes' : 'No' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.repairableInHouse ? 'Yes' : 'No' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.purchaseNew ? 'Yes' : 'No' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.partsPriority }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.rootCause }}</td>
 
-   
-      <ng-template #body let-repair >
-        <tr class="hover:bg-gray-50" >
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.compId }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.repairId }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ repair.aging }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.damagePart }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.problemDescription }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.availableInHouse ? 'Yes' : 'No' }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.repairableInHouse ? 'Yes' : 'No' }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.purchaseNew ? 'Yes' : 'No' }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.partsPriority }}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.rootCause }}</td>
+                <!-- STORE_OFFICER Received -->
+                <td *ngIf="approvalType === 'STORE_OFFICER'" class="px-6 py-4 whitespace-nowrap text-sm" [ngClass]="repair.isReceived ? 'text-green-600' : 'text-red-600'">{{ repair.isReceived ? 'Received' : 'Not Received' }}</td>
 
-          <!-- STORE_OFFICER Received -->
-          <td *ngIf="approvalType === 'STORE_OFFICER'" class="px-6 py-4 whitespace-nowrap text-sm" [ngClass]="repair.isReceived ? 'text-green-600' : 'text-red-600'">
-            {{ repair.isReceived ? 'Received' : 'Not Received' }}
-          </td>
+                <td *ngIf="repair.currentUserStatus === 'APPROVED'" class="px-6 py-4 whitespace-nowrap text-sm text-green-500">{{ repair.currentUserStatus }}</td>
 
-
-     
-          <td *ngIf="repair.currentUserStatus === 'APPROVED'" class="px-6 py-4 whitespace-nowrap text-sm text-green-500">{{ repair.currentUserStatus }}</td>
-
-          <!-- Action Dropdown -->
-          <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" 
-          *ngIf="userStore.hasFunctionPermission([
+                <!-- Action Dropdown -->
+                <td
+                    class="px-6 py-4 whitespace-nowrap text-sm w-[12%]"
+                    *ngIf="userStore.hasFunctionPermission([
             'tech_officer_approval','sprecive_status_permission','tech_in_charge_approval',
             'product_manager_approval' , 'technical_manager_approval','tech_in_approval',
             'tech_dgm_approval']) && approvalType !== 'TECHNICIAN' 
             && approvalType !== 'STORE_OFFICER' 
              && approvalType !== 'SP_RECEIVING_OFFICER'
-             && repair.currentUserStatus !== 'APPROVED'">
-            <div class="field">
-              <select
-              
-             
-
-                [ngModel]="
+             && repair.currentUserStatus !== 'APPROVED'"
+                >
+                    <div class="field">
+                        <select
+                            [ngModel]="
                   approvalType === 'TECH_IN_CHARGE' ? repair.techInChargeAppStatus :
                   approvalType === 'PM' ? repair.pmApvStatus :
                   approvalType === 'DGM' ? repair.dgmApvStatus :
@@ -89,56 +84,44 @@
                   approvalType === 'TECHNICAL_MANAGER' ? repair.technicalManagerAppStatus :
                   ''
                 "
-                (change)="onApprovalChange(repair, $event)"
-                class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              >
-                <option value="" selected>Select</option>
-                <option *ngFor="let option of statusOptions" [value]="option.value">{{ option.label }}</option>
-              </select>
-            </div>
-          </td>
+                            (change)="onApprovalChange(repair, $event)"
+                            class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                        >
+                            <option value="" selected>Select</option>
+                            <option *ngFor="let option of statusOptions" [value]="option.value">{{ option.label }}</option>
+                        </select>
+                    </div>
+                </td>
 
+                <!-- SP Receiving Officer Dropdown -->
+                <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && (repair.isReceived=== false || repair.isReceived === null) ">
+                    <div class="field">
+                        <select
+                            [(ngModel)]="repair.isReceived"
+                            (change)="onSPRecvChange(repair, $event)"
+                            class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                        >
+                            <option value="" selected>Select</option>
+                            <option *ngFor="let option of sprecCategoryOptions" [value]="option.value">{{ option.label }}</option>
+                        </select>
+                    </div>
+                </td>
 
-          <!-- SP Receiving Officer Dropdown -->
-          <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && (repair.isReceived=== false || repair.isReceived === null) ">
-            <div class="field">
-              <select 
+                <td *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && repair.isReceived === true " class="px-6 py-4 whitespace-nowrap text-sm text-green-500">Received</td>
 
-                [(ngModel)]="repair.isReceived"
-                (change)="onSPRecvChange(repair, $event)"
-                class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              >
-                <option value="" selected>Select</option>
-                <option *ngFor="let option of sprecCategoryOptions" [value]="option.value">{{ option.label }}</option>
-              </select>
-            </div>
-          </td> 
+                <!-- TECHNICIAN Approval Status -->
+                <td *ngIf="approvalType === 'TECHNICIAN'" style="padding: 12px; white-space: nowrap; font-size: 14px">
+                    <span
+                        style="display: inline-block; padding: 4px 10px; border-radius: 14px; font-weight: 600; font-size: 12px"
+                        [style.background-color]="repair.technicianApprovalUI.bg"
+                        [style.color]="repair.technicianApprovalUI.color"
+                        [style.opacity]="repair.technicianApprovalUI.opacity"
+                    >
+                        {{ repair.technicianApprovalUI.text }}
+                    </span>
+                </td>
 
-
-
-           <td *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && repair.isReceived === true " class="px-6 py-4 whitespace-nowrap text-sm text-green-500">
-            Received
-          </td>
-
-
-
-          <!-- TECHNICIAN Approval Status -->
-           <td *ngIf="approvalType === 'TECHNICIAN'"
-                style="padding:12px; white-space:nowrap; font-size:14px;">
-
-              <span
-                style="display:inline-block; padding:4px 10px;
-                      border-radius:14px; font-weight:600; font-size:12px;"
-                [style.background-color]="repair.technicianApprovalUI.bg"
-                [style.color]="repair.technicianApprovalUI.color"
-                [style.opacity]="repair.technicianApprovalUI.opacity">
-
-                {{ repair.technicianApprovalUI.text }}
-
-              </span>
-            </td>
-
-          <!-- <td *ngIf="approvalType === 'TECHNICIAN'" style="padding:12px; white-space:nowrap; font-size:14px;">
+                <!-- <td *ngIf="approvalType === 'TECHNICIAN'" style="padding:12px; white-space:nowrap; font-size:14px;">
             <span style="display:inline-block; padding:4px 10px; border-radius:14px; font-weight:600; font-size:12px; transition:opacity 0.6s ease-in-out;"
               [style.background-color]="
                 repair.techInChargeAppStatus === 'REJECTED' ||
@@ -195,12 +178,12 @@
             
           </td> -->
 
-          <!-- TECH_IN_CHARGE View/Download -->
-          <td *ngIf="approvalType === 'TECH_IN_CHARGE' || approvalType === 'TECHNICIAN'">
-            <div class="flex " >
-            <i *ngIf="approvalType === 'TECH_IN_CHARGE' || approvalType === 'TECHNICIAN'"  class="pi pi-eye cursor-pointer text-blue-600 hover:text-blue-800" (click)="openApprovalDetails(repair)"></i>
-            <i *ngIf="approvalType === 'TECH_IN_CHARGE' "  class="pi pi-download cursor-pointer text-green-600 hover:text-green-800 ml-2" title="Download Report" (click)="openReport(repair)"></i>
-<!--             
+                <!-- TECH_IN_CHARGE View/Download -->
+                <td *ngIf="approvalType === 'TECH_IN_CHARGE' || approvalType === 'TECHNICIAN'">
+                    <div class="flex">
+                        <i *ngIf="approvalType === 'TECH_IN_CHARGE' || approvalType === 'TECHNICIAN'" class="pi pi-eye cursor-pointer text-blue-600 hover:text-blue-800" (click)="openApprovalDetails(repair)"></i>
+                        <i *ngIf="approvalType === 'TECH_IN_CHARGE' " class="pi pi-download cursor-pointer text-green-600 hover:text-green-800 ml-2" title="Download Report" (click)="openReport(repair)"></i>
+                        <!--             
                <span  (click)="openRejectForm(repair)"  *ngIf="hasAnyRejection(repair) && approvalType === 'TECHNICIAN' " 
                 style="display: inline-block; background-color: #FEE2E2; color: #1b8c99; 
                         padding: 3px 5px; border-radius: 50%; font-weight: bold; 
@@ -208,178 +191,123 @@
                 title="One or more approvals were rejected">
               !
             </span> -->
-          </div>
+                    </div>
+                </td>
 
-        
+                <!-- STORE_OFFICER Form View -->
+                <td *ngIf="userStore.hasFunctionPermission('storeOfficerForm') && approvalType === 'STORE_OFFICER'" class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <i class="pi pi-eye cursor-pointer text-blue-600 hover:text-blue-800" (click)="openStoreForm(repair)"></i>
+                </td>
 
-          </td>
+                <!-- TECHNICAL_OFFICER Approval List -->
+                <td *ngIf="userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER'">
+                    <div class="custom-select">
+                        <div class="select-header" tabindex="0" (click)="toggleDropdown(repair, $event)">
+                            <div class="selected-container">
+                                <span *ngIf="!repair.approvalCategories?.length" class="placeholder">Select</span>
+                                <span class="selected" *ngFor="let c of repair.approvalCategories">{{ getLabel(c) }}</span>
+                            </div>
+                            <span class="arrow">▾</span>
+                        </div>
+                        <div class="select-dropdown" *ngIf="repair.showDropdown">
+                            <div class="select-option" *ngFor="let option of categoryOptions" (click)="toggleOption(repair, option.value, $event)">
+                                <span class="checkbox" [class.checked]="repair.approvalCategories?.includes(option.value)"></span>
+                                <span class="label">{{ option.label }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
 
-          <!-- STORE_OFFICER Form View -->
-          <td *ngIf="userStore.hasFunctionPermission('storeOfficerForm') && approvalType === 'STORE_OFFICER'" class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-            <i class="pi pi-eye cursor-pointer text-blue-600 hover:text-blue-800" (click)="openStoreForm(repair)"></i>
-          </td>
+            <!-- Nested Spare Parts -->
+            <tr *ngIf="repair.spareParts?.length > 0">
+                <td colspan="7" class="px-6 py-2">
+                    <div class="bg-gray-50 p-3 rounded-lg">
+                        <h6 class="text-xs font-semibold mb-2">Spare Parts</h6>
+                        <table class="min-w-full bg-white border">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Part Name</th>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Part ID</th>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Quantity</th>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Info</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let sp of repair.spareParts" class="hover:bg-gray-100">
+                                    <td class="px-3 py-1 text-sm text-gray-900">{{ sp.partsName }}</td>
+                                    <td class="px-3 py-1 text-sm text-gray-900">{{ sp.partId }}</td>
+                                    <td class="px-3 py-1 text-sm text-gray-900">{{ sp.qty }}</td>
 
-          <!-- TECHNICAL_OFFICER Approval List -->
-          <td *ngIf="userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER'">
-            <div class="custom-select">
-              <div class="select-header" tabindex="0" (click)="toggleDropdown(repair, $event)">
-                <div class="selected-container">
-                  <span *ngIf="!repair.approvalCategories?.length" class="placeholder">Select</span>
-                  <span class="selected" *ngFor="let c of repair.approvalCategories">{{ getLabel(c) }}</span>
-                </div>
-                <span class="arrow">▾</span>
-              </div>
-              <div class="select-dropdown" *ngIf="repair.showDropdown">
-                <div class="select-option" *ngFor="let option of categoryOptions" (click)="toggleOption(repair, option.value, $event)">
-                  <span class="checkbox" [class.checked]="repair.approvalCategories?.includes(option.value)"></span>
-                  <span class="label">{{ option.label }}</span>
-                </div>
-              </div>
-            </div>
-          </td>
-        </tr>
-
-        <!-- Nested Spare Parts -->
-        <tr *ngIf="repair.spareParts?.length > 0">
-          <td colspan="7" class="px-6 py-2">
-            <div class="bg-gray-50 p-3 rounded-lg">
-              <h6 class="text-xs font-semibold mb-2">Spare Parts</h6>
-              <table class="min-w-full bg-white border">
-                <thead class="bg-gray-200">
-                  <tr>
-                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Part Name</th>
-                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Part ID</th>
-                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Quantity</th>
-                    <th class="px-3 py-1 text-left text-xs font-medium text-gray-700 uppercase">Info</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let sp of repair.spareParts" class="hover:bg-gray-100">
-                    <td class="px-3 py-1 text-sm text-gray-900">{{ sp.partsName }}</td>
-                    <td class="px-3 py-1 text-sm text-gray-900">{{ sp.partId }}</td>
-                    <td class="px-3 py-1 text-sm text-gray-900">{{ sp.qty }}</td>
-                   
-                    <td class="px-3 py-1 text-sm">
-                              <i
-                                class="pi pi-exclamation-circle text-blue-600 cursor-pointer text-lg"
-                                title="View Part Details"
-                                (click)="openPartPopup(sp)"
-                              ></i>
-                            </td>
-
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-        </tr>
-
-      </ng-template>
-
+                                    <td class="px-3 py-1 text-sm">
+                                        <i class="pi pi-exclamation-circle text-blue-600 cursor-pointer text-lg" title="View Part Details" (click)="openPartPopup(sp)"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
     </p-table>
-
-  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<p-dialog
-  header="Part Details"
-  [(visible)]="showPartPopup"
-  [modal]="true"
-  [style]="{ width: '55vw' , height: '80vh' }"
-  [closable]="true">
-
-
-
-
-<div *ngIf="selectedPart" class="w-full p-2">
-  <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
-    <!-- Header Row -->
-    <div class="flex bg-gray-200 text-gray-700 text-xs font-semibold uppercase rounded-md px-3 py-2">
-      <span class="flex-1">Part Name</span>
-      <span class="w-24 text-center">Part ID</span>
-      <span class="w-20 text-right">Qty</span>
-    </div>
-
-    <!-- Data Row -->
-    <div class="flex items-center bg-white hover:bg-gray-100 transition rounded-md px-3 py-2 mt-1 text-sm text-gray-900">
-      <span class="flex-1 font-medium">{{ selectedPart.partsName }}</span>
-      <span class="w-24 text-center">{{ selectedPart.partId }}</span>
-      <span class="w-20 text-right font-semibold">{{ selectedPart.qty }}</span>
-    </div>
-  </div>
-
-  <!-- Available in Store -->
-  <div class="mb-3 mt-3">
-    <label class="block font-medium mb-1">Available in Store?</label>
-    <select class="w-full border p-2 rounded" [(ngModel)]="selectedPart.availableINStore" [disabled]="approvalType !== 'TECHNICAL_OFFICER' ">
-      <option [ngValue]="true">Yes</option>
-      <option [ngValue]="false">No</option>
-    </select>
-  </div>
-
-  <!-- Store Selection -->
-  <div *ngIf="selectedPart?.availableINStore === true" class="mb-3">
-    <label class="flex font-medium mb-1">Store <span class="text-red-500">*</span></label>
-    <p-select
-    [disabled]="approvalType !== 'TECHNICAL_OFFICER' "
-      [(ngModel)]="selectedPart.partsAvailableStore"
-      [options]="unitOptions"
-      optionLabel="label"
-      optionValue="value"
-      placeholder="Select Store"
-      [filter]="true"
-      appendTo="body"
-      class="w-full z-100"
-    ></p-select>
-  </div>
-
-  <!-- Remarks if not available -->
-  <div *ngIf="selectedPart.availableINStore === false" class="mb-3">
-    <label>Remarks <span class="text-red-500">*</span></label>
-    <textarea
-    [disabled]="approvalType !== 'TECHNICAL_OFFICER' "
-      class="w-full border p-2 rounded"
-      pInputTextarea
-      [(ngModel)]="selectedPart.remarks"
-      rows="4"
-      placeholder="Enter reason (required)"
-    ></textarea>
-  </div>
-
-  <!-- Save/Update Button -->
-  <div class="flex justify-end mt-3" *ngIf="approvalType === 'TECHNICAL_OFFICER' ">
-    <button
-      class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-      (click)="savePartDetails()"
-    >
-       Update
-    </button>
-  </div>
 </div>
-  
 
+<p-dialog header="Part Details" [(visible)]="showPartPopup" [modal]="true" [style]="{ width: '55vw' , height: '80vh' }" [closable]="true">
+    <div *ngIf="selectedPart" class="w-full p-2">
+        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+            <!-- Header Row -->
+            <div class="flex bg-gray-200 text-gray-700 text-xs font-semibold uppercase rounded-md px-3 py-2">
+                <span class="flex-1">Part Name</span>
+                <span class="w-24 text-center">Part ID</span>
+                <span class="w-20 text-right">Qty</span>
+            </div>
+
+            <!-- Data Row -->
+            <div class="flex items-center bg-white hover:bg-gray-100 transition rounded-md px-3 py-2 mt-1 text-sm text-gray-900">
+                <span class="flex-1 font-medium">{{ selectedPart.partsName }}</span>
+                <span class="w-24 text-center">{{ selectedPart.partId }}</span>
+                <span class="w-20 text-right font-semibold">{{ selectedPart.qty }}</span>
+            </div>
+        </div>
+
+        <!-- Available in Store -->
+        <div class="mb-3 mt-3">
+            <label class="block font-medium mb-1">Available in Store?</label>
+            <select class="w-full border p-2 rounded" [(ngModel)]="selectedPart.availableINStore" [disabled]="approvalType !== 'TECHNICAL_OFFICER' ">
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+            </select>
+        </div>
+
+        <!-- Store Selection -->
+        <div *ngIf="selectedPart?.availableINStore === true" class="mb-3">
+            <label class="flex font-medium mb-1">Store <span class="text-red-500">*</span></label>
+            <p-select
+                [disabled]="approvalType !== 'TECHNICAL_OFFICER' "
+                [(ngModel)]="selectedPart.partsAvailableStore"
+                [options]="unitOptions"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select Store"
+                [filter]="true"
+                appendTo="body"
+                class="w-full z-100"
+            ></p-select>
+        </div>
+
+        <!-- Remarks if not available -->
+        <div *ngIf="selectedPart.availableINStore === false" class="mb-3">
+            <label>Remarks <span class="text-red-500">*</span></label>
+            <textarea [disabled]="approvalType !== 'TECHNICAL_OFFICER' " class="w-full border p-2 rounded" pInputTextarea [(ngModel)]="selectedPart.remarks" rows="4" placeholder="Enter reason (required)"></textarea>
+        </div>
+
+        <!-- Save/Update Button -->
+        <div class="flex justify-end mt-3" *ngIf="approvalType === 'TECHNICAL_OFFICER' ">
+            <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" (click)="savePartDetails()">Update</button>
+        </div>
+    </div>
 </p-dialog>
 
-
-
- 
 <p-dialog header="Approval Details" [(visible)]="showApprovalDialog" [modal]="true" [style]="{ width: '65vw' }" [breakpoints]="{ '960px': '95vw' }" [draggable]="false" [resizable]="false">
     <ng-container *ngIf="selectedRepair">
         <table class="min-w-full text-sm border">
@@ -393,7 +321,6 @@
             </thead>
 
             <tbody>
-        
                 <tr *ngIf="hasApproval('TECH_IN_CHARGE')">
                     <td class="px-3 py-2">Tech In-Charge</td>
                     <td class="px-3 py-2">
@@ -419,14 +346,11 @@
                         </span>
                     </td>
                     <td class="px-3 py-2">{{ selectedRepair.techInChargeAppDate ? (selectedRepair.techInChargeAppDate | date:'yyyy-MM-dd hh:mm a') : '-' }}</td>
-                     <td class="px-3 py-2">
-      <ng-container *ngIf="selectedRepair.techInChargeRejectDate; " >
-        Rejected on {{ selectedRepair.techInChargeRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.techInChargeremarks }}
-      </ng-container>
-    </td>
+                    <td class="px-3 py-2">
+                        <ng-container *ngIf="selectedRepair.techInChargeRejectDate; "> Rejected on {{ selectedRepair.techInChargeRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.techInChargeremarks }} </ng-container>
+                    </td>
                 </tr>
 
-            
                 <tr *ngIf="hasApproval('TECHNICAL_OFFICER')">
                     <td class="px-3 py-2">Technical Officer</td>
                     <td class="px-3 py-2">
@@ -452,14 +376,11 @@
                         </span>
                     </td>
                     <td class="px-3 py-2">{{ selectedRepair.technicalOfficerAppDate ? (selectedRepair.technicalOfficerAppDate | date:'yyyy-MM-dd hh:mm a') : '-' }}</td>
-               <td class="px-3 py-2">
-                        <ng-container *ngIf="selectedRepair.technicalOfficerRejectDate;">
-                          Rejected on {{ selectedRepair.technicalOfficerRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.technicalOfficerremarks }}
-                        </ng-container>
-    </td>
-                  </tr>
+                    <td class="px-3 py-2">
+                        <ng-container *ngIf="selectedRepair.technicalOfficerRejectDate;"> Rejected on {{ selectedRepair.technicalOfficerRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.technicalOfficerremarks }} </ng-container>
+                    </td>
+                </tr>
 
-            
                 <tr *ngIf="hasApproval('TECHNICAL_MANAGER')">
                     <td class="px-3 py-2">Technical Manager</td>
                     <td class="px-3 py-2">
@@ -485,14 +406,11 @@
                         </span>
                     </td>
                     <td class="px-3 py-2">{{ selectedRepair.technicalManagerAppDate ? (selectedRepair.technicalManagerAppDate | date:'yyyy-MM-dd hh:mm a') : '-' }}</td>
-                  <td class="px-3 py-2">
-      <ng-container *ngIf="selectedRepair.technicalManagerRejectDate;" >
-        Rejected on {{ selectedRepair.technicalManagerRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.technicalManagerremarks }}
-      </ng-container>
-    </td>
-                  </tr>
+                    <td class="px-3 py-2">
+                        <ng-container *ngIf="selectedRepair.technicalManagerRejectDate;"> Rejected on {{ selectedRepair.technicalManagerRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.technicalManagerremarks }} </ng-container>
+                    </td>
+                </tr>
 
-            
                 <tr *ngIf="hasApproval('PM')">
                     <td class="px-3 py-2">Production Manager</td>
                     <td class="px-3 py-2">
@@ -518,14 +436,11 @@
                         </span>
                     </td>
                     <td class="px-3 py-2">{{ selectedRepair.pmApvDt ? (selectedRepair.pmApvDt | date:'yyyy-MM-dd hh:mm a') : '-' }}</td>
-                <td class="px-3 py-2">
-      <ng-container *ngIf="selectedRepair.pmRejectDate; ">
-        Rejected on {{ selectedRepair.pmRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.pMremarks }}
-      </ng-container>
-    </td>
-                  </tr>
+                    <td class="px-3 py-2">
+                        <ng-container *ngIf="selectedRepair.pmRejectDate; "> Rejected on {{ selectedRepair.pmRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.pMremarks }} </ng-container>
+                    </td>
+                </tr>
 
-        
                 <tr *ngIf="hasApproval('DGM')">
                     <td class="px-3 py-2">DGM</td>
                     <td class="px-3 py-2">
@@ -551,13 +466,10 @@
                         </span>
                     </td>
                     <td class="px-3 py-2">{{ selectedRepair.dgmApvDt ? (selectedRepair.dgmApvDt | date:'yyyy-MM-dd hh:mm a') : '-' }}</td>
-                              <td class="px-3 py-2">
-                      <ng-container *ngIf="selectedRepair.dgmRejectDate;">
-                        Rejected on {{ selectedRepair.dgmRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.dgMremarks
- }}
-                      </ng-container>
+                    <td class="px-3 py-2">
+                        <ng-container *ngIf="selectedRepair.dgmRejectDate;"> Rejected on {{ selectedRepair.dgmRejectDate | date:'yyyy-MM-dd hh:mm a' }} for {{ selectedRepair.dgMremarks }} </ng-container>
                     </td>
-                  </tr>
+                </tr>
             </tbody>
         </table>
     </ng-container>
@@ -579,10 +491,7 @@
 
             <div class="field">
                 <label class="text-sm font-medium text-gray-700">store Delivery Time</label>
-                <input type="datetime-local" disabled="true"
-                   [value]="selectedRepair.storeDeliveryDate ? (selectedRepair.storeDeliveryDate | date:'yyyy-MM-ddTHH:mm') : getCurrentDateTimeLocal()"
-                class="p-inputtext p-component w-full" />
-
+                <input type="datetime-local" disabled="true" [value]="selectedRepair.storeDeliveryDate ? (selectedRepair.storeDeliveryDate | date:'yyyy-MM-ddTHH:mm') : getCurrentDateTimeLocal()" class="p-inputtext p-component w-full" />
             </div>
         </div>
 
@@ -605,55 +514,22 @@
     </form>
 </p-dialog>
 
+<p-dialog header="Reject Repair" [(visible)]="showRejectDialog" [modal]="true" [style]="{ width: '30vw' }" [draggable]="false" [resizable]="false">
+    <div class="flex flex-col gap-3">
+        <label class="text-sm font-medium text-gray-700"> Rejection Remarks <span class="text-red-500">*</span> </label>
 
+        <textarea rows="4" [(ngModel)]="rejectRemarks" class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm" placeholder="Enter reason for rejection"></textarea>
 
-<p-dialog
-  header="Reject Repair"
-  [(visible)]="showRejectDialog"
-  [modal]="true"
-  [style]="{ width: '30vw' }"
-  [draggable]="false"
-  [resizable]="false"
->
-  <div class="flex flex-col gap-3">
-    <label class="text-sm font-medium text-gray-700">
-      Rejection Remarks <span class="text-red-500">*</span>
-    </label>
+        <div class="flex justify-end gap-2 mt-3">
+            <button type="button" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400" (click)="showRejectDialog = false">Cancel</button>
 
-    <textarea
-      rows="4"
-      [(ngModel)]="rejectRemarks"
-      class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm"
-      placeholder="Enter reason for rejection"
-    ></textarea>
-
-    <div class="flex justify-end gap-2 mt-3">
-      <button
-        type="button"
-        class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400"
-        (click)="showRejectDialog = false"
-      >
-        Cancel
-      </button>
-
-      <button
-        type="button"
-        class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
-        (click)="submitRejection()"
-      >
-        Reject
-      </button>
+            <button type="button" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" (click)="submitRejection()">Reject</button>
+        </div>
     </div>
-  </div>
 </p-dialog>
 
 <p-dialog header="Update Rejected Repair" [(visible)]="showRejectForm" [modal]="true" [style]="{width: '800px'}" [closable]="true">
-  <app-sp-form [selecteditem]="rejectedItem" (saved)="onFormsaved()"></app-sp-form>
+    <app-sp-form [selecteditem]="rejectedItem" (saved)="onFormsaved()"></app-sp-form>
 </p-dialog>
 
-
-
-
-
 <p-confirmDialog appendTo="body"></p-confirmDialog>
-
