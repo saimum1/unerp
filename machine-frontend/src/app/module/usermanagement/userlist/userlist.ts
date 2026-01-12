@@ -11,6 +11,8 @@ import { Csloader } from '@/elements/cloader/csloader/csloader';
 import { RegisterUserComponent } from "../registeruser/registeruser";
 import { environment } from 'src/environments/environment';
 import { Tooltip } from "primeng/tooltip";
+import { IconField } from "primeng/iconfield";
+import { InputIcon } from "primeng/inputicon";
 
 @Component({
   selector: 'app-userlist',
@@ -25,7 +27,8 @@ import { Tooltip } from "primeng/tooltip";
     ConfirmDialogModule,
     ToastModule // <-- ADD THIS TO IMPORTS
     ,
-    Tooltip
+    Tooltip,
+    IconField
 ],
   providers: [ConfirmationService, MessageService],
   templateUrl: './userlist.html',
@@ -67,6 +70,14 @@ export class Userlist implements OnInit {
       });
   }
 
+
+  onGlobalFilter(table: any, event: Event): void {
+  const input = event.target as HTMLInputElement;
+  table.filterGlobal(input.value, 'contains');
+}
+
+
+
   onAction(event: any, user: any) {
     const selectElement = event.target as HTMLSelectElement;
     const action = selectElement.value;
@@ -80,6 +91,8 @@ export class Userlist implements OnInit {
   }
 
   
+
+
 
   editUser(user: any) {
     console.log('Edit user', user);

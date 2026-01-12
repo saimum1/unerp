@@ -20,6 +20,7 @@
         <!-- Table Header -->
         <ng-template #header>
             <tr>
+                <th pSortableColumn="compId">Sl<p-sortIcon ></p-sortIcon></th>
                 <th pSortableColumn="compId">Complain ID<p-sortIcon field="compId"></p-sortIcon></th>
                 <th pSortableColumn="repairId">Repair ID<p-sortIcon field="repairId"></p-sortIcon></th>
                 <th pSortableColumn="crDt">Requisition Date<p-sortIcon field="crDt"></p-sortIcon></th>
@@ -44,8 +45,10 @@
             </tr>
         </ng-template>
 
-        <ng-template #body let-repair>
+        <ng-template #body let-repair let-i="rowIndex">
             <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"> {{ i + 1 }}.</td>
+
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.compId }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.repairId }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>

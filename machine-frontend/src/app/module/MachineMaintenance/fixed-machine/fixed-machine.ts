@@ -1,68 +1,3 @@
-// import { Component, OnInit } from '@angular/core';
-// import { CommonModule } from '@angular/common';
-// import { TableModule } from 'primeng/table';
-// import { InputTextModule } from 'primeng/inputtext';
-// import { IconFieldModule } from 'primeng/iconfield';
-// import { InputIconModule } from 'primeng/inputicon';
-// import { MachineComplainI, MachineComplainService } from '@/service/machine-complain-service';
-
-// // interface FixedMachineRow {
-
-// //     compId: string;
-// //     zoneId: string;
-// //     machineID: string;
-// //     operatorId: string;
-// //     shift: string;
-// //     issueType: string;
-// //     issueDescription: string;
-// //     fixedBy: string;
-// //     issueDate: string;
-// //     repairStartTime: string;
-// //     repairEndTime: string;
-// //     status: string;
-// // }
-
-// @Component({
-//     selector: 'app-fixed-machine',
-//     standalone: true,
-//     imports: [
-//         CommonModule,
-//         TableModule,
-//         InputTextModule,
-//         IconFieldModule,
-//         InputIconModule
-//     ],
-//     templateUrl: './fixed-machine.html',
-//     styleUrl: './fixed-machine.scss'
-// })
-// export class FixedMachine implements OnInit {
-
-//     rows: MachineComplainI[] = [];
-
-//   constructor(private service: MachineComplainService) {}
-
-//   ngOnInit(): void {
-//     this.loadFixedMachines();
-//   }
-
-//   loadFixedMachines() {
-//     this.service.getAll().subscribe({
-//       next: (data) => {
-//         // ✅ FILTER ONLY FIXED
-//         this.rows = data.filter(x => x.status === 'Fixed');
-//       },
-//       error: (err) => console.error('Failed to load fixed machines', err)
-//     });
-//   }
-
-//   onGlobalFilter(dt: any, event: Event) {
-//     const input = event.target as HTMLInputElement | null;
-//     dt.filterGlobal(input?.value ?? '', 'contains');
-//   }
-// }
-
-
-
 
 
 import { Component, OnInit } from '@angular/core';
@@ -75,7 +10,6 @@ import { Observable } from 'rxjs';
 import { Toast } from "primeng/toast";
 import { TableModule } from "primeng/table";
 import { IconField } from "primeng/iconfield";
-import { InputIcon } from "primeng/inputicon";
 
 // Matching Backend RepairTicket Model
 export interface RepairTicketI {
@@ -130,7 +64,7 @@ export interface MachineDetailsVM {
 @Component({
   selector: 'app-fixed-machine',
   standalone: true,
-  imports: [CommonModule, DialogModule,  TableModule, IconField, InputIcon],
+  imports: [CommonModule, DialogModule,  TableModule, IconField],
     templateUrl: './fixed-machine.html',
     styleUrl: './fixed-machine.scss'
 })
