@@ -836,11 +836,32 @@ namespace garmentsiq.Services
 
                 if (sprecieving) repairSql.Append(@" AND StoreDeliveryDate IS NOT NULL ");
                 if (isTechOfficer) repairSql.Append(@" AND (TechInChargeAppStatus = 'APPROVED' ) ");
-                if (isTechManager) repairSql.Append(@" AND TechnicalManagerAppStatus = 'PENDING' or TechnicalManagerAppStatus = 'APPROVED' or TechnicalManagerAppStatus = 'REJECTED' ");
-                if (isPM) repairSql.Append(@" AND PMApvStatus = 'PENDING' or PMApvStatus = 'APPROVED' or PMApvStatus = 'REJECTED' ");
-                if (isTechDGM) repairSql.Append(@" AND DGMApvStatus = 'PENDING'   or DGMApvStatus = 'APPROVED' or DGMApvStatus = 'REJECTED' ");
+           
+                // if (isTechManager) repairSql.Append(@" AND TechnicalManagerAppStatus = 'PENDING' or TechnicalManagerAppStatus = 'APPROVED' or TechnicalManagerAppStatus = 'REJECTED' ");
+                // if (isPM) repairSql.Append(@" AND PMApvStatus = 'PENDING' or PMApvStatus = 'APPROVED' or PMApvStatus = 'REJECTED' ");
+                // if (isTechDGM) repairSql.Append(@" AND DGMApvStatus = 'PENDING'   or DGMApvStatus = 'APPROVED' or DGMApvStatus = 'REJECTED' ");
 
+                if (isTechManager)
+                {
+                    repairSql.Append(" AND TechnicalManagerAppStatus IS NOT NULL AND TechInChargeAppStatus = 'APPROVED'");
+                }
 
+                if (isPM)
+                {
+                    repairSql.Append(@"
+                        AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
+                        AND PMApvStatus IS NOT NULL AND TechInChargeAppStatus = 'APPROVED'
+                    ");
+                }
+
+                if (isTechDGM)
+                {
+                    repairSql.Append(@"
+                        AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
+                        AND (PMApvStatus IS NULL OR PMApvStatus = 'APPROVED')
+                        AND DGMApvStatus IS NOT NULL AND TechInChargeAppStatus = 'APPROVED'
+                    ");
+                }
 
                 repairSql.Append(" ORDER BY ReqDate DESC;");
 

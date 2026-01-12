@@ -100,7 +100,7 @@
 
 
           <!-- SP Receiving Officer Dropdown -->
-          <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && repair.isReceived=== false ">
+          <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && (repair.isReceived=== false || repair.isReceived === null) ">
             <div class="field">
               <select 
 
