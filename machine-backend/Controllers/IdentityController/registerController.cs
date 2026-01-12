@@ -19,19 +19,36 @@ namespace garmentsiq.IdentityControllers
             _logger = logger;
         }
 
+        // [HttpPost("register")]
+        // public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
+        // {
+        //     if (string.IsNullOrWhiteSpace(dto.UserCode) || string.IsNullOrWhiteSpace(dto.Password))
+        //         return BadRequest(new { success = false, message = "UserCode and Password are required." });
+
+        //     var result = await _registrationService.RegisterUserAsync(dto);
+
+        //     if (!result)
+        //         return StatusCode(500, new { success = false, message = "User registration failed." });
+
+        //     return Ok(new { success = true, message = "User registered successfully." });
+        // }
+
+
+
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
-        {
-            if (string.IsNullOrWhiteSpace(dto.UserCode) || string.IsNullOrWhiteSpace(dto.Password))
-                return BadRequest(new { success = false, message = "UserCode and Password are required." });
+public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
+{
+    if (string.IsNullOrWhiteSpace(dto.UserCode) || string.IsNullOrWhiteSpace(dto.Password))
+        return BadRequest(new { success = false, message = "UserCode and Password are required." });
 
-            var result = await _registrationService.RegisterUserAsync(dto);
+    var (Success, Message) = await _registrationService.RegisterUserAsync(dto);
 
-            if (!result)
-                return StatusCode(500, new { success = false, message = "User registration failed." });
+    if (!Success)
+        return BadRequest(new { success = false, message = Message });
 
-            return Ok(new { success = true, message = "User registered successfully." });
-        }
+    return Ok(new { success = true, message = Message });
+}
+
 
     
         [HttpGet("user")]

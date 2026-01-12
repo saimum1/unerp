@@ -73,7 +73,7 @@ export class RegisterUserComponent implements OnInit {
         id: this.selectedata.id || null,
         userCode: this.selectedata.userCode || '',
         email: this.selectedata.email || '',
-        password: '',
+        password:this.selectedata.password || '',
         unitid: this.selectedata.unitId || null,
         zoneid: this.selectedata.zoneId || null,
         fullName: this.selectedata.fullName || '',

@@ -1,6 +1,7 @@
 
 
-  <div class="card">
+  <div class="card" >
+    
     <p-table
       #dt
       [value]="repairInfo"
@@ -43,8 +44,8 @@
       </ng-template>
 
    
-      <ng-template #body let-repair>
-        <tr class="hover:bg-gray-50">
+      <ng-template #body let-repair >
+        <tr class="hover:bg-gray-50" >
           <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.compId }}</td>
           <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.repairId }}</td>
           <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>
@@ -65,7 +66,6 @@
 
      
           <td *ngIf="repair.currentUserStatus === 'APPROVED'" class="px-6 py-4 whitespace-nowrap text-sm text-green-500">{{ repair.currentUserStatus }}</td>
-
 
           <!-- Action Dropdown -->
           <td class="px-6 py-4 whitespace-nowrap text-sm w-[12%]" 
@@ -123,7 +123,22 @@
 
 
           <!-- TECHNICIAN Approval Status -->
-          <td *ngIf="approvalType === 'TECHNICIAN'" style="padding:12px; white-space:nowrap; font-size:14px;">
+           <td *ngIf="approvalType === 'TECHNICIAN'"
+                style="padding:12px; white-space:nowrap; font-size:14px;">
+
+              <span
+                style="display:inline-block; padding:4px 10px;
+                      border-radius:14px; font-weight:600; font-size:12px;"
+                [style.background-color]="repair.technicianApprovalUI.bg"
+                [style.color]="repair.technicianApprovalUI.color"
+                [style.opacity]="repair.technicianApprovalUI.opacity">
+
+                {{ repair.technicianApprovalUI.text }}
+
+              </span>
+            </td>
+
+          <!-- <td *ngIf="approvalType === 'TECHNICIAN'" style="padding:12px; white-space:nowrap; font-size:14px;">
             <span style="display:inline-block; padding:4px 10px; border-radius:14px; font-weight:600; font-size:12px; transition:opacity 0.6s ease-in-out;"
               [style.background-color]="
                 repair.techInChargeAppStatus === 'REJECTED' ||
@@ -158,13 +173,7 @@
                 !repair.pmApvStatus || repair.pmApvStatus === 'PENDING' ||
                 !repair.dgmApvStatus || repair.dgmApvStatus === 'PENDING' ? '0.75' : '1'
               "
-              title="
-                Tech In-Charge: {{ repair.techInChargeAppStatus || 'PENDING' }}
-                | Tech Officer: {{ repair.technicalOfficerAppStatus || 'PENDING' }}
-                | Tech Manager: {{ repair.technicalManagerAppStatus || 'PENDING' }}
-                | PM: {{ repair.pmApvStatus || 'PENDING' }}
-                | DGM: {{ repair.dgmApvStatus || 'PENDING' }}
-              "
+         
             >
               {{
                 !repair.techInChargeAppStatus || repair.techInChargeAppStatus === 'PENDING' ? 'Waiting for Tech In-Charge' :
@@ -184,7 +193,7 @@
               }}
             </span>
             
-          </td>
+          </td> -->
 
           <!-- TECH_IN_CHARGE View/Download -->
           <td *ngIf="approvalType === 'TECH_IN_CHARGE' || approvalType === 'TECHNICIAN'">

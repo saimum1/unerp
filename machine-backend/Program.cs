@@ -70,6 +70,8 @@ builder.Services.AddCors(options =>
                 "http://127.0.0.1:4200",
                 "http://localhost:4200",
                 "http://127.0.0.1:5006",
+                "http://192.168.10.232:81",  
+                "http://192.168.10.232", 
                 "http://localhost:5006",
                 "http://127.0.0.1:5000",  // Add your API port
                 "http://localhost:5000"    // Add your API port

@@ -25,79 +25,186 @@ namespace garmentsiq.IdentityServices
             _mailService = mailService;
         }
 
-        public async Task<bool> RegisterUserAsync(UserRegisterDto dto)
-        { 
-            try
-            {
-                // Hash the password using Identity
-                var hashedPassword = _passwordService.HashPassword(dto.Password);
+        // public async Task<bool> RegisterUserAsync(UserRegisterDto dto)
+        // { 
+        //     try
+        //     {
+        //         // Hash the password using Identity
+        //         var hashedPassword = _passwordService.HashPassword(dto.Password);
 
-                string sql = @"
-                    INSERT INTO userinfo
-                    (UserCode, Email, PasswordHash, FullName, PhotoUrl, PermissionGroupId, IsActive, CreatedAt,RoleId , ZoneId, UnitId ,UserType)
-                    VALUES
-                    (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
+        //         string sql = @"
+        //             INSERT INTO userinfo
+        //             (UserCode, Email, PasswordHash, FullName, PhotoUrl, PermissionGroupId, IsActive, CreatedAt,RoleId , ZoneId, UnitId ,UserType)
+        //             VALUES
+        //             (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
 
-                var result = await _dapper.ExecuteAsync(sql, 
-                    Data.DatabaseConnectionName.Maintenance,
-                    new
-                    {
-                        dto.UserCode,
-                        dto.Email,
-                        PasswordHash = hashedPassword,
-                        dto.FullName,
-                        dto.PhotoUrl,
-                        dto.PermissionGroupId,
-                        dto.RoleId,
-                        dto.ZoneId,
-                        dto.UnitId,
-                        dto.UserType
-                    });
+        //         var result = await _dapper.ExecuteAsync(sql, 
+        //             Data.DatabaseConnectionName.Maintenance,
+        //             new
+        //             {
+        //                 dto.UserCode,
+        //                 dto.Email,
+        //                 PasswordHash = dto.Password,
+        //                 dto.FullName,
+        //                 dto.PhotoUrl,
+        //                 dto.PermissionGroupId,
+        //                 dto.RoleId,
+        //                 dto.ZoneId,
+        //                 dto.UnitId,
+        //                 dto.UserType
+        //             });
 
-                if (result > 0)
-                {
-                    _logger.LogInformation("User {Email} registered successfully.", dto.Email);
+        //         if (result > 0)
+        //         {
+        //             _logger.LogInformation("User {Email} registered successfully.", dto.Email);
 
-                    if(dto.SendMail == true)
-                    {
+        //             if(dto.SendMail == true)
+        //             {
                     
-                    try
-                    {
-                        string frontendDomain = dto.ClientDomain ?? "domain not provided"; 
+        //             try
+        //             {
+        //                 string frontendDomain = dto.ClientDomain ?? "domain not provided"; 
 
-                        string emailBody = $@"
-                            <p>Hello {dto.FullName},</p>
-                            <p>Your user account has been created on <b>{frontendDomain}</b>.</p>
-                            <p><b>Temporary Password:</b> {dto.Password}</p>
-                            <p>Please login and change your password immediately.</p>
-                            <br/>
-                            <p>ERP Team</p>";
+        //                 string emailBody = $@"
+        //                     <p>Hello {dto.FullName},</p>
+        //                     <p>Your user account has been created on <b>{frontendDomain}</b>.</p>
+        //                     <p><b>Temporary Password:</b> {dto.Password}</p>
+        //                     <p>Please login and change your password immediately.</p>
+        //                     <br/>
+        //                     <p>ERP Team</p>";
 
-                        await _mailService.SendEmailAsync(
-                            dto.Email,
-                            "ERP Account Created",
-                            emailBody
-                        );
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.LogWarning(ex, "User created but email not sent to {Email}", dto.Email);
-                    }
+        //                 await _mailService.SendEmailAsync(
+        //                     dto.Email,
+        //                     "ERP Account Created",
+        //                     emailBody
+        //                 );
+        //             }
+        //             catch (Exception ex)
+        //             {
+        //                 _logger.LogWarning(ex, "User created but email not sent to {Email}", dto.Email);
+        //             }
                       
-                    }
-                }
+        //             }
+        //         }
  
 
-                return result > 0;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error registering user {UserCode}", dto.UserCode);
-                return false;
-            }
+        //         return result > 0;
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         _logger.LogError(ex, "Error registering user {UserCode}", dto.UserCode);
+        //         return false;
+        //     }
+        // }
+
+
+public async Task<(bool Success, string Message)> RegisterUserAsync(UserRegisterDto dto)
+{ 
+    try
+    {
+        // 1️⃣ Check if UserCode already exists
+        string checkUserCodeSql = @"
+            SELECT COUNT(1) 
+            FROM userinfo 
+            WHERE UserCode = @UserCode";
+
+        var userCodeExists = await _dapper.QueryFirstOrDefaultAsync<int>(
+            checkUserCodeSql,
+            Data.DatabaseConnectionName.Maintenance,
+            new { dto.UserCode }
+        );
+
+        if (userCodeExists > 0)
+        {
+            _logger.LogWarning("UserCode {UserCode} already exists.", dto.UserCode);
+            return (true, $"UserCode '{dto.UserCode}' already exists.");
         }
 
+        // 2️⃣ Check if Email already exists
+        string checkEmailSql = @"
+            SELECT COUNT(1) 
+            FROM userinfo 
+            WHERE Email = @Email";
 
+        var emailExists = await _dapper.QueryFirstOrDefaultAsync<int>(
+            checkEmailSql,
+            Data.DatabaseConnectionName.Maintenance,
+            new { dto.Email }
+        );
+
+        if (emailExists > 0)
+        {
+            _logger.LogWarning("Email {Email} already exists.", dto.Email);
+            return (true, $"Email '{dto.Email}' already exists.");
+        }
+
+        // 3️⃣ Hash the password using Identity
+        var hashedPassword = _passwordService.HashPassword(dto.Password);
+
+        // 4️⃣ Insert the user
+        string sql = @"
+            INSERT INTO userinfo
+            (UserCode, Email, PasswordHash, FullName, PhotoUrl, PermissionGroupId, IsActive, CreatedAt, RoleId , ZoneId, UnitId ,UserType)
+            VALUES
+            (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
+
+        var result = await _dapper.ExecuteAsync(sql, 
+            Data.DatabaseConnectionName.Maintenance,
+            new
+            {
+                dto.UserCode,
+                dto.Email,
+                PasswordHash = hashedPassword,
+                dto.FullName,
+                dto.PhotoUrl,
+                dto.PermissionGroupId,
+                dto.RoleId,
+                dto.ZoneId,
+                dto.UnitId,
+                dto.UserType
+            });
+
+        if (result > 0)
+        {
+            _logger.LogInformation("User {Email} registered successfully.", dto.Email);
+
+            if(dto.SendMail == true)
+            {
+                try
+                {
+                    string frontendDomain = dto.ClientDomain ?? "domain not provided"; 
+
+                    string emailBody = $@"
+                        <p>Hello {dto.FullName},</p>
+                        <p>Your user account has been created on <b>{frontendDomain}</b>.</p>
+                        <p><b>Temporary Password:</b> {dto.Password}</p>
+                        <p>Please login and change your password immediately.</p>
+                        <br/>
+                        <p>ERP Team</p>";
+
+                    await _mailService.SendEmailAsync(
+                        dto.Email,
+                        "ERP Account Created",
+                        emailBody
+                    );
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "User created but email not sent to {Email}", dto.Email);
+                }
+            }
+
+            return (true, "User registered successfully.");
+        }
+
+        return (false, "User registration failed.");
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error registering user {UserCode}", dto.UserCode);
+        return (false, "An error occurred while registering the user.");
+    }
+}
 
 
 
@@ -113,6 +220,7 @@ namespace garmentsiq.IdentityServices
                         UserCode, 
                         Email, 
                         FullName, 
+                        PasswordHash as Password, 
                         PhotoUrl, 
                         PermissionGroupId , RoleId ,isActive, ZoneId, UnitId, UserType
                     FROM userinfo"; 
@@ -299,6 +407,11 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
             return (false, $"Email '{dto.Email}' is already taken.");
         }
 
+
+
+
+        
+
         // 3️⃣ Perform the update
         string sql = @"
             UPDATE userinfo
@@ -307,6 +420,7 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 Email = ISNULL(@Email, Email),
                 FullName = ISNULL(@FullName, FullName),
                 PhotoUrl = ISNULL(@PhotoUrl, PhotoUrl),
+                Passwordhash = @Password ,   
                 PermissionGroupId = ISNULL(@PermissionGroupId, PermissionGroupId),
                 UpdatedAt = GETDATE(),
                 RoleId = @RoleId,
@@ -325,11 +439,13 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 dto.Email,
                 dto.FullName,
                 dto.PhotoUrl,
+                dto.Password,
                 dto.PermissionGroupId,
                 dto.RoleId ,
                 dto.ZoneId,
                 dto.UnitId,
-                dto.UserType
+                dto.UserType,
+               
             });
 
         if (rowsAffected == 0)

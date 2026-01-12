@@ -42,7 +42,7 @@ import { ToastModule } from 'primeng/toast';
 
       <!-- Email -->
       <div>
-        <label for="username" class="block text-sm font-medium text-gray-100">Email</label>
+        <label for="username" class="block text-sm font-medium text-gray-100">Email or Username</label>
         <div class="mt-2">
           <input
             id="username"

@@ -40,7 +40,7 @@ namespace garmentsiq.Services
                 string sql = @"
                     SELECT Id, UserCode, FullName, UserType, ZoneId, UnitId
                     FROM userinfo
-                    WHERE IsActive = 1
+                    WHERE UserType = 'TECHNICIAN' AND IsActive = 1
                 ";
 
                 if (unitId.HasValue)

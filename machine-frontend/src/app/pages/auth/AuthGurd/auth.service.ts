@@ -16,7 +16,7 @@ export class AuthService {
    
 
     login(userCode: string, password: string): Observable<any> {
-       console.log('logging in...');
+       console.log('logging in...',this.url);
     const body = {
       usercode: userCode,
       password: password,

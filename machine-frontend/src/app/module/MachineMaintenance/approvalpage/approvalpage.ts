@@ -204,7 +204,8 @@ loadRepairInfo() {
             approvalCategories: this.mapApprovalCategories(r),
             showDropdown: false,
             aging: this.computeAging(createdDate, repairEnd),
-            currentUserStatus 
+            currentUserStatus ,
+              technicianApprovalUI: this.resolveTechnicianApprovalUI(r)
           };
         });
 
@@ -636,5 +637,58 @@ savePartDetails() {
       }
     });
 }
+
+
+
+
+
+
+private resolveTechnicianApprovalUI(repair: any) {
+  const steps = [
+    { key: 'techInChargeAppStatus', label: 'Tech In-Charge' },
+    { key: 'technicalOfficerAppStatus', label: 'Technical Officer' },
+    { key: 'technicalManagerAppStatus', label: 'Technical Manager' },
+    { key: 'pmApvStatus', label: 'Production Manager' },
+    { key: 'dgmApvStatus', label: 'DGM' }
+  ];
+
+  // 🔴 Rejection has highest priority
+  for (const s of steps) {
+    if (repair[s.key] === 'REJECTED') {
+      return {
+        text: `Rejected by ${s.label}`,
+        bg: '#FEE2E2',
+        color: '#991B1B',
+        opacity: '1'
+      };
+    }
+  }
+
+  // 🟡 First REQUIRED & pending
+  for (const s of steps) {
+    const status = repair[s.key];
+
+    // null = NOT REQUIRED → skip
+    if (status === null) continue;
+
+    if (status === 'PENDING') {
+      return {
+        text: `Waiting for ${s.label}`,
+        bg: '#FEF3C7',
+        color: '#92400E',
+        opacity: '0.75'
+      };
+    }
+  }
+
+  // 🟢 All required approvals done
+  return {
+    text: 'Approved',
+    bg: '#DCFCE7',
+    color: '#166534',
+    opacity: '1'
+  };
+}
+
 
 }

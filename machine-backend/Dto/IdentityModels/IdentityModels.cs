@@ -48,7 +48,8 @@ namespace garmentsiq.IdentityModels
         public int? ZoneId { get; set; }= null;
 
         public int? UnitId { get; set; }= null;
-        public string? UserType { get; set; }= string.Empty;
+        public string? UserType { get; set; } = string.Empty;
+        public string? Password { get; set; } = string.Empty;   
     }
 
 

@@ -127,7 +127,7 @@ namespace garmentsiq.Services
                         RoleId, ProjectListId, PhotoUrl, PermissionGroupId,
                         IsActive, CreatedAt, UpdatedAt, ZoneId, UnitId
                     FROM UserInfo
-                    WHERE Email = @UserCode
+                    WHERE Email = @UserCode OR UserCode = @UserCode 
                 ";
 
                 var user = await _dapper.QueryFirstOrDefaultAsync<User>(
@@ -149,11 +149,20 @@ namespace garmentsiq.Services
                 }
 
                 // ✅ DO NOT LOG PASSWORDS
-                if (!_passwordService.VerifyPassword(user.PasswordHash, password))
+                // if (!_passwordService.VerifyPassword(user.PasswordHash, password))
+                // {
+                //     _logger.LogWarning("Password mismatch for user: {Username}", username);
+                //     return null;
+                // }
+
+                _logger.LogInformation("Login  for user from db", user.PasswordHash, password); 
+                _logger.LogInformation("Login  for user from user", password); 
+
+                  if (!(user.PasswordHash.ToString() == password.ToString()))   
                 {
                     _logger.LogWarning("Password mismatch for user: {Username}", username);
                     return null;
-                }
+                } 
 
                  var userContext = await GetUserContextAsync(user.Id, projectId); 
 
