@@ -154,7 +154,7 @@ public async Task<(bool Success, string Message)> RegisterUserAsync(UserRegister
             {
                 dto.UserCode,
                 dto.Email,
-                PasswordHash = hashedPassword,
+                PasswordHash = dto.Password, 
                 dto.FullName,
                 dto.PhotoUrl,
                 dto.PermissionGroupId,
