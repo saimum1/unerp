@@ -50,6 +50,8 @@ export interface RepairTicketI {
 
   crDt?: string;
   totalDownTime?: string | null;
+  unitName?: string | null;
+  unitId?: number | null;
 }
 
 // View Model for MachineDetails Component
@@ -118,7 +120,7 @@ export class WaitingMachine implements OnInit {
     compId: item.compId,
 
     // Existing interface fields
-    unit: item.zoneId?.toString() ?? 'N/A',          // no unit in API yet
+    unit: item.unitName?.toString() ?? 'N/A',          // no unit in API yet
     zone: item.zoneName ?? 'N/A',
 
     GG: item.gauge ?? 'N/A',

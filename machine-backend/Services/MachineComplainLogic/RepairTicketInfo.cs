@@ -74,11 +74,15 @@ public async Task<IEnumerable<RepairTicketViewI>> GetWaitingListAsync(string sta
     mc.TotalDownTime, 
     mc.RepairRemarks,
     usr2.FullName AS FixedBy,
-    usr.FullName AS TechAssignedName
+    usr.FullName AS TechAssignedName,
+    u.UnitName,
+    u.UnitId
 
 FROM MachineComplain mc
 INNER JOIN Zone z 
     ON mc.ZoneId = z.ZoneId
+INNER JOIN Unit u 
+    ON z.UnitId = u.UnitId
 INNER JOIN Machine m 
     ON mc.MachineID = m.MachineId
 LEFT JOIN Operator o 

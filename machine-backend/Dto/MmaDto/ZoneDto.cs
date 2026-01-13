@@ -5,6 +5,7 @@ namespace garmentsiq.Dto
         public int ZoneId { get; set; }
         public string ZoneName { get; set; } = null!;
         public int UnitId { get; set; }
+        public string? UnitName { get; set; }
         public bool IsActive { get; set; }
 
         public DateTime CrDt { get; set; }

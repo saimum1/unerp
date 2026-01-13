@@ -90,22 +90,36 @@ namespace garmentsiq.Services
             return entity;
         }
 
+        // public async Task<Machine?> UpdateAsync(int MachineId, MachineDto dto)
+        // {
+        //     using var context = CreateContext();
+
+        //     var entity = await context.Machine.FindAsync(MachineId);
+        //     if (entity == null) return null;
+
+        //     // Audit fields (server-controlled)
+        //     entity.EditDt = DateTime.Now;
+        //     entity.EditBy = Guid.NewGuid();
+
+        //     UpdateEntity(entity, dto);
+        //     await context.SaveChangesAsync();
+
+        //     return entity;
+        // }
+
         public async Task<Machine?> UpdateAsync(int MachineId, MachineDto dto)
-        {
-            using var context = CreateContext();
+{
+    using var context = CreateContext();
 
-            var entity = await context.Machine.FindAsync(MachineId);
-            if (entity == null) return null;
+    var entity = await context.Machine.FindAsync(MachineId);
+    if (entity == null) return null;
 
-            // Audit fields (server-controlled)
-            entity.EditDt = DateTime.Now;
-            entity.EditBy = Guid.NewGuid();
+    UpdateEntity(entity, dto); // now updates ALL fields
+    await context.SaveChangesAsync();
 
-            UpdateEntity(entity, dto);
-            await context.SaveChangesAsync();
+    return entity;
+}
 
-            return entity;
-        }
 
         // soft delete
         public async Task<bool> DeleteAsync(int MachineId)
@@ -141,33 +155,78 @@ namespace garmentsiq.Services
         // Mapping Methods
         // -----------------------
 
+        // private Machine MapDtoToEntity(MachineDto dto)
+        // {
+        //     return new Machine
+        //     {
+        //         MachineId = dto.MachineId,
+        //         MachineCode = dto.MachineCode,
+        //         ZoneId = dto.ZoneId,
+
+        //         IsActive = dto.IsActive,
+
+        //         CrDt = dto.CrDt,
+        //         CrBy = dto.CrBy,
+        //         EditDt = dto.EditDt,
+        //         EditBy = dto.EditBy
+        //     };
+        // }
+
+        // private void UpdateEntity(Machine entity, MachineDto dto)
+        // {
+        //     entity.MachineCode = dto.MachineCode;
+        //     entity.ZoneId = dto.ZoneId;
+
+        //     entity.IsActive = dto.IsActive;
+
+        //     entity.EditDt = dto.EditDt;
+        //     entity.EditBy = dto.EditBy;
+        // }
+
+
         private Machine MapDtoToEntity(MachineDto dto)
-        {
-            return new Machine
-            {
-                MachineId = dto.MachineId,
-                MachineCode = dto.MachineCode,
-                ZoneId = dto.ZoneId,
+{
+    return new Machine
+    {
+        MachineId = dto.MachineId,
+        MachineCode = dto.MachineCode,
+        ZoneId = dto.ZoneId,
+        Gauge = dto.Gauge,
+        InternalSlNo = dto.InternalSlNo,
+        Brand = dto.Brand,
+        Origin = dto.Origin,
+        Model = dto.Model,
+        MachineKey = dto.MachineKey,
+        PurchaseDate = dto.PurchaseDate,
+        Status = dto.Status,
+        IsActive = dto.IsActive,
+        CrDt = DateTime.Now,       // Set creation time
+        CrBy = Guid.NewGuid(),     // Or pass the actual user GUID
+        EditDt = null,
+        EditBy = null
+    };
+}
 
-                IsActive = dto.IsActive,
 
-                CrDt = dto.CrDt,
-                CrBy = dto.CrBy,
-                EditDt = dto.EditDt,
-                EditBy = dto.EditBy
-            };
-        }
+private void UpdateEntity(Machine entity, MachineDto dto)
+{
+    entity.MachineCode = dto.MachineCode;
+    entity.ZoneId = dto.ZoneId;
+    entity.Gauge = dto.Gauge;
+    entity.InternalSlNo = dto.InternalSlNo;
+    entity.Brand = dto.Brand;
+    entity.Origin = dto.Origin;
+    entity.Model = dto.Model;
+    entity.MachineKey = dto.MachineKey;
+    entity.PurchaseDate = dto.PurchaseDate;
+    entity.Status = dto.Status;
+    entity.IsActive = dto.IsActive;
 
-        private void UpdateEntity(Machine entity, MachineDto dto)
-        {
-            entity.MachineCode = dto.MachineCode;
-            entity.ZoneId = dto.ZoneId;
+    // Audit fields handled in UpdateAsync
+    entity.EditDt = DateTime.Now;
+    entity.EditBy = Guid.NewGuid();
+}
 
-            entity.IsActive = dto.IsActive;
-
-            entity.EditDt = dto.EditDt;
-            entity.EditBy = dto.EditBy;
-        }
 
     }
 }

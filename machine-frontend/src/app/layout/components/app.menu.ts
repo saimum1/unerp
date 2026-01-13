@@ -22,12 +22,10 @@ export class AppMenu {
 
     // Define the model as a signal to track changes
     model = signal<any[]>([
-       
-       
         {
             label: '',
             icon: 'pi pi-th-large',
-            // permissionKey: 'user-settings',  
+            // permissionKey: 'user-settings',
             items: [
                 {
                     label: 'User',
@@ -37,16 +35,16 @@ export class AppMenu {
                         {
                             label: 'Create User',
                             icon: 'pi pi-fw pi-user',
-                            permissionKey: "createuser", // Add permission key
+                            permissionKey: 'createuser', // Add permission key
                             routerLink: ['/user/register'],
-                              command: () => {
-                                        this.userStore.setCurrentMenu('createuser');
-                                    }
+                            command: () => {
+                                this.userStore.setCurrentMenu('createuser');
+                            }
                         },
                         {
                             label: 'Create Role',
                             icon: 'pi pi-fw pi-shield',
-                            permissionKey: "createrole", // Add permission key
+                            permissionKey: 'createrole', // Add permission key
                             routerLink: ['/user/userrole']
                         },
                         {
@@ -65,7 +63,7 @@ export class AppMenu {
                 }
             ]
         },
-       
+
         {
             label: '',
             icon: 'pi pi-cog',
@@ -106,7 +104,7 @@ export class AppMenu {
                         {
                             label: 'Waiting Machine',
                             icon: 'pi pi-clock',
-                       
+
                             permissionKey: 'waitingmachinelistpage',
                             command: () => this.userStore.setCurrentMenu('waitingmachinelistpage'),
 
@@ -136,59 +134,82 @@ export class AppMenu {
                         }
                     ]
                 },
-              
 
                 {
-                      label: 'Approval',
+                    label: 'Approval',
                     icon: 'pi pi-users',
                     items: [
-
-                
-              
-                {
-                    label: 'Tech In Charge',
-                    icon: 'pi pi-briefcase',
-                    permissionKey: 'techinchargepage',
+                        {
+                            label: 'Tech In Charge',
+                            icon: 'pi pi-briefcase',
+                            permissionKey: 'techinchargepage',
                             command: () => this.userStore.setCurrentMenu('techinchargepage'),
-                    routerLink: ['/techinchargeapproval']
-                },
-                   {
-                    label: 'Technical Manager',
-                    icon: 'pi pi-briefcase',
-                    permissionKey: 'technicalmanagerpage',
+                            routerLink: ['/techinchargeapproval']
+                        },
+                        {
+                            label: 'Technical Manager',
+                            icon: 'pi pi-briefcase',
+                            permissionKey: 'technicalmanagerpage',
                             command: () => this.userStore.setCurrentMenu('technicalmanagerpage'),
-                    routerLink: ['/techincalmanagerapproval']
-                },
-                 {
-                    label: 'Production Manager',
-                    icon: 'pi pi-briefcase',
-                   permissionKey: 'productionmanagerpage',
+                            routerLink: ['/techincalmanagerapproval']
+                        },
+                        {
+                            label: 'Production Manager',
+                            icon: 'pi pi-briefcase',
+                            permissionKey: 'productionmanagerpage',
                             command: () => this.userStore.setCurrentMenu('productionmanagerpage'),
-                    routerLink: ['/productionmanagerapproval']
-                },
+                            routerLink: ['/productionmanagerapproval']
+                        },
 
-                   {
-                    label: 'Tech DGM',
-                    icon: 'pi pi-briefcase',
-                    permissionKey: 'techdgmpage',
+                        {
+                            label: 'Tech DGM',
+                            icon: 'pi pi-briefcase',
+                            permissionKey: 'techdgmpage',
                             command: () => this.userStore.setCurrentMenu('techdgmpage'),
-                    routerLink: ['/techdgmapproval']
-                },
-             
-            
-                
+                            routerLink: ['/techdgmapproval']
+                        }
                     ]
                 },
 
-                     {
+                {
                     label: 'Store Officer',
                     icon: 'pi pi-box',
-                   permissionKey: 'storeofficerpage',
-                            command: () => this.userStore.setCurrentMenu('storeofficerpage'),
+                    permissionKey: 'storeofficerpage',
+                    command: () => this.userStore.setCurrentMenu('storeofficerpage'),
                     routerLink: ['/storeofficer']
-                } 
+                },
+                 {
+                    label: 'Settings',
+                    icon: 'pi pi-cog',
+                    items: [
+                        {
+                            label: 'Unit',
+                            icon: 'pi pi-clock',
+                       
+                            permissionKey: 'waitingmachinelistpage',
+                            command: () => this.userStore.setCurrentMenu('waitingmachinelistpage'),
+
+                            routerLink: ['/unitlist']
+                        },
+                        {
+                            label: 'Zone',
+                            icon: 'pi pi-spinner pi-spin',
+                            permissionKey: 'inprogressmachinelistpage',
+                            command: () => this.userStore.setCurrentMenu('inprogressmachinelistpage'),
+
+                            routerLink: ['/zonelist']
+                        },
+                        {
+                            label: 'Machine',
+                            icon: 'pi pi-ticket',
+                            permissionKey: 'techniciansprequestpage',
+                            command: () => this.userStore.setCurrentMenu('techniciansprequestpage'),
+                            routerLink: ['/machinelist']
+                        }
+                    ]
+                },
             ]
-        },
+        }
     ]);
 
     // Use computed to create a reactive filtered menu
@@ -238,54 +259,46 @@ export class AppMenu {
     //     return cleaned;
     // });
 
-
-
-
-
     filteredMenu = computed(() => {
-  const ctx = this.userStore.user()?.userContext;
-  if (!ctx) return [];
+        const ctx = this.userStore.user()?.userContext;
+        if (!ctx) return [];
 
-  const allowedKeys = new Set(
-    ctx.Projects.flatMap(p => p.Menus.map(m => m.MenuPermissionKey))
-  );
+        const allowedKeys = new Set(ctx.Projects.flatMap((p) => p.Menus.map((m) => m.MenuPermissionKey)));
 
+        console.log('sow keys', allowedKeys);
+        const filterItems = (items: any[]): any[] => {
+            return items
+                .map((item) => {
+                    if (item.separator) return item;
 
-  console.log("sow keys",allowedKeys)
-  const filterItems = (items: any[]): any[] => {
-    return items
-      .map(item => {
-        if (item.separator) return item;
+                    // 1️⃣ ROOT permission check FIRST
+                    if (item.permissionKey && !allowedKeys.has(item.permissionKey)) {
+                        return null; // ❌ hide root + children
+                    }
 
-        // 1️⃣ ROOT permission check FIRST
-        if (item.permissionKey && !allowedKeys.has(item.permissionKey)) {
-          return null; // ❌ hide root + children
-        }
+                    const copy = { ...item };
 
-        const copy = { ...item };
+                    // 2️⃣ Filter children
+                    if (copy.items?.length) {
+                        copy.items = filterItems(copy.items);
+                    }
 
-        // 2️⃣ Filter children
-        if (copy.items?.length) {
-          copy.items = filterItems(copy.items);
-        }
+                    // 3️⃣ If has children but none survived → hide root
+                    if (copy.items && copy.items.length === 0) {
+                        return null;
+                    }
 
-        // 3️⃣ If has children but none survived → hide root
-        if (copy.items && copy.items.length === 0) {
-          return null;
-        }
+                    return copy;
+                })
+                .filter(Boolean);
+        };
 
-        return copy;
-      })
-      .filter(Boolean);
-  };
+        // 4️⃣ Clean separators
+        const cleaned = filterItems(this.model()).filter((item, i, arr) => {
+            if (!item.separator) return true;
+            return i !== 0 && i !== arr.length - 1;
+        });
 
-  // 4️⃣ Clean separators
-  const cleaned = filterItems(this.model()).filter((item, i, arr) => {
-    if (!item.separator) return true;
-    return i !== 0 && i !== arr.length - 1;
-  });
-
-  return cleaned;
-});
-
+        return cleaned;
+    });
 }

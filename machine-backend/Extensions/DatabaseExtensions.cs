@@ -52,13 +52,8 @@ namespace garmentsiq.Extensions
         {
             // Load .env
             DotNetEnv.Env.Load();
-
-            // --- REMOVED THE OLD SINGLE CONNECTION LOGIC ---
-            // The old code that registered a single DbContext and DapperContext has been removed.
-            // ------------------------------------------------
-
-            // --- REGISTER THE NEW FACTORIES AND SERVICES ---
-
+ 
+          
             // 1. Register the Dapper Factory and Service
             services.AddSingleton<IDapperContextFactory, DapperContextFactory>();
             services.AddScoped<DapperService>();

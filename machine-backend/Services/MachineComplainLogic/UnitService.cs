@@ -55,16 +55,7 @@ namespace garmentsiq.Services
             return await context.Unit.FindAsync(UnitId);
         }
 
-        // [HttpGet("{CompId:int}")]
-        // public async Task<IActionResult> GetById(int CompId)
-        // {
-        //     var compalin = await _service.GetByIdAsync(CompId);
-        //     if (compalin == null)
-        //         return NotFound(new { success = false, message = "Record not found." });
-
-        //     return Ok(compalin);
-        // }
-
+  
         public async Task<Unit> CreateAsync(UnitDto dto)
         {
             using var context = CreateContext();

@@ -73,8 +73,8 @@ builder.Services.AddCors(options =>
                 "http://192.168.10.232:81",
                 "http://192.168.10.232",
                 "http://localhost:5006",
-                "http://127.0.0.1:5000",  // Add your API port
-                "http://localhost:5000"    // Add your API port
+                "http://127.0.0.1:5000",  
+                "http://localhost:5000"   
             )
             .AllowAnyMethod()
             .AllowAnyHeader()
@@ -85,59 +85,6 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// --- CORRECTED DB TEST ---
-//  using (var scope = app.Services.CreateScope())
-// {
-//     // 1. Get the factory from the DI container
-//     var contextFactory = scope.ServiceProvider.GetRequiredService<IAppDbContextFactory>();
-
-//     // 2. Test the Planning database connection
-//     try
-//     {
-//         using var planningDb = contextFactory.CreateDbContext(DatabaseConnectionName.Planning);
-//         if (planningDb.Database.CanConnect())
-//         {
-//             Console.ForegroundColor = ConsoleColor.Green;
-//             Console.WriteLine("✔ Planning database connection successful!");
-//         }
-//         else
-//         {
-//             Console.ForegroundColor = ConsoleColor.Yellow;
-//             Console.WriteLine("! Planning database connection could not be established.");
-//         }
-//     }
-//     catch (Exception ex)
-//     {
-//         Console.ForegroundColor = ConsoleColor.Red;
-//         Console.WriteLine("✘ Planning database connection failed!");
-//         Console.WriteLine(ex.Message);
-//     }
-
-//     // 3. Test the Woven database connection
-//     try
-//     {
-//         using var wovenDb = contextFactory.CreateDbContext(DatabaseConnectionName.Woven);
-//         if (wovenDb.Database.CanConnect())
-//         {
-//             Console.ForegroundColor = ConsoleColor.Green;
-//             Console.WriteLine("✔ Woven database connection successful!");
-//         }
-//         else
-//         {
-//             Console.ForegroundColor = ConsoleColor.Yellow;
-//             Console.WriteLine("! Woven database connection could not be established.");
-//         }
-//     }
-//     catch (Exception ex)
-//     {
-//         Console.ForegroundColor = ConsoleColor.Red;
-//         Console.WriteLine("✘ Woven database connection failed!");
-//         Console.WriteLine(ex.Message);
-//     }
-
-//     Console.ResetColor();
-// }
-// --- END OF CORRECTED DB TEST ---
 
 if (app.Environment.IsDevelopment())
 {

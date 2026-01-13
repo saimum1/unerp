@@ -150,8 +150,6 @@ import { Notfound } from '@/pages/notfound/notfound';
 import { AuthGuard } from '@/pages/auth/AuthGurd/auth.guard';
 import { NoAuthGuard } from '@/pages/auth/AuthGurd/no-auth.guard';
 
-
-
 export const appRoutes: Routes = [
 
     // =============================
@@ -283,6 +281,27 @@ export const appRoutes: Routes = [
                 path: 'inprogressmachine',
                 loadComponent: () => import('@/module/MachineMaintenance/inprogress-machine/inprogress-machine').then((c) => c.InProgressMachine),
                 data: {breadcrumb: `In-progress Machine`}
+            },
+
+
+
+               {
+                path: 'unitlist',
+                loadComponent: () => import('@/module/MachineMaintenance/Settings/unit-register/unit-register').then((c) => c.UnitRegister),
+                data: {breadcrumb: `Unit list`}
+            },
+
+
+                    {
+                path: 'zonelist',
+                loadComponent: () => import('@/module/MachineMaintenance/Settings/zone-register/zone-register').then((c) => c.ZoneRegister),
+                data: {breadcrumb: `Zone list`}
+            },
+
+                {
+                path: 'machinelist',
+                loadComponent: () => import('@/module/MachineMaintenance/Settings/machine-register/machine-register').then((c) => c.MachineRegister),
+                data: {breadcrumb: `Machine list`}
             },
 
 

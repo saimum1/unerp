@@ -20,10 +20,27 @@ namespace garmentsiq.Services
             return _contextFactory.CreateDbContext(DatabaseConnectionName.Maintenance);
         }
 
-        public async Task<List<Zone>> GetAllAsync()
+        public async Task<List<ZoneDto>> GetAllAsync()
         {
             using var context = CreateContext();
-            return await context.Zone.ToListAsync();
+            // return await context.Zone.OrderBy(z => z.CrDt).ToListAsync();
+              var zones = await (from z in context.Zone
+                       join u in context.Unit on z.UnitId equals u.UnitId
+                       orderby z.CrDt descending
+                       select new ZoneDto
+                       {
+                           ZoneId = z.ZoneId,
+                           ZoneName = z.ZoneName,
+                           UnitId = z.UnitId,
+                           UnitName = u.UnitName, 
+                           IsActive = z.IsActive,
+                           CrDt = z.CrDt,
+                           CrBy = z.CrBy,
+                           EditDt = z.EditDt,
+                           EditBy = z.EditBy
+                       }).ToListAsync();
+
+             return zones;
         }
 
         public async Task<List<Zone>> GetActiveAsync()
@@ -32,7 +49,7 @@ namespace garmentsiq.Services
 
             return await context.Zone
                 .Where(z => z.IsActive)
-                .OrderBy(z => z.ZoneName)
+                .OrderBy(z => z.CrDt)
                 .ToListAsync();
         }
 

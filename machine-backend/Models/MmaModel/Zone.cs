@@ -17,6 +17,7 @@ namespace garmentsiq.Models
 
         [Required]
         public int UnitId { get; set; }
+       
 
         [Required]
         public bool IsActive { get; set; }

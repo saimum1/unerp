@@ -75,5 +75,7 @@ namespace garmentsiq.Models
         public string? TotalDownTime { get; set; }
         public string? RepairRemarks { get; set; }
         public string? FixedBy  { get; set; }
+        public string? UnitName  { get; set; }
+        public int? UnitId  { get; set; }
     }
 }

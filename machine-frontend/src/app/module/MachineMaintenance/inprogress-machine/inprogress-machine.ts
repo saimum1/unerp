@@ -131,7 +131,7 @@ export class InProgressMachine implements OnInit {
     compId: item.compId,
 
     // Existing interface fields
-    unit: item.zoneId?.toString() ?? 'N/A',          // no unit in API yet
+    unit: item.unitName?? 'N/A',          // no unit in API yet
     zone: item.zoneName ?? 'N/A',
 
     GG: item.gauge ?? 'N/A',
