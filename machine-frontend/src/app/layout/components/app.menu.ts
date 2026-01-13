@@ -194,24 +194,24 @@ export class AppMenu {
                             label: 'Unit',
                             icon: 'pi pi-clock',
                        
-                            permissionKey: 'waitingmachinelistpage',
-                            command: () => this.userStore.setCurrentMenu('waitingmachinelistpage'),
+                            permissionKey: 'unitlistpage',
+                            command: () => this.userStore.setCurrentMenu('unitlistpage'),
 
                             routerLink: ['/unitlist']
                         },
                         {
                             label: 'Zone',
                             icon: 'pi pi-spinner pi-spin',
-                            permissionKey: 'inprogressmachinelistpage',
-                            command: () => this.userStore.setCurrentMenu('inprogressmachinelistpage'),
+                            permissionKey: 'zonelistpage',
+                            command: () => this.userStore.setCurrentMenu('zonelistpage'),
 
                             routerLink: ['/zonelist']
                         },
                         {
                             label: 'Machine',
                             icon: 'pi pi-ticket',
-                            permissionKey: 'techniciansprequestpage',
-                            command: () => this.userStore.setCurrentMenu('techniciansprequestpage'),
+                            permissionKey: 'machinelistpage',
+                            command: () => this.userStore.setCurrentMenu('machinelistpage'),
                             routerLink: ['/machinelist']
                         }
                     ]

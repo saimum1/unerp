@@ -58,7 +58,7 @@ export interface MachineDetailsVM {
 @Component({
   selector: 'app-inprogress-machine',
   standalone: true,
-  imports: [CommonModule, DialogModule, MachineDetails, Toast],
+  imports: [CommonModule, DialogModule, MachineDetails],
   templateUrl: './inprogress-machine.html',
   styleUrls: ['./inprogress-machine.scss']
 })

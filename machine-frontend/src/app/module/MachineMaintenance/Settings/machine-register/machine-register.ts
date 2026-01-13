@@ -101,6 +101,7 @@ export class MachineRegister implements OnInit {
     this.loading = true;
     this.http.get<any[]>(this.apiUrl).subscribe({
       next: res => {
+        console.log("dataformachines",res)
         this.machines = res;
         this.loading = false;
       },
