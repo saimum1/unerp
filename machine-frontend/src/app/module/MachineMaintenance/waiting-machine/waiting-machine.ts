@@ -81,7 +81,7 @@ export interface MachineDetailsVM {
 @Component({
   selector: 'waitingmachine',
   standalone: true,
-  imports: [CommonModule, DialogModule, MachineDetails, Toast],
+  imports: [CommonModule, DialogModule, MachineDetails],
   templateUrl: './waiting-machine.html',
   styleUrls: ['./waiting-machine.scss']
 })

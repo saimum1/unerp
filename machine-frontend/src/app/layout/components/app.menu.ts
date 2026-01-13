@@ -69,8 +69,8 @@ export class AppMenu {
             icon: 'pi pi-cog',
             items: [
                 {
-                    label: 'Tech Officer',
-                    icon: 'pi pi-user',
+                    label: 'Floor Issue',
+                    icon: 'pi pi-ticket',
                     items: [
                         {
                             label: 'Machine Complain',
@@ -87,14 +87,14 @@ export class AppMenu {
 
                             routerLink: ['/fixedmachine']
                         },
-                        {
-                            label: 'SP Request Status',
-                            icon: 'pi pi-info-circle',
-                            permissionKey: 'sprequestlistpage',
-                            command: () => this.userStore.setCurrentMenu('sprequestlistpage'),
+                        // {
+                        //     label: 'SP Request Status',
+                        //     icon: 'pi pi-info-circle',
+                        //     permissionKey: 'sprequestlistpage',
+                        //     command: () => this.userStore.setCurrentMenu('sprequestlistpage'),
 
-                            routerLink: ['/techofficersprequeststatus']
-                        }
+                        //     routerLink: ['/techofficersprequeststatus']
+                        // }
                     ]
                 },
                 {
@@ -146,6 +146,13 @@ export class AppMenu {
                             command: () => this.userStore.setCurrentMenu('techinchargepage'),
                             routerLink: ['/techinchargeapproval']
                         },
+                            {
+                            label: 'Tech Officer',
+                            icon: 'pi pi-briefcase',
+                            permissionKey: 'sprequestlistpage',
+                            command: () => this.userStore.setCurrentMenu('sprequestlistpage'),
+                            routerLink: ['/techofficersprequeststatus']
+                        },
                         {
                             label: 'Technical Manager',
                             icon: 'pi pi-briefcase',
@@ -167,7 +174,8 @@ export class AppMenu {
                             permissionKey: 'techdgmpage',
                             command: () => this.userStore.setCurrentMenu('techdgmpage'),
                             routerLink: ['/techdgmapproval']
-                        }
+                        },
+                        
                     ]
                 },
 
