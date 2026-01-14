@@ -34,12 +34,12 @@
                 <th>Root Cause<p-sortIcon field="rootCause"></p-sortIcon></th>
                 <th *ngIf="approvalType === 'STORE_OFFICER'" pSortableColumn="isReceived">Is Received<p-sortIcon field="isReceived"></p-sortIcon></th>
                 <th
-                    *ngIf="userStore.hasFunctionPermission(['tech_officer_approval','sprecive_status_permission','tech_in_charge_approval','product_manager_approval','technical_manager_approval','tech_in_approval','tech_dgm_approval','storeOfficerForm']) && approvalType !== 'TECHNICIAN'"
+                    *ngIf="userStore.hasFunctionPermission(['tech_officer_approval','sprecive_status_permission','tech_in_charge_approval','product_manager_approval','technical_manager_approval','tech_in_approval','tech_dgm_approval','storeOfficerForm']) && approvalType !== 'TECHNICIAN' "
                     pSortableColumn="action"
                 >
                     Action<p-sortIcon field="action"></p-sortIcon>
                 </th>
-                <th *ngIf="approvalType === 'TECHNICIAN'" pSortableColumn="approvalStatus">Approval Status<p-sortIcon field="approvalStatus"></p-sortIcon></th>
+                <th *ngIf="approvalType === 'TECHNICIAN' " pSortableColumn="approvalStatus">Approval Status<p-sortIcon field="approvalStatus"></p-sortIcon></th>
                 <th *ngIf="approvalType === 'TECHNICIAN' || approvalType === 'TECH_IN_CHARGE'"></th>
                 <th *ngIf="userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER'">Approval List</th>
             </tr>
@@ -75,6 +75,7 @@
             'tech_dgm_approval']) && approvalType !== 'TECHNICIAN' 
             && approvalType !== 'STORE_OFFICER' 
              && approvalType !== 'SP_RECEIVING_OFFICER'
+             && approvalType !== 'DASHBOARD'
              && repair.currentUserStatus !== 'APPROVED'"
                 >
                     <div class="field">
@@ -113,7 +114,7 @@
                 <td *ngIf="userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && repair.isReceived === true " class="px-6 py-4 whitespace-nowrap text-sm text-green-500">Received</td>
 
                 <!-- TECHNICIAN Approval Status -->
-                <td *ngIf="approvalType === 'TECHNICIAN'" style="padding: 12px; white-space: nowrap; font-size: 14px">
+                <td *ngIf="approvalType === 'TECHNICIAN' || approvalType === 'DASHBOARD'" style="padding: 12px; white-space: nowrap; font-size: 14px">
                     <span
                         style="display: inline-block; padding: 4px 10px; border-radius: 14px; font-weight: 600; font-size: 12px"
                         [style.background-color]="repair.technicianApprovalUI.bg"

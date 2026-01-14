@@ -1,12 +1,13 @@
 
 
-    <div class="card" style="width: calc(100vw - 19vw); height: 600px; overflow: auto;">
+    <div class="card" style="width: calc(100vw - 19vw);">
       <p-table
         #dt
         [value]="viewrows"
         [paginator]="true"
         [rows]="10"
-          styleClass="p-datatable-sm"
+    
+          styleClass="p-datatable-sm bg-transparent"
         [showCurrentPageReport]="true"
         responsiveLayout="scroll"
         currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
@@ -83,7 +84,7 @@
             <th pSortableColumn="issueType">Issue Type<p-sortIcon field="issueType"></p-sortIcon></th>
             <th pSortableColumn="issueDescription">Issue Description<p-sortIcon field="issueDescription"></p-sortIcon></th>
             <th pSortableColumn="status">Status<p-sortIcon field="status"></p-sortIcon></th>
-            <th pSortableColumn="techInChargeId">Tech In-Charge<p-sortIcon field="techInChargeId"></p-sortIcon></th>
+            <!-- <th pSortableColumn="techInChargeId">Tech In-Charge<p-sortIcon field="techInChargeId"></p-sortIcon></th> -->
             <th pSortableColumn="issueDate">Issue Date<p-sortIcon field="issueDate"></p-sortIcon></th>
             <th pSortableColumn="repairStartTime">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
             <th pSortableColumn="repairStartTime">Repair Start<p-sortIcon field="repairStartTime"></p-sortIcon></th>
@@ -108,7 +109,7 @@
             <td>{{ r.issueType }}</td>
             <td>{{ r.issueDescription }}</td>
             <td>{{ r.status }}</td>
-            <td>{{ r.techInChargeId }}</td>
+            <!-- <td>{{ r.techInChargeId }}</td> -->
             <td>{{ r.issueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
             
                <td class="text-red-600 ">

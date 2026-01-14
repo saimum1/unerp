@@ -60,6 +60,7 @@ builder.Services.AddScoped<OperatorService>();
 builder.Services.AddScoped<RepairTicketInfo>();
 builder.Services.AddScoped<DapperService>();
 builder.Services.AddScoped<SparePartsService>();
+builder.Services.AddScoped<DashboardService>();
 
 // CORS - Updated configuration
 builder.Services.AddCors(options =>

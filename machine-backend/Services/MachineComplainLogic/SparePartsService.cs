@@ -701,6 +701,7 @@ namespace garmentsiq.Services
                 bool isTechDGM = false;
                 bool isTechManager = false;
                 bool sprecieving = false;
+                bool dashboard = false;
 
                 switch (dto.ApprovalType?.ToUpper())
                 {
@@ -729,6 +730,10 @@ namespace garmentsiq.Services
 
                     case "SP_RECEIVING_OFFICER":
                         sprecieving = true;
+                        break;
+
+                    case "DASHBOARD":
+                        dashboard = true;
                         break;
                 }
 
@@ -822,24 +827,8 @@ namespace garmentsiq.Services
                 // 5. Special OFFICER logic
                 // =========================
 
-
-                //  if (isTechOfficer)  repairSql.Append(@"AND (  TechInChargeAppStatus = 'APPROVED')");
-                //  if (isTechManager)  repairSql.Append(@"AND (  TechnicalOfficerAppStatus = 'APPROVED')");
-                //  if (isPM)  repairSql.Append(@"AND (  TechnicalManagerAppStatus = 'APPROVED')");
-                //  if (isTechDGM)  repairSql.Append(@"AND (  PMApvStatus = 'APPROVED')");
-
-
-                // if (isTechOfficer)    repairSql.Append(" AND (TechInChargeAppStatus = 'APPROVED' ) ");
-                // if (isTechManager)    repairSql.Append(" AND (TechnicalOfficerAppStatus = 'APPROVED' OR TechnicalOfficerAppStatus IS NULL) ");
-                // if (isPM)             repairSql.Append(" AND (TechnicalManagerAppStatus = 'APPROVED' OR TechnicalManagerAppStatus IS NULL) ");
-                // if (isTechDGM)        repairSql.Append(" AND (TechInChargeAppStatus = 'APPROVED' or TechnicalOfficerAppStatus = 'APPROVED' OR TechnicalManagerAppStatus = 'APPROVED' OR TechnicalManagerAppStatus IS NULL or PMApvStatus = 'APPROVED' OR PMApvStatus IS NULL) ");
-
                 if (sprecieving) repairSql.Append(@" AND StoreDeliveryDate IS NOT NULL ");
                 if (isTechOfficer) repairSql.Append(@" AND (TechInChargeAppStatus = 'APPROVED' ) ");
-           
-                // if (isTechManager) repairSql.Append(@" AND TechnicalManagerAppStatus = 'PENDING' or TechnicalManagerAppStatus = 'APPROVED' or TechnicalManagerAppStatus = 'REJECTED' ");
-                // if (isPM) repairSql.Append(@" AND PMApvStatus = 'PENDING' or PMApvStatus = 'APPROVED' or PMApvStatus = 'REJECTED' ");
-                // if (isTechDGM) repairSql.Append(@" AND DGMApvStatus = 'PENDING'   or DGMApvStatus = 'APPROVED' or DGMApvStatus = 'REJECTED' ");
 
                 if (isTechManager)
                 {
@@ -860,6 +849,17 @@ namespace garmentsiq.Services
                         AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
                         AND (PMApvStatus IS NULL OR PMApvStatus = 'APPROVED')
                         AND DGMApvStatus IS NOT NULL AND TechInChargeAppStatus = 'APPROVED'
+                    ");
+                }
+
+                if (dashboard)
+                {
+                      repairSql.Append(@"
+                        AND TechInChargeAppStatus = 'PENDING'
+                        AND TechnicalOfficerAppStatus = 'PENDING'
+                        AND TechnicalManagerAppStatus = 'PENDING' 
+                        AND PMApvStatus = 'PENDING'
+                        AND DGMApvStatus = 'PENDING'
                     ");
                 }
 

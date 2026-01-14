@@ -1,0 +1,186 @@
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TableModule } from 'primeng/table';
+import { DatePickerModule, DatePicker } from 'primeng/datepicker';
+import { MessageService } from 'primeng/api';
+import { MachineComplainI, MachineComplainService, MachineComplainViewI } from '../../../../service/machine-complain-service';
+import { environment } from 'src/environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+import { Csloader } from "@/elements/cloader/csloader/csloader";
+import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { Approvalpage } from "../../approvalpage/approvalpage";
+import { computeAging } from '@/module/Fucntions/Aging';
+import { ChartModule } from "primeng/chart";
+
+@Component({
+  selector: 'app-dashboard',
+  imports: [CommonModule, Csloader, TableModule, DatePicker, FormsModule, TableModule,
+    InputTextModule,
+    IconFieldModule,
+    InputIconModule, Approvalpage, ChartModule],
+  templateUrl: './dashboard.html',
+  styleUrl: './dashboard.scss'
+})
+export class Dashboard {
+ 
+  // Data Arrays
+  last12monthdata:any[]=[];
+  downtimeChartData: any;
+downtimeChartOptions: any;
+  originalRows: MachineComplainViewI[] = [];
+  viewrows: MachineComplainViewI[] = [];
+  apiUrl = environment.productionApiUrl;
+      protected userStore = inject(UserStore);
+  // Dialog State
+  showForm: boolean = false;
+  selectedRow: MachineComplainI | null = null;
+  isEditMode = false;
+
+  // Date Filters
+  fromDate: Date | null = null;
+  toDate: Date | null = null;
+loading = false;
+
+  constructor(
+    private machineComplainService: MachineComplainService,
+    private messageService: MessageService,
+    private http: HttpClient,
+  ) {}
+
+  ngOnInit(): void {
+    this.loadData();
+    this.loadLAst12monthdata()
+  }
+
+
+
+  loadLAst12monthdata(): void {
+    this.http.get<any[]>(this.apiUrl+'/api/v1/dashboard/lasttwelvemonthdata').subscribe({
+      next: data => {
+         console.log("last12monthdata",data)
+        this.last12monthdata = data;
+            this.prepareDowntimeChart(data);
+        this.loading = false;
+      },
+      error: err => console.error('Error loading units', err)
+    });
+  }
+
+
+  prepareDowntimeChart(data: any[]): void {
+
+  const labels = data.map(x => x.MonthName);
+  const values = data.map(x => x.TotalDownTimeMinutes);
+
+  this.downtimeChartData = {
+    labels,
+    datasets: [
+      {
+        label: 'Downtime (Minutes)',
+        data: values,
+        borderRadius: 10,
+        barThickness: 30
+      }
+    ]
+  };
+
+  this.downtimeChartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false
+      },
+      tooltip: {
+        callbacks: {
+          label: (ctx: any) => {
+            const min = ctx.raw;
+            const h = Math.floor(min / 60);
+            const m = min % 60;
+            return `Downtime: ${h}h ${m}m`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: {
+          display: false
+        }
+      },
+      y: {
+        beginAtZero: true,
+        ticks: {
+          callback: (value: number) => {
+            const h = Math.floor(value / 60);
+            return `${h}h`;
+          }
+        }
+      }
+    }
+  };
+}
+
+
+  loadData(): void {
+    this.http.get<any[]>(this.apiUrl+'/api/v1/dashboard').subscribe({
+      next: data => {
+         console.log("machinecomplaindata",data)
+      const enrichedData = data.map((r: any) => ({
+        ...r,
+        agingText: computeAging(r.MachineCrDt, r.repairEndTime)
+      }));
+
+      this.originalRows = enrichedData;
+      this.viewrows = [...enrichedData];
+        this.loading = false;
+      },
+      error: err => console.error('Error loading units', err)
+    });
+  }
+
+
+
+
+  // --- FILTERS ---
+
+  filterByDateRange() {
+    if (!this.fromDate && !this.toDate) {
+      this.viewrows = [...this.originalRows];
+      return;
+    }
+
+    const from = this.fromDate ? new Date(this.fromDate) : null;
+    const to = this.toDate ? new Date(this.toDate) : null;
+
+    if (to) to.setHours(23, 59, 59, 999);
+
+    this.viewrows = this.originalRows.filter(row => {
+      const issueDate = new Date(row.issueDate);
+      if (from && issueDate < from) return false;
+      if (to && issueDate > to) return false;
+      return true;
+    });
+  }
+
+  clearDateFilter() {
+    this.fromDate = null;
+    this.toDate = null;
+    this.viewrows = [...this.originalRows];
+  }
+
+  onGlobalFilter(dt: any, event: Event) {
+    const input = event.target as HTMLInputElement | null;
+    dt.filterGlobal(input?.value ?? '', 'contains');
+  }
+
+
+  handleError(err: any, action: string) {
+    console.error(`Error ${action}:`, err);
+    this.messageService.add({ severity: 'error', summary: 'Error', detail: `Failed to ${action}.` });
+  }
+}

@@ -13,6 +13,7 @@ import { TableModule } from 'primeng/table';
 import { SpForm } from '../sp-form/sp-form';
 import { Select } from 'primeng/select';
 import { Textarea } from 'primeng/textarea';
+import { computeAging } from '@/module/Fucntions/Aging';
 
 @Component({
     selector: 'app-approvalpage',
@@ -185,7 +186,8 @@ export class Approvalpage {
                             ...r,
                             approvalCategories: this.mapApprovalCategories(r),
                             showDropdown: false,
-                            aging: this.computeAging(createdDate, repairEnd),
+                            aging: computeAging(createdDate, repairEnd),
+                            
                             currentUserStatus,
                             technicianApprovalUI: this.resolveTechnicianApprovalUI(r)
                         };
@@ -203,29 +205,29 @@ export class Approvalpage {
             });
     }
 
-    private computeAging(createdDate: string, repairEndTime?: string): string {
-        const start = new Date(createdDate).getTime();
-        const end = repairEndTime ? new Date(repairEndTime).getTime() : Date.now();
+    //  computeAging(createdDate: string, repairEndTime?: string): string {
+    //     const start = new Date(createdDate).getTime();
+    //     const end = repairEndTime ? new Date(repairEndTime).getTime() : Date.now();
 
-        let diffMs = end - start;
+    //     let diffMs = end - start;
 
-        const minutes = Math.floor(diffMs / (1000 * 60));
-        const hours = Math.floor(minutes / 60);
-        const days = Math.floor(hours / 24);
-        const years = Math.floor(days / 365);
+    //     const minutes = Math.floor(diffMs / (1000 * 60));
+    //     const hours = Math.floor(minutes / 60);
+    //     const days = Math.floor(hours / 24);
+    //     const years = Math.floor(days / 365);
 
-        const remDays = days % 365;
-        const remHours = hours % 24;
-        const remMinutes = minutes % 60;
+    //     const remDays = days % 365;
+    //     const remHours = hours % 24;
+    //     const remMinutes = minutes % 60;
 
-        const parts = [];
-        if (years) parts.push(`${years}y`);
-        if (remDays) parts.push(`${remDays}d`);
-        if (remHours) parts.push(`${remHours}h`);
-        if (remMinutes) parts.push(`${remMinutes}m`);
+    //     const parts = [];
+    //     if (years) parts.push(`${years}y`);
+    //     if (remDays) parts.push(`${remDays}d`);
+    //     if (remHours) parts.push(`${remHours}h`);
+    //     if (remMinutes) parts.push(`${remMinutes}m`);
 
-        return parts.join(' ');
-    }
+    //     return parts.join(' ');
+    // }
 
     mapApprovalCategories(repair: any): string[] {
         const selected: string[] = [];

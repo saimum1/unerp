@@ -163,8 +163,8 @@ export const appRoutes: Routes = [
         children: [
             {
                 path: '',
-                loadComponent: () => import('@/pages/dashboards/marketing/marketingdashboard').then(c => c.MarketingDashboard),
-                data: { breadcrumb: 'Marketing Dashboard' }
+                loadComponent: () => import('@/module/MachineMaintenance/Settings/dashboard/dashboard').then(c => c.Dashboard),
+                data: { breadcrumb: 'Dashboard' }
             },
             {
                 path: 'dashboard-ecommerce',
