@@ -18,6 +18,84 @@
       ]"
     >
         <!-- Table Header -->
+
+
+        <ng-template #caption>
+  <div class="flex flex-wrap gap-2 items-center justify-start mb-2">
+
+    <!-- Global Search -->
+    <p-icon-field class="w-full sm:w-80">
+      <p-inputicon class="pi pi-search" />
+      <input
+        pInputText
+        type="text"
+        (input)="onGlobalFilter(dt, $event)"
+        placeholder="Search repair info..."
+        class="w-full"
+      />
+    </p-icon-field>
+
+    <!-- From Date -->
+    <p-datepicker
+      [(ngModel)]="fromDate"
+      placeholder="From date"
+      (onSelect)="filterByDateRange()"
+      showIcon
+    ></p-datepicker>
+
+    <!-- To Date -->
+    <p-datepicker
+      [(ngModel)]="toDate"
+      placeholder="To date"
+      (onSelect)="filterByDateRange()"
+      showIcon
+    ></p-datepicker>
+
+    <!-- Status Filter -->
+    <div class="field">
+      <select
+        [(ngModel)]="selectedStatus"
+        
+        (change)="applyDropdownFilters()"
+        class="block px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+      >
+        <option value="">All Status</option>
+        <option *ngFor="let option of statusOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Unit Filter -->
+    <div class="field">
+      <select
+        [(ngModel)]="selectedUnit"
+        (change)="applyDropdownFilters()"
+        class="block px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+      >
+        <option value="">All Units</option>
+        <option *ngFor="let unit of unitOptions" [value]="unit.value">
+          {{ unit.label }}
+        </option>
+      </select>
+    </div>
+
+  
+
+    <!-- Clear Filters -->
+    <p-button
+      pButton
+      icon="pi pi-trash"
+      label="Clear Filters"
+      severity="danger"
+      (click)="clearFilters()"
+    ></p-button>
+
+  </div>
+</ng-template>
+
+
+
         <ng-template #header>
             <tr>
                 <th pSortableColumn="compId">Sl<p-sortIcon ></p-sortIcon></th>

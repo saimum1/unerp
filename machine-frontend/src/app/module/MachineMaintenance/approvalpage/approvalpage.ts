@@ -14,10 +14,19 @@ import { SpForm } from '../sp-form/sp-form';
 import { Select } from 'primeng/select';
 import { Textarea } from 'primeng/textarea';
 import { computeAging } from '@/module/Fucntions/Aging';
+import { IconField } from "primeng/iconfield";
+import { InputIcon } from "primeng/inputicon";
+import { Button } from "primeng/button";
 
+import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 @Component({
     selector: 'app-approvalpage',
-    imports: [CommonModule, FormsModule, Dialog, Reportview, SharedModule, ConfirmDialog, TableModule, SpForm, Select, Textarea],
+    imports: [CommonModule, FormsModule, Dialog, Reportview, SharedModule,
+           InputTextModule,
+            IconFieldModule,
+            InputIconModule, ConfirmDialog, TableModule, SpForm, Select, Textarea, IconField, InputIcon, Button],
     templateUrl: './approvalpage.html',
     styleUrl: './approvalpage.scss',
     providers: [ConfirmationService]
@@ -71,6 +80,37 @@ export class Approvalpage {
     rejectedItem: any = null;
 
     unitOptions: any[] = [];
+
+
+
+
+
+
+
+
+
+
+
+
+    // Date range filter
+fromDate: Date | null = null;
+toDate: Date | null = null;
+
+// Dropdown filters
+selectedUnit: number | null = null;
+selectedApprovalType: string | null = null;
+
+
+approvalTypeOptions = [
+    { label: 'Technical Officer', value: 'TECHNICAL_OFFICER' },
+    { label: 'Tech In-Charge', value: 'TECH_IN_CHARGE' },
+    { label: 'Production Manager', value: 'PM' },
+    { label: 'DGM', value: 'DGM' },
+    { label: 'Technical Manager', value: 'TECHNICAL_MANAGER' }
+];
+
+// Keep a copy of original data
+originalRepairInfo: any[] = [];
 
     @Input() approvalType: string = '';
     @Input() approvalEmpId!: number;
@@ -192,7 +232,7 @@ export class Approvalpage {
                             technicianApprovalUI: this.resolveTechnicianApprovalUI(r)
                         };
                     });
-
+                            this.originalRepairInfo = [...this.repairInfo];
                     console.log('Repair info loaded:ALL', this.repairInfo);
                 },
                 error: (err) => {
@@ -604,4 +644,71 @@ export class Approvalpage {
             opacity: '1'
         };
     }
+
+
+
+
+
+
+
+
+
+
+
+filterByDateRange() {
+    const from = this.fromDate ? new Date(this.fromDate) : null;
+    const to = this.toDate ? new Date(this.toDate) : null;
+    if (to) to.setHours(23, 59, 59, 999);
+
+    this.applyAllFilters();
+}
+
+applyDropdownFilters() {
+    this.applyAllFilters();
+}
+
+onGlobalFilter(dt: any, event: Event) {
+    const value = (event.target as HTMLInputElement)?.value || '';
+    dt.filterGlobal(value, 'contains');
+}
+
+
+clearFilters() {
+    this.fromDate = null;
+    this.toDate = null;
+    this.selectedStatus = '';
+    this.selectedUnit = null;
+    this.selectedApprovalType = null;
+    this.repairInfo = [...this.originalRepairInfo];
+}
+
+private applyAllFilters() {
+    this.repairInfo = this.originalRepairInfo.filter(row => {
+        const crDate = new Date(row.compliandetails?.crDt || row.createdDate);
+        if (this.fromDate && crDate < this.fromDate) return false;
+        if (this.toDate && crDate > new Date(this.toDate.setHours(23, 59, 59, 999))) return false;
+
+        if (this.selectedStatus && row.currentUserStatus !== this.selectedStatus) return false;
+
+        if (this.selectedUnit && row.unitId !== this.selectedUnit) return false;
+
+        if (this.selectedApprovalType) {
+            const approvalKeyMap: any = {
+                TECHNICAL_OFFICER: 'technicalOfficerAppStatus',
+                TECH_IN_CHARGE: 'techInChargeAppStatus',
+                PM: 'pmApvStatus',
+                DGM: 'dgmApvStatus',
+                TECHNICAL_MANAGER: 'technicalManagerAppStatus'
+            };
+            const key = approvalKeyMap[this.selectedApprovalType];
+            if (row[key] !== 'PENDING' && row[key] !== 'APPROVED') return false;
+        }
+
+        return true;
+    });
+}
+
+
+
+    
 }
