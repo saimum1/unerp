@@ -23,7 +23,6 @@
         "@tailwindcss/postcss": "^4.1.11",
         "@tailwindplus/elements": "^1.0.19",
         "axios": "^1.13.2",
-        "chart.js": "^4.3.0",
         "chartjs-adapter-date-fns": "^3.0.0",
         "chartjs-chart-matrix": "^3.0.0",
         "html2canvas": "^1.4.1",

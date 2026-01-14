@@ -15,13 +15,14 @@ import { InputIconModule } from 'primeng/inputicon';
 import { Approvalpage } from "../../approvalpage/approvalpage";
 import { computeAging } from '@/module/Fucntions/Aging';
 import { ChartModule } from "primeng/chart";
+import { Button } from "primeng/button";
 
 @Component({
   selector: 'app-dashboard',
   imports: [CommonModule, Csloader, TableModule, DatePicker, FormsModule, TableModule,
     InputTextModule,
     IconFieldModule,
-    InputIconModule, Approvalpage, ChartModule],
+    InputIconModule, Approvalpage, ChartModule, Button],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
@@ -124,6 +125,12 @@ loading = false;
     }
   };
 }
+
+
+
+
+
+
 
 
   loadData(): void {

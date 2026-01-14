@@ -1,37 +1,31 @@
-<div class="card" style="width: calc(100vw - 19vw);display: flex;flex-direction: column;gap: 1rem;">
-   
+<div class="card" style="width: calc(100vw - 19vw); display: flex; flex-direction: column; gap: 1rem">
     <!-- Downtime Bar Chart -->
-<div class="card p-4 shadow-sm bg-white mb-4">
-  <h3 class="approval-header mb-3">
-    <span class="header-text">Last 12 Months Machine Downtime</span>
-    <span class="header-accent"></span>
-  </h3>
+    <div class="card p-4 shadow-sm bg-white mb-4">
+        <h3 class="approval-header mb-3">
+            <span class="header-text">Last 12 Months Machine Downtime</span>
+            <span class="header-accent"></span>
+        </h3>
 
-  <p-chart
-    type="bar"
-    [data]="downtimeChartData"
-    [options]="downtimeChartOptions"
-    style="height: 320px">
-  </p-chart>
-</div>
+        <p-chart type="bar" [data]="downtimeChartData" [options]="downtimeChartOptions" style="height: 320px"> </p-chart>
+    </div>
 
     <div class="flex flex-wrap gap-2 items-center justify-between">
-      <h3 class="approval-header">
+        <h3 class="approval-header">
             <span class="header-text">Machine Downtime</span>
             <span class="header-accent"></span>
         </h3>
 
-    <p-table
-        #dt
-        [value]="viewrows"
-        [paginator]="true"
-        [rows]="10"
-        styleClass="p-datatable-sm bg-transparent"
-        [showCurrentPageReport]="true"
-        responsiveLayout="scroll"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-        [rowsPerPageOptions]="[10, 25, 50]"
-        [globalFilterFields]="[
+        <p-table
+            #dt
+            [value]="viewrows"
+            [paginator]="true"
+            [rows]="10"
+            styleClass="p-datatable-sm bg-transparent"
+            [showCurrentPageReport]="true"
+            responsiveLayout="scroll"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [rowsPerPageOptions]="[10, 25, 50]"
+            [globalFilterFields]="[
           'compId',
           'zoneId',
           'machineID',
@@ -42,78 +36,72 @@
           'status',
           'techInChargeId'
         ]"
-    >
-        <!-- Caption: Search & Filters -->
-        <ng-template #caption>
-            <div class="flex flex-wrap gap-2 items-center justify-between">
-                <p-icon-field class="w-full sm:w-80">
-                    <p-inputicon class="pi pi-search" />
-                    <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search machine-complain..." class="w-full" />
-                </p-icon-field>
+        >
+            <!-- Caption: Search & Filters -->
+            <ng-template #caption>
+                <div class="flex flex-wrap gap-2 items-center justify-start">
+                    <p-icon-field class="w-full sm:w-80">
+                        <p-inputicon class="pi pi-search" />
+                        <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search machine-complain..." class="w-full" />
+                    </p-icon-field>
 
-                <p-datepicker [(ngModel)]="fromDate" placeholder="From date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+                    <p-datepicker [(ngModel)]="fromDate" placeholder="From date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
 
-                <p-datepicker [(ngModel)]="toDate" placeholder="To date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+                    <p-datepicker [(ngModel)]="toDate" placeholder="To date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
 
-                <button pButton icon="pi pi-trash" label="Clear" severity="danger" (click)="clearDateFilter()"></button>
+                    <p-button pButton icon="pi pi-trash" label="Clear" severity="danger" (click)="clearDateFilter()"></p-button>
+                </div>
+            </ng-template>
 
-              
-            </div>
-        </ng-template>
-
-        <!-- Table Header -->
-        <ng-template #header>
-            <tr>
-                <th pSortableColumn="compId">Serial<p-sortIcon field="compId"></p-sortIcon></th>
-                <th pSortableColumn="compId">Complain Id<p-sortIcon field="compId"></p-sortIcon></th>
-                <th pSortableColumn="compId">Unit<p-sortIcon field="compId"></p-sortIcon></th>
-                <th pSortableColumn="zoneId">Zone<p-sortIcon field="zoneId"></p-sortIcon></th>
-                <th pSortableColumn="machineID">Machine ID<p-sortIcon field="machineID"></p-sortIcon></th>
-                <th pSortableColumn="techInChargeId">Technician<p-sortIcon field="techInChargeId"></p-sortIcon></th>
-                <th pSortableColumn="issueDate">Issue Date<p-sortIcon field="issueDate"></p-sortIcon></th>
-                <th pSortableColumn="repairStartTime">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
-                <th pSortableColumn="repairEndTime">Issue Created By<p-sortIcon field="repairEndTime"></p-sortIcon></th>
-          
-            </tr>
-        </ng-template>
-
-        <!-- Table Body -->
-        <ng-container *ngIf="viewrows.length > 0; else noData">
-            <ng-template #body let-r>
+            <!-- Table Header -->
+            <ng-template #header>
                 <tr>
-                    <td>{{'MC'+'_'+ r.DisplaySlNo + '_' + (r.MachineCrDt | date:'ddMMyyy') }}</td>
-                    <td>{{ r.CompId }}</td>
-                    <td>{{ r.UnitName }}</td>
-                    <td>{{ r.ZoneName }}</td>
-                    <td>{{ r.MachineCode }}</td>
-                    <td>{{ r.TechResponsName }}</td>
-                    <td>{{ r.IssueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
-                    <td class="text-red-600">{{ r.agingText }}</td>
-                    <td>{{ r.CreatedByName }}</td>
+                    <th pSortableColumn="compId">Serial<p-sortIcon field="compId"></p-sortIcon></th>
+                    <th pSortableColumn="compId">Complain Id<p-sortIcon field="compId"></p-sortIcon></th>
+                    <th pSortableColumn="compId">Unit<p-sortIcon field="compId"></p-sortIcon></th>
+                    <th pSortableColumn="zoneId">Zone<p-sortIcon field="zoneId"></p-sortIcon></th>
+                    <th pSortableColumn="machineID">Machine ID<p-sortIcon field="machineID"></p-sortIcon></th>
+                    <th pSortableColumn="techInChargeId">Technician<p-sortIcon field="techInChargeId"></p-sortIcon></th>
+                    <th pSortableColumn="issueDate">Issue Date<p-sortIcon field="issueDate"></p-sortIcon></th>
+                    <th pSortableColumn="repairStartTime">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
+                    <th pSortableColumn="repairEndTime">Issue Created By<p-sortIcon field="repairEndTime"></p-sortIcon></th>
                 </tr>
             </ng-template>
-        </ng-container>
 
-        <ng-template #noData>
-            <tbody>
-                <tr>
-                    <app-csloader *ngIf="loading"></app-csloader>
-                    <td colspan="3" class="px-6 py-4 text-center text-sm text-gray-500">{{ loading ? '' : 'No projects available.' }}</td>
-                </tr>
-            </tbody>
-        </ng-template>
-    </p-table>
+            <!-- Table Body -->
+            <ng-container *ngIf="viewrows.length > 0; else noData">
+                <ng-template #body let-r>
+                    <tr>
+                        <td>{{'MC'+'_'+ r.DisplaySlNo + '_' + (r.MachineCrDt | date:'ddMMyyy') }}</td>
+                        <td>{{ r.CompId }}</td>
+                        <td>{{ r.UnitName }}</td>
+                        <td>{{ r.ZoneName }}</td>
+                        <td>{{ r.MachineCode }}</td>
+                        <td>{{ r.TechResponsName }}</td>
+                        <td>{{ r.IssueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
+                        <td class="text-red-600">{{ r.agingText }}</td>
+                        <td>{{ r.CreatedByName }}</td>
+                    </tr>
+                </ng-template>
+            </ng-container>
+
+            <ng-template #noData>
+                <tbody>
+                    <tr>
+                        <app-csloader *ngIf="loading"></app-csloader>
+                        <td colspan="3" class="px-6 py-4 text-center text-sm text-gray-500">{{ loading ? '' : 'No projects available.' }}</td>
+                    </tr>
+                </tbody>
+            </ng-template>
+        </p-table>
     </div>
 
     <div class="mt-33">
-      <h3 class="approval-header">
-    <span class="header-text">Spare Parts Approval Status</span>
-    <span class="header-accent"></span>
-  </h3>
+        <h3 class="approval-header">
+            <span class="header-text">Spare Parts Approval Status</span>
+            <span class="header-accent"></span>
+        </h3>
 
-
-      <app-approvalpage
-        [approvalType]="'DASHBOARD'"
-        ></app-approvalpage>
+        <app-approvalpage [approvalType]="'DASHBOARD'"></app-approvalpage>
     </div>
 </div>

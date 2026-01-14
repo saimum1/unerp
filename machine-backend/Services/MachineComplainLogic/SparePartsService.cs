@@ -856,10 +856,10 @@ namespace garmentsiq.Services
                 {
                       repairSql.Append(@"
                         AND TechInChargeAppStatus = 'PENDING'
-                        AND TechnicalOfficerAppStatus = 'PENDING'
-                        AND TechnicalManagerAppStatus = 'PENDING' 
-                        AND PMApvStatus = 'PENDING'
-                        AND DGMApvStatus = 'PENDING'
+                        or TechnicalOfficerAppStatus = 'PENDING'
+                        or TechnicalManagerAppStatus = 'PENDING' 
+                        or PMApvStatus = 'PENDING'
+                        or DGMApvStatus = 'PENDING'
                     ");
                 }
 
