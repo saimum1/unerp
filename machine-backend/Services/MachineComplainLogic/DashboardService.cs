@@ -25,66 +25,139 @@ namespace garmentsiq.Services
         {
             return _contextFactory.CreateDbContext(DatabaseConnectionName.Maintenance);
         }
-            public async Task<IEnumerable<dynamic>> GetDownMachineAllRawAsync()
+        // public async Task<IEnumerable<dynamic>> GetDownMachineAllRawAsync()
+        // {
+        //     string sql = @"
+        //         SELECT 
+        //             m.CompId,
+        //             m.IssueDate,
+        //             m.MachineID,
+        //             m.OperatorId,
+        //             m.Shift,
+        //             m.IssueType,
+        //             m.IssueDescription,
+        //             m.Status,
+        //             m.TechResponsId,
+        //             m.TechInChargeId,
+        //             m.RepairStartTime,
+        //             m.RepairEndTime,
+        //             m.TotalDownTime,
+        //             m.RepairRemarks,
+        //             m.IsActive AS MachineIsActive,
+        //             m.CrDt AS MachineCrDt,
+        //             m.CrBy AS MachineCrBy,
+        //             m.EditDt AS MachineEditDt,
+        //             m.EditBy AS MachineEditBy,
+        //             m.TechAssignedId,
+        //             m.TechResponsePunchOutId,
+        //             m.UnitId,
+        //             u.UnitName,
+        //             m.ZoneId,
+        //             z.Zone AS ZoneName,
+        //             m.DisplaySlNo,
+        //             m.OperatorName,
+        //             u2.FullName AS OperatorNameFull,
+        //             mc.MachineCode,
+        //             u3.FullName AS TechResponsName,
+        //             u4.FullName AS CreatedByName
+        //         FROM MachineComplain m
+        //         LEFT JOIN Zone z ON z.ZoneId = m.ZoneId
+        //         LEFT JOIN Unit u ON u.UnitId = m.UnitId
+        //         LEFT JOIN Machine mc ON mc.MachineID = m.MachineID
+        //         LEFT JOIN userinfo u2 ON u2.Id = m.OperatorId
+        //         LEFT JOIN userinfo u3 ON u3.Id = m.TechResponsId
+        //         LEFT JOIN userinfo u4 ON u4.Guid = m.CrBy
+        //         WHERE m.RepairEndTime IS NULL
+        //              AND m.IsActive = 1
+        //         ORDER BY m.IssueDate DESC
+        //     "; 
+
+        //     var result = await _dapper.QueryAsync<dynamic>(
+        //         sql,
+        //         Data.DatabaseConnectionName.Maintenance
+        //     );
+
+        //     return result;
+        // }
+
+
+        public async Task<IEnumerable<dynamic>> GetDownMachineAllRawAsync(int? unitId = null)
+        {
+            string sql;
+
+            if (unitId.HasValue)
             {
-                string sql = @"
-                    SELECT 
-                        m.CompId,
-                        m.IssueDate,
-                        m.MachineID,
-                        m.OperatorId,
-                        m.Shift,
-                        m.IssueType,
-                        m.IssueDescription,
-                        m.Status,
-                        m.TechResponsId,
-                        m.TechInChargeId,
-                        m.RepairStartTime,
-                        m.RepairEndTime,
-                        m.TotalDownTime,
-                        m.RepairRemarks,
-                        m.IsActive AS MachineIsActive,
-                        m.CrDt AS MachineCrDt,
-                        m.CrBy AS MachineCrBy,
-                        m.EditDt AS MachineEditDt,
-                        m.EditBy AS MachineEditBy,
-                        m.TechAssignedId,
-                        m.TechResponsePunchOutId,
-                        m.UnitId,
-                        u.UnitName,
-                        m.ZoneId,
-                        z.Zone AS ZoneName,
-                        m.DisplaySlNo,
-                        m.OperatorName,
-                        u2.FullName AS OperatorNameFull,
-                        mc.MachineCode,
-                        u3.FullName AS TechResponsName,
-                        u4.FullName AS CreatedByName
-                    FROM MachineComplain m
-                    LEFT JOIN Zone z ON z.ZoneId = m.ZoneId
-                    LEFT JOIN Unit u ON u.UnitId = m.UnitId
-                    LEFT JOIN Machine mc ON mc.MachineID = m.MachineID
-                    LEFT JOIN userinfo u2 ON u2.Id = m.OperatorId
-                    LEFT JOIN userinfo u3 ON u3.Id = m.TechResponsId
-                    LEFT JOIN userinfo u4 ON u4.Guid = m.CrBy
-                    WHERE m.RepairEndTime IS NULL
-                         AND m.IsActive = 1
-                    ORDER BY m.IssueDate DESC
-                "; 
+                // Get only machines for the specific unit
+                sql = @"
+            SELECT 
+                m.CompId,
+                m.IssueDate,
+                m.MachineID,
+                m.OperatorId,
+                m.Shift,
+                m.IssueType,
+                m.IssueDescription,
+                m.Status,
+                m.TechResponsId,
+                m.TechInChargeId,
+                m.RepairStartTime,
+                m.RepairEndTime,
+                m.TotalDownTime,
+                m.RepairRemarks,
+                m.IsActive AS MachineIsActive,
+                m.CrDt AS MachineCrDt,
+                m.CrBy AS MachineCrBy,
+                m.EditDt AS MachineEditDt,
+                m.EditBy AS MachineEditBy,
+                m.TechAssignedId,
+                m.TechResponsePunchOutId,
+                m.UnitId,
+                u.UnitName,
+                m.ZoneId,
+                z.Zone AS ZoneName,
+                m.DisplaySlNo,
+                m.OperatorName,
+                u2.FullName AS OperatorNameFull,
+                mc.MachineCode,
+                u3.FullName AS TechResponsName,
+                u4.FullName AS CreatedByName
+            FROM MachineComplain m
+            LEFT JOIN Zone z ON z.ZoneId = m.ZoneId
+            LEFT JOIN Unit u ON u.UnitId = m.UnitId
+            LEFT JOIN Machine mc ON mc.MachineID = m.MachineID
+            LEFT JOIN userinfo u2 ON u2.Id = m.OperatorId
+            LEFT JOIN userinfo u3 ON u3.Id = m.TechResponsId
+            LEFT JOIN userinfo u4 ON u4.Guid = m.CrBy
+            WHERE m.RepairEndTime IS NULL
+                  AND m.IsActive = 1
+                  AND m.UnitId = @UnitId
+            ORDER BY m.IssueDate DESC
+        ";
 
-                var result = await _dapper.QueryAsync<dynamic>(
-                    sql,
-                    Data.DatabaseConnectionName.Maintenance
-                );
-
-                return result;
+                return await _dapper.QueryAsync<dynamic>(sql, Data.DatabaseConnectionName.Maintenance, new { UnitId = unitId });
             }
 
+            // If no unitId, return all data (for unit summary)
+            sql = @"
+        SELECT 
+            u.UnitId,
+            u.UnitName,
+            COUNT(m.MachineID) AS MachineCount,
+              SUM(DATEDIFF(MINUTE, m.CrDt, ISNULL(m.RepairEndTime, GETDATE()))) AS TotalDownTimeMinutes
+        FROM MachineComplain m
+        LEFT JOIN Unit u ON u.UnitId = m.UnitId
+        WHERE m.RepairEndTime IS NULL
+              AND m.IsActive = 1
+        GROUP BY u.UnitId, u.UnitName
+        ORDER BY u.UnitName
+    ";
 
+            return await _dapper.QueryAsync<dynamic>(sql, Data.DatabaseConnectionName.Maintenance);
+        }
 
-     public async Task<IEnumerable<dynamic>> GetMonthWiseDowntimeData()
-            {
-                string sql = @"
+        public async Task<IEnumerable<dynamic>> GetMonthWiseDowntimeData()
+        {
+            string sql = @"
                                     SELECT
                         FORMAT(mc.CrDt, 'MMM') AS MonthName,
                         YEAR(mc.CrDt) AS YearNo,
@@ -109,50 +182,95 @@ namespace garmentsiq.Services
 
                 ";
 
-        
-                   var result = await _dapper.QueryAsync<dynamic>(
-                        sql,
-                        Data.DatabaseConnectionName.Maintenance
-                    );  
 
-                return result;
-            }
+            var result = await _dapper.QueryAsync<dynamic>(
+                 sql,
+                 Data.DatabaseConnectionName.Maintenance
+             );
 
-            public async Task<IEnumerable<UserListDto>> GetAllByUnitAndZoneAsync(int? unitId, int? zoneId)
-            {
-                string sql = @"
+            return result;
+        }
+
+
+
+
+
+        public async Task<IEnumerable<dynamic>> GetZoneWiseDowntimeAsync(int year, int month, int unitId)
+        {
+            string sql = @"
+            SELECT
+                u.UnitId,
+                u.UnitName,
+                z.ZoneId,
+                z.Zone AS ZoneName,
+                m.MachineId,
+                m.MachineCode,
+                SUM(DATEDIFF(MINUTE, mc.CrDt, ISNULL(mc.RepairEndTime, GETDATE()))) AS DownTimeMinutes,
+                CAST(SUM(DATEDIFF(MINUTE, mc.CrDt, ISNULL(mc.RepairEndTime, GETDATE()))) / 60.0 AS DECIMAL(10,2)) AS DownTimeHours
+            FROM MT.dbo.MachineComplain mc
+            INNER JOIN MT.dbo.Machine m ON mc.MachineID = m.MachineId
+            INNER JOIN MT.dbo.Zone z ON m.ZoneId = z.ZoneId
+            INNER JOIN MT.dbo.Unit u ON mc.UnitId = u.UnitId
+            WHERE
+                mc.IsActive = 1
+                AND m.IsActive = 1
+                AND z.IsActive = 1
+                AND u.IsActive = 1
+                AND YEAR(mc.CrDt) = @Year
+                AND MONTH(mc.CrDt) = @Month
+                AND mc.UnitId = @UnitId
+            GROUP BY
+                u.UnitId, u.UnitName,
+                z.ZoneId, z.Zone,
+                m.MachineId, m.MachineCode
+            ORDER BY
+                z.Zone,
+                DownTimeMinutes DESC;
+        ";
+
+            var parameters = new { Year = year, Month = month, UnitId = unitId };
+
+            return await _dapper.QueryAsync<dynamic>(sql, Data.DatabaseConnectionName.Maintenance, parameters);
+        }
+
+
+
+
+        public async Task<IEnumerable<UserListDto>> GetAllByUnitAndZoneAsync(int? unitId, int? zoneId)
+        {
+            string sql = @"
                     SELECT Id, UserCode, FullName, UserType, ZoneId, UnitId
                     FROM userinfo
                     WHERE UserType = 'TECHNICIAN' AND IsActive = 1
                 ";
 
-                if (unitId.HasValue)
-                    sql += " AND UnitId = @UnitId";
-                if (zoneId.HasValue)
-                    sql += " AND ZoneId = @ZoneId";
+            if (unitId.HasValue)
+                sql += " AND UnitId = @UnitId";
+            if (zoneId.HasValue)
+                sql += " AND ZoneId = @ZoneId";
 
-                // var result = await _dapper.QueryAsync<UserListDto>(
-                //     sql,
-                //     new { UnitId = unitId, ZoneId = zoneId },
-                //     Data.DatabaseConnectionName.Maintenance
-                // );
+            // var result = await _dapper.QueryAsync<UserListDto>(
+            //     sql,
+            //     new { UnitId = unitId, ZoneId = zoneId },
+            //     Data.DatabaseConnectionName.Maintenance
+            // );
 
-                   var result = await _dapper.QueryAsync<UserListDto>(
-                        sql,
-                        Data.DatabaseConnectionName.Maintenance,
-                        new { UnitId = unitId, ZoneId = zoneId }
-                    );  
+            var result = await _dapper.QueryAsync<UserListDto>(
+                 sql,
+                 Data.DatabaseConnectionName.Maintenance,
+                 new { UnitId = unitId, ZoneId = zoneId }
+             );
 
-                return result;
-            }
+            return result;
+        }
 
 
         public async Task<IEnumerable<UserListDto>> GetAllbyUnitandZoneAsync()
         {
-              
-                try
-                {
-                    string sql = @" 
+
+            try
+            {
+                string sql = @" 
                     SELECT 
                         Id, 
                         UserCode, 
@@ -170,24 +288,24 @@ namespace garmentsiq.Services
                     AND ZoneId IS NOT NULL;
 
                         
-                   "; 
+                   ";
 
-                    var result = await _dapper.QueryAsync<UserListDto>(
-                        sql,
-                        Data.DatabaseConnectionName.Maintenance,
-                        null
-                    );  
+                var result = await _dapper.QueryAsync<UserListDto>(
+                    sql,
+                    Data.DatabaseConnectionName.Maintenance,
+                    null
+                );
 
-                    return result;
-                } 
-                catch (Exception ex)
-                {
-                    _logger.LogError(ex, "Error fetching users");
-                    return Enumerable.Empty<UserListDto>();
-                }
-            
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching users");
+                return Enumerable.Empty<UserListDto>();
+            }
+
         }
- 
+
 
 
         public async Task<List<MachineComplain>> GetActiveAsync()
@@ -205,7 +323,7 @@ namespace garmentsiq.Services
 
 
 
-  
+
 
 
 
@@ -299,11 +417,11 @@ namespace garmentsiq.Services
 
 
 
-public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
-{
-    try
-    {
-        string sql = @"
+        public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
+        {
+            try
+            {
+                string sql = @"
             SELECT 
                 mc.CompId,
                 mc.IssueDate,
@@ -353,35 +471,36 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
             ORDER BY mc.IssueDate DESC;
         ";
 
-        var result = await _dapper.QueryAsync<MachineComplainViewDto>(
-            sql,
-            Data.DatabaseConnectionName.Maintenance
-        );
+                var result = await _dapper.QueryAsync<MachineComplainViewDto>(
+                    sql,
+                    Data.DatabaseConnectionName.Maintenance
+                );
 
-        // Ensure EF-like null-handling
-        var list = result.Select(x => {
-            x.UnitName ??= string.Empty;
-            x.ZoneName ??= string.Empty;
-            x.MachineCode ??= string.Empty;
-            x.OperatorName ??= string.Empty;
-            x.TechAssignedName ??= string.Empty;
-            x.RepairRemarks ??= string.Empty;
-            x.CreatedBy ??= string.Empty;
-            x.EditedBy ??= string.Empty;
-            x.IssueType ??= string.Empty;
-            x.Shift ??= string.Empty;
-            x.IssueDescription ??= string.Empty;
-            return x;
-        }).ToList();
+                // Ensure EF-like null-handling
+                var list = result.Select(x =>
+                {
+                    x.UnitName ??= string.Empty;
+                    x.ZoneName ??= string.Empty;
+                    x.MachineCode ??= string.Empty;
+                    x.OperatorName ??= string.Empty;
+                    x.TechAssignedName ??= string.Empty;
+                    x.RepairRemarks ??= string.Empty;
+                    x.CreatedBy ??= string.Empty;
+                    x.EditedBy ??= string.Empty;
+                    x.IssueType ??= string.Empty;
+                    x.Shift ??= string.Empty;
+                    x.IssueDescription ??= string.Empty;
+                    return x;
+                }).ToList();
 
-        return list;
-    }
-    catch (Exception ex)
-    {
-        _logger.LogError(ex, "Error fetching MachineComplain details via Dapper");
-        return new List<MachineComplainViewDto>();
-    }
-}
+                return list;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching MachineComplain details via Dapper");
+                return new List<MachineComplainViewDto>();
+            }
+        }
 
 
 
@@ -419,10 +538,10 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
             var maxDisplayNo = await context.MachineComplain.CountAsync() + 1;
 
             entity.DisplaySlNo = maxDisplayNo;
- 
+
             entity.CrDt = DateTime.Now;
             entity.CrBy = dto.userId;
- 
+
             context.MachineComplain.Add(entity);
             await context.SaveChangesAsync();
 
@@ -454,7 +573,7 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
             var entity = await context.MachineComplain.FindAsync(CompId);
             if (entity == null) return false;
 
-            entity.IsActive = false;       
+            entity.IsActive = false;
             entity.EditDt = DateTime.Now;
             entity.EditBy = Guid.NewGuid();
 
@@ -542,71 +661,72 @@ public async Task<List<MachineComplainViewDto>> GetActiveWithDetailsAsync()
 
             entity.IsActive = true;
 
-               entity.EditDt = DateTime.Now;
+            entity.EditDt = DateTime.Now;
             entity.EditBy = dto.userId;
         }
 
 
-// Add to MachineComplainService.cs
+        // Add to MachineComplainService.cs
 
-public async Task<bool> PunchInAsync(int CompId, int TechId)
-{
-    using var context = CreateContext();
+        public async Task<bool> PunchInAsync(int CompId, int TechId)
+        {
+            using var context = CreateContext();
 
-    var entity = await context.MachineComplain.FindAsync(CompId);
-    if (entity == null) return false;
+            var entity = await context.MachineComplain.FindAsync(CompId);
+            if (entity == null) return false;
 
-    // Update fields
-    entity.Status = "InProgress"; 
-    entity.RepairStartTime = DateTime.Now;
-    entity.TechResponsId = TechId; // Save who accepted the job
-    
-    // Audit fields
-    entity.EditDt = DateTime.Now;
-    entity.EditBy = Guid.NewGuid(); // In real app, use CurrentUser ID
+            // Update fields
+            entity.Status = "InProgress";
+            entity.RepairStartTime = DateTime.Now;
+            entity.TechResponsId = TechId; // Save who accepted the job
 
-    await context.SaveChangesAsync();
-    return true;
-}
+            // Audit fields
+            entity.EditDt = DateTime.Now;
+            entity.EditBy = Guid.NewGuid(); // In real app, use CurrentUser ID
 
-public async Task<bool> PunchOutAsync(int CompId)
-{
-    using var context = CreateContext();
+            await context.SaveChangesAsync();
+            return true;
+        }
 
-    var entity = await context.MachineComplain.FindAsync(CompId);
-    if (entity == null) return false;
+        public async Task<bool> PunchOutAsync(int CompId)
+        {
+            using var context = CreateContext();
 
-    // Update fields
-    entity.Status = "Completed"; // Or "Closed"
-    entity.RepairEndTime = DateTime.Now;
+            var entity = await context.MachineComplain.FindAsync(CompId);
+            if (entity == null) return false;
 
-    // Calculate Total Downtime if start time exists
-    if (entity.RepairStartTime.HasValue)
-    {
-        var duration = entity.RepairEndTime.Value - entity.RepairStartTime.Value;
-        entity.TotalDownTime = duration;
+            // Update fields
+            entity.Status = "Completed"; // Or "Closed"
+            entity.RepairEndTime = DateTime.Now;
+
+            // Calculate Total Downtime if start time exists
+            if (entity.RepairStartTime.HasValue)
+            {
+                var duration = entity.RepairEndTime.Value - entity.RepairStartTime.Value;
+                entity.TotalDownTime = duration;
+            }
+
+            entity.EditDt = DateTime.Now;
+            entity.EditBy = Guid.NewGuid();
+
+            await context.SaveChangesAsync();
+            return true;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
-    entity.EditDt = DateTime.Now;
-    entity.EditBy = Guid.NewGuid();
-
-    await context.SaveChangesAsync();
-    return true;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-    }
 
 
 
@@ -621,5 +741,4 @@ public async Task<bool> PunchOutAsync(int CompId)
 
 
 
-    
 }

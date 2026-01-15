@@ -155,6 +155,11 @@ export const appRoutes: Routes = [
     // =============================
     // 🔐 MAIN APP (Protected)
     // =============================
+       {
+                path: 'dasboard',
+                loadComponent: () => import('@/module/MachineMaintenance/Settings/dashboard/dashboard').then(c => c.Dashboard),
+                data: { breadcrumb: 'Dashboard' }
+            },
     {
         path: '',
         component: AppLayout,

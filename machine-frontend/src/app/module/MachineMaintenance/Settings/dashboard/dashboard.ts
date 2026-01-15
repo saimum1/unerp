@@ -16,10 +16,12 @@ import { Approvalpage } from "../../approvalpage/approvalpage";
 import { computeAging } from '@/module/Fucntions/Aging';
 import { ChartModule } from "primeng/chart";
 import { Button } from "primeng/button";
+import { Select } from "primeng/select";
+
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, Csloader, TableModule, DatePicker, FormsModule, TableModule,
+  imports: [CommonModule, Csloader, TableModule, DatePicker, FormsModule,
     InputTextModule,
     IconFieldModule,
     InputIconModule, Approvalpage, ChartModule, Button],
@@ -46,6 +48,15 @@ downtimeChartOptions: any;
   toDate: Date | null = null;
 loading = false;
 
+
+
+
+
+unitsSummary: any[] = [];
+selectedUnitId: number | null = null;
+loadingUnits = false;
+loadingMachines = false;
+
   constructor(
     private machineComplainService: MachineComplainService,
     private messageService: MessageService,
@@ -53,10 +64,27 @@ loading = false;
   ) {}
 
   ngOnInit(): void {
-    this.loadData();
-    this.loadLAst12monthdata()
+    // this.loadData();
+    this.loadLAst12monthdata();
+  this.loadUnitsSummary();
+
   }
 
+
+ getDownTimeString(totalDownTimeMinutes: number): string {
+    if (totalDownTimeMinutes >= 1440) {
+      const days = Math.floor(totalDownTimeMinutes / 1440);
+      const hours = Math.floor((totalDownTimeMinutes % 1440) / 60);
+      const minutes = totalDownTimeMinutes % 60;
+      return `${days}d ${hours}h ${minutes}m`;
+    } else if (totalDownTimeMinutes >= 60) {
+      const hours = Math.floor(totalDownTimeMinutes / 60);
+      const minutes = totalDownTimeMinutes % 60;
+      return `${hours}h ${minutes}m`;
+    } else {
+      return `${totalDownTimeMinutes}m`;
+    }
+  }
 
 
   loadLAst12monthdata(): void {
@@ -131,10 +159,22 @@ loading = false;
 
 
 
+loadUnitsSummary(): void {
+  this.loadingUnits = true;
+  this.http.get<any[]>(`${this.apiUrl}/api/v1/dashboard`).subscribe({
+    next: res => {
+      console.log("dataunitwise",res)
+      this.unitsSummary = res;
+      this.loadingUnits = false;
+    },
+    error: () => this.loadingUnits = false
+  });
+}
 
-
-  loadData(): void {
-    this.http.get<any[]>(this.apiUrl+'/api/v1/dashboard').subscribe({
+  loadMachinesForUnit(unitId: number): void {
+    this.loading = true;
+    this.selectedUnitId = unitId;
+    this.http.get<any[]>(this.apiUrl+`/api/v1/dashboard?unitId=${unitId}`).subscribe({
       next: data => {
          console.log("machinecomplaindata",data)
       const enrichedData = data.map((r: any) => ({

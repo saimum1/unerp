@@ -99,6 +99,7 @@
       <p-select
         [disabled]="isDisabled"
         formControlName="unitId"
+        name="unitId"
         [options]="unitOptions"
         placeholder="Select Unit"
         [filter]="true"
@@ -117,6 +118,7 @@
       <input
         pInputText
         formControlName="zoneName"
+        name="zoneName"
         placeholder="Enter zone name"
       />
       <small
@@ -129,7 +131,7 @@
 
     <!-- Active Checkbox -->
     <div class="field-checkbox col-12 sm:col-12 flex items-center">
-      <p-checkbox binary="true" formControlName="isActive"></p-checkbox>
+      <p-checkbox binary="true" formControlName="isActive" name="isActive"></p-checkbox>
       <label class="ml-2">Active</label>
     </div>
 

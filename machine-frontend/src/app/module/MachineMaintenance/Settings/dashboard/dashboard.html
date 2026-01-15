@@ -1,4 +1,4 @@
-<div class="card" style="width: calc(100vw - 19vw); display: flex; flex-direction: column; gap: 2rem">
+<div class="card" style="display: flex; flex-direction: column; gap: 2rem">
     <!-- Downtime Bar Chart -->
     <div class="card p-4 shadow-sm bg-white mb-4">
         <h3 class="approval-header mb-3">
@@ -11,6 +11,55 @@
 
     <div class="flex flex-wrap gap-2 items-center justify-between">
         <h3 class="approval-header">
+            <span class="header-text"> Unit-wise Machine Downtime </span>
+            <span class="header-accent"></span>
+        </h3>
+
+        <p-table
+            #dt
+            [value]=" unitsSummary"
+            [paginator]="true"
+            [rows]="10"
+            styleClass="p-datatable-sm p-datatable-striped bg-transparent"
+            [showCurrentPageReport]="true"
+            responsiveLayout="scroll"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [rowsPerPageOptions]="[10, 25, 50]"
+        >
+            <ng-template #header>
+                <tr >
+                    <th>Unit Name</th>
+                    <th>Machine Count</th>
+                    <th>Downtime</th>
+                </tr>
+            </ng-template>
+
+            <ng-template #body let-r>
+                <tr >
+                    <td>{{ r.UnitName }}</td>
+                    <td>
+                        <a style="color: red;text-decoration: underline;" href="#" (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
+                    </td>
+                   <td class="text-red-600">
+  {{ getDownTimeString(r.TotalDownTimeMinutes) }}
+</td>
+
+                </tr>
+         
+            </ng-template>
+
+            <ng-template #noData>
+                <tbody>
+                    <tr>
+                        <td colspan="9" class="px-6 py-4 text-center text-sm text-gray-500">{{ (loadingUnits || loadingMachines) ? '' : (selectedUnitId ? 'No machines found for this unit.' : 'No units available.') }}</td>
+                    </tr>
+                </tbody>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <div class="flex flex-wrap gap-2 items-center justify-between" *ngIf="selectedUnitId !== null && selectedUnitId !== undefined">
+        <h3 class="approval-header">
             <span class="header-text">Machine Downtime</span>
             <span class="header-accent"></span>
         </h3>
@@ -20,7 +69,7 @@
             [value]="viewrows"
             [paginator]="true"
             [rows]="10"
-            styleClass="p-datatable-sm bg-transparent"
+            styleClass="p-datatable-sm p-datatable-striped bg-transparent"
             [showCurrentPageReport]="true"
             responsiveLayout="scroll"
             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
@@ -96,7 +145,15 @@
         </p-table>
     </div>
 
-    <div >
+
+
+
+
+
+
+
+
+    <div>
         <h3 class="approval-header">
             <span class="header-text">Spare Parts Approval Status</span>
             <span class="header-accent"></span>

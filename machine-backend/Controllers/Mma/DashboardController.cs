@@ -17,21 +17,33 @@ namespace garmentsiq.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllDownMAchines()
+        public async Task<IActionResult> GetAllDownMAchines([FromQuery] int? unitId)
         {
-            var data = await _service.GetDownMachineAllRawAsync();
+            var data = await _service.GetDownMachineAllRawAsync(unitId);
             return Ok(data);
         }
 
 
 
 
-       [HttpGet("lasttwelvemonthdata")]
+        [HttpGet("lasttwelvemonthdata")]
         public async Task<IActionResult> GetLastThwelvemonthData()
         {
             var data = await _service.GetMonthWiseDowntimeData();
             return Ok(data);
         }
+
+
+        [HttpGet("zonewise")]
+        public async Task<IActionResult> GetZoneWiseDowntime([FromQuery] int year, [FromQuery] int month, [FromQuery] int unitId)
+        {
+            if (year <= 0 || month <= 0 || unitId <= 0)
+                return BadRequest("Year, Month, and UnitId are required");
+
+            var data = await _service.GetZoneWiseDowntimeAsync(year, month, unitId);
+            return Ok(data);
+        }
+
 
 
 

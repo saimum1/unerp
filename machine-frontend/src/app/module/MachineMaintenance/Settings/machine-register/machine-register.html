@@ -111,6 +111,7 @@
       <p-select
         [disabled]="isDisabled"
         formControlName="zoneId"
+        name="zoneId"
         [options]="zoneOptions"
         placeholder="Select Zone"
         [filter]="true"
@@ -120,52 +121,52 @@
     <!-- Machine Code -->
     <div class="field">
       <label>Machine Code <span class="text-red-500">*</span></label>
-      <input pInputText formControlName="machineCode" placeholder="Enter machine code" />
+      <input pInputText formControlName="machineCode" name="machineCode" placeholder="Enter machine code" />
     </div>
 
     <div class="field">
       <label>Gauge</label>
-      <input pInputText formControlName="gauge" placeholder="Enter gauge" />
+      <input pInputText formControlName="gauge" name="gauge" placeholder="Enter gauge" />
     </div>
 
     <div class="field">
       <label>Internal Sl No</label>
-      <input pInputText formControlName="internalSlNo" placeholder="Enter internal serial" />
+      <input pInputText formControlName="internalSlNo" type="number" name="internalSlNo" placeholder="Enter internal serial" />
     </div>
 
     <div class="field">
       <label>Brand</label>
-      <input pInputText formControlName="brand" placeholder="Enter brand" />
+      <input pInputText formControlName="brand" name="brand" placeholder="Enter brand" />
     </div>
 
     <div class="field">
       <label>Origin</label>
-      <input pInputText formControlName="origin" placeholder="Enter origin" />
+      <input pInputText formControlName="origin" name="origin" placeholder="Enter origin" />
     </div>
 
     <div class="field">
       <label>Model</label>
-      <input pInputText formControlName="model" placeholder="Enter model" />
+      <input pInputText formControlName="model" name="model" placeholder="Enter model" />
     </div>
 
     <div class="field">
       <label>Machine Key</label>
-      <input pInputText formControlName="machineKey" placeholder="Enter machine key" />
+      <input pInputText formControlName="machineKey" name="machineKey" placeholder="Enter machine key" />
     </div>
 
     <div class="field">
       <label>Purchase Date</label>
       <!-- <p-calendar formControlName="purchaseDate" dateFormat="yy-mm-dd"></p-calendar> -->
-       <input type="datetime-local"  formControlName="purchaseDate" class="p-inputtext p-component w-full">
+       <input type="datetime-local"  formControlName="purchaseDate" name="purchaseDate" class="p-inputtext p-component w-full">
     </div>
 
     <div class="field">
       <label>Status <span class="text-red-500">*</span></label>
-      <input pInputText formControlName="status" placeholder="Enter status" />
+      <input pInputText formControlName="status" name="status" placeholder="Enter status" />
     </div>
 
     <div class="field-checkbox flex items-center">
-      <p-checkbox binary="true" formControlName="isActive"></p-checkbox>
+      <p-checkbox binary="true" formControlName="isActive" name="isActive"></p-checkbox>
       <label class="ml-2">Active</label>
     </div>
 
