@@ -45,8 +45,8 @@ namespace garmentsiq.Services
 
                 if (unitId.HasValue)
                     sql += " AND UnitId = @UnitId";
-                if (zoneId.HasValue)
-                    sql += " AND ZoneId = @ZoneId";
+                // if (zoneId.HasValue)
+                //     sql += " AND ZoneId = @ZoneId";
 
                 // var result = await _dapper.QueryAsync<UserListDto>(
                 //     sql,

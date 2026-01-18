@@ -19,15 +19,9 @@
     <div class="grid-row">
       <div class="field">
         <label>Machine <span class="text-red-500">*</span></label>
-        <!-- CHANGED: formControlName="machineId" to match API -->
         <p-select    formControlName="machineId" [options]="machineOptions" placeholder="Select Machine" [filter]="true" [disabled]="!form.get('zoneId')?.value || isdisabled"></p-select>
       </div>
 
-      <!-- <div class="field">
-        <label>Operator <span class="text-red-500">*</span></label>
-        <p-select  [disabled]="isdisabled" formControlName="operatorId" [options]="operatorOptions" placeholder="Select Operator" [disabled]="!form.get('zoneId')?.value || isdisabled"></p-select>
-      
-      </div> -->
 
     <div class="field">
       <label>Operator <span class="text-red-500">*</span></label>

@@ -11,7 +11,6 @@
       font-weight: 600;
       margin-bottom: 0.5rem;
       font-size: 0.95rem;
-      color: #333;
     }
   }
 /* INPUT-LIKE HEADER */
@@ -20,7 +19,6 @@
   border: 1px solid #cfcfcf;
   border-radius: 4px;
   padding: 3px 4px;
-  background: #fff;
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -47,11 +45,9 @@
 }
 
 .placeholder {
-  color: #999;
 }
 
 .selected {
-  background: #eef4ff;
   padding: 1px 6px;
   border-radius: 10px;
   font-size: 11px;
@@ -74,7 +70,6 @@
   width: max-content;        /* 🔥 depends on option text */
   min-width: 160px;
   max-width: 260px;
-  background: #fff;
   border: 1px solid #cfcfcf;
   border-radius: 4px;
   margin-top: 4px;
@@ -169,7 +164,6 @@
       font-weight: 600;
       margin-bottom: 0.5rem;
       font-size: 0.95rem;
-      color: #333;
     }
   }
 

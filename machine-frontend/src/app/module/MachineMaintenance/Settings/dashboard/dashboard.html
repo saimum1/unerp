@@ -27,7 +27,7 @@
             [rowsPerPageOptions]="[10, 25, 50]"
         >
             <ng-template #header>
-                <tr >
+                <tr>
                     <th>Unit Name</th>
                     <th>Machine Count</th>
                     <th>Downtime</th>
@@ -35,17 +35,13 @@
             </ng-template>
 
             <ng-template #body let-r>
-                <tr >
+                <tr>
                     <td>{{ r.UnitName }}</td>
                     <td>
-                        <a style="color: red;text-decoration: underline;" href="#" (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
+                        <a style="color: red; text-decoration: underline" href="#" (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
                     </td>
-                   <td class="text-red-600">
-  {{ getDownTimeString(r.TotalDownTimeMinutes) }}
-</td>
-
+                    <td class="text-red-600">{{ getDownTimeString(r.TotalDownTimeMinutes) }}</td>
                 </tr>
-         
             </ng-template>
 
             <ng-template #noData>
@@ -60,7 +56,7 @@
 
     <div class="flex flex-wrap gap-2 items-center justify-between" *ngIf="selectedUnitId !== null && selectedUnitId !== undefined">
         <h3 class="approval-header">
-            <span class="header-text">Machine Downtime</span>
+            <span class="header-text">Machines Downtime</span>
             <span class="header-accent"></span>
         </h3>
 
@@ -75,15 +71,17 @@
             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
             [rowsPerPageOptions]="[10, 25, 50]"
             [globalFilterFields]="[
-          'compId',
-          'zoneId',
-          'machineID',
-          'operatorId',
-          'shift',
-          'issueType',
-          'issueDescription',
-          'status',
-          'techInChargeId'
+            'CompId',
+            'MachineCode',
+            'ZoneName',
+            'UnitName',
+            'OperatorName',
+            'Shift',
+            'IssueType',
+            'IssueDescription',
+            'Status',
+            'CreatedByName',
+            'TechResponsName'
         ]"
         >
             <!-- Caption: Search & Filters -->
@@ -91,12 +89,12 @@
                 <div class="flex flex-wrap gap-2 items-center justify-start">
                     <p-icon-field class="w-full sm:w-80">
                         <p-inputicon class="pi pi-search" />
-                        <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search machine-complain..." class="w-full" />
+                        <input pInputText type="text" name="global"  (input)="onGlobalFilter(dt, $event)" placeholder="Search machine-complain..." class="w-full" />
                     </p-icon-field>
 
-                    <p-datepicker [(ngModel)]="fromDate" placeholder="From date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+                    <p-datepicker [(ngModel)]="fromDate"   name="fromDate" placeholder="From date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
 
-                    <p-datepicker [(ngModel)]="toDate" placeholder="To date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+                    <p-datepicker [(ngModel)]="toDate" name="toDate" placeholder="To date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
 
                     <p-button pButton icon="pi pi-trash" label="Clear" severity="danger" (click)="clearDateFilter()"></p-button>
                 </div>
@@ -144,14 +142,6 @@
             </ng-template>
         </p-table>
     </div>
-
-
-
-
-
-
-
-
 
     <div>
         <h3 class="approval-header">

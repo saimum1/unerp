@@ -90,13 +90,13 @@
         <!-- Body -->
         <ng-template #body let-item let-i="rowIndex">
             <tr class="hover:bg-gray-50">
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                         {{ i + 1 }}.
                         </td>
 
 
                 <!-- User Code + Status -->
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                     <div class="flex items-center gap-2">
                         <span
                             pTooltip="{{ item.isActive ? 'Active user' : 'Inactive user' }}"
@@ -111,16 +111,16 @@
                     </div>
                 </td>
 
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                     {{ item.fullName }}
                 </td>
 
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                     {{ item.email }}
                 </td>
 
                 <!-- Photo -->
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                     <ng-container *ngIf="item.photoUrl; else noPhoto">
                         <img
                             [src]="item.photoUrl"
@@ -128,11 +128,11 @@
                             class="w-10 h-10 rounded-full border" />
                     </ng-container>
                     <ng-template #noPhoto>
-                        <span class="text-gray-400 italic text-sm">No Photo</span>
+                        <span class="text-400 italic text-sm">No Photo</span>
                     </ng-template>
                 </td>
 
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                     {{ item.roleId || 'N/A' }}
                 </td>
 
@@ -140,7 +140,7 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                     <select
                         (change)="onAction($event, item)"
-                        class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md text-black bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                         <option value="" selected disabled>Actions</option>
                         <option value="edit">Edit</option>
                         <option value="delete">
@@ -154,7 +154,7 @@
         <!-- No Data -->
         <ng-template #emptymessage>
             <tr>
-                <td colspan="6" class="text-center py-6 text-gray-500">
+                <td colspan="6" class="text-center py-6 text-500">
                     <app-csloader *ngIf="showloader"></app-csloader>
                     {{ showloader ? '' : 'No data available.' }}
                 </td>

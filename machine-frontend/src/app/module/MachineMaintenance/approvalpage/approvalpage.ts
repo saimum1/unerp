@@ -97,7 +97,7 @@ fromDate: Date | null = null;
 toDate: Date | null = null;
 
 // Dropdown filters
-selectedUnit: number | null = null;
+selectedUnit: string= '' ;
 selectedApprovalType: string | null = null;
 
 
@@ -287,7 +287,7 @@ originalRepairInfo: any[] = [];
         return selected;
     }
 
-    onApprovalChange(item: any, event: Event) {
+    onApprovalChange(item: any, event: Event | any) {
         const status = (event.target as HTMLSelectElement).value;
         if (!status) return;
 
@@ -672,25 +672,27 @@ onGlobalFilter(dt: any, event: Event) {
     dt.filterGlobal(value, 'contains');
 }
 
-
+ 
 clearFilters() {
     this.fromDate = null;
     this.toDate = null;
     this.selectedStatus = '';
-    this.selectedUnit = null;
+    this.selectedUnit = '';
     this.selectedApprovalType = null;
     this.repairInfo = [...this.originalRepairInfo];
 }
 
 private applyAllFilters() {
+    console.log("selected unit",typeof(this.selectedUnit),this.originalRepairInfo);
     this.repairInfo = this.originalRepairInfo.filter(row => {
+        console.log("new row",typeof(row?.compliandetails?.unitId))
         const crDate = new Date(row.compliandetails?.crDt || row.createdDate);
         if (this.fromDate && crDate < this.fromDate) return false;
         if (this.toDate && crDate > new Date(this.toDate.setHours(23, 59, 59, 999))) return false;
 
         if (this.selectedStatus && row.currentUserStatus !== this.selectedStatus) return false;
 
-        if (this.selectedUnit && row.unitId !== this.selectedUnit) return false;
+        if (this.selectedUnit && (row?.compliandetails?.unitId).toString() !==  this.selectedUnit) return false;
 
         if (this.selectedApprovalType) {
             const approvalKeyMap: any = {

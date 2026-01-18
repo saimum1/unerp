@@ -22,7 +22,6 @@
 }
 .sp-label {
   font-weight: 600;
-  color: #4B5563;
   line-height: 1.2;
 }
 .sp-parts-row {
@@ -47,14 +46,11 @@
   width: 100%;
 }
 :host ::ng-deep .sp-save-btn {
-  background: #7DD3A3;
   border-color: #7DD3A3;
-  color: #0F172A;
 }
 :host ::ng-deep .sp-save-btn:hover {
   background: #6BC98F;
   border-color: #6BC98F;
-  color: #0F172A;
 }
 :host ::ng-deep .p-select,
 :host ::ng-deep .p-inputtextarea,

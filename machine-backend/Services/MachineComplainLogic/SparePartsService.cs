@@ -832,14 +832,14 @@ namespace garmentsiq.Services
 
                 if (isTechManager)
                 {
-                    repairSql.Append(" AND TechnicalManagerAppStatus IS NOT NULL AND TechInChargeAppStatus = 'APPROVED'");
+                    repairSql.Append(" AND TechnicalManagerAppStatus IS NOT NULL AND TechnicalOfficerAppStatus = 'APPROVED'");
                 }
 
                 if (isPM)
                 {
                     repairSql.Append(@"
                         AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
-                        AND PMApvStatus IS NOT NULL AND TechInChargeAppStatus = 'APPROVED'
+                        AND PMApvStatus IS NOT NULL AND TechnicalOfficerAppStatus = 'APPROVED'
                     ");
                 }
 
@@ -848,13 +848,13 @@ namespace garmentsiq.Services
                     repairSql.Append(@"
                         AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
                         AND (PMApvStatus IS NULL OR PMApvStatus = 'APPROVED')
-                        AND DGMApvStatus IS NOT NULL AND TechInChargeAppStatus = 'APPROVED'
+                        AND DGMApvStatus IS NOT NULL AND TechnicalOfficerAppStatus = 'APPROVED'
                     ");
                 }
 
                 if (dashboard)
                 {
-                      repairSql.Append(@"
+                    repairSql.Append(@"
                         AND TechInChargeAppStatus = 'PENDING'
                         or TechnicalOfficerAppStatus = 'PENDING'
                         or TechnicalManagerAppStatus = 'PENDING' 

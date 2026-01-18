@@ -19,7 +19,7 @@
  <!-- <ng-container *ngIf="updatemode"> -->
         <div class="flex justify-end items-center mb-4" *ngIf="!updatemode">
 
-          <label class="mr-3 text-sm font-medium text-gray-700">Send Mail</label>
+          <label class="mr-3 text-sm font-medium text-700">Send Mail</label>
 
         <button
           type="button"
@@ -155,7 +155,7 @@
 
             <div class="field">
         <label>Unit</label>
-        <select  [(ngModel)]="user.unitid"     (ngModelChange)="loadZones($event)"  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select  [(ngModel)]="user.unitid"     (ngModelChange)="loadZones($event)"  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-black bg-white">
           <option  [ngValue]="null" selected>Select a project</option>
           <option *ngFor="let p of unitOptions" [value]="p?.value">{{p.label}}</option>
         </select>
@@ -163,7 +163,7 @@
 
       <div class="field">
         <label>Zone</label>
-        <select  [(ngModel)]="user.zoneid"  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select  [(ngModel)]="user.zoneid"  class="w-full border border-gray-300 text-black bg-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
           <option  [ngValue]="null" selected>Select a project</option>
           <option *ngFor="let p of zoneOptions" [value]="p?.value">{{p?.label}}</option>
         </select>
@@ -172,7 +172,7 @@
 
       <div class="field">
         <label>Category</label>
-        <select  [(ngModel)]="user.userType"  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select  [(ngModel)]="user.userType"  class="w-full border border-gray-300 text-black bg-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
           <option  [ngValue]="null" selected>Select a category</option>
           <option *ngFor="let p of userTypeOptions" [value]="p?.value">{{p?.label}}</option>
         </select>
@@ -181,7 +181,7 @@
       <!-- ROLE -->
       <div class="field">
         <label>Role ID</label>
-        <select  [(ngModel)]="user.roleid"  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select  [(ngModel)]="user.roleid"  class="w-full border border-gray-300 text-black bg-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
           <option  [ngValue]="null" selected>Select a project</option>
           <option *ngFor="let p of roles" [value]="p?.id">{{p?.id}} - {{p?.roleName}}</option>
         </select>

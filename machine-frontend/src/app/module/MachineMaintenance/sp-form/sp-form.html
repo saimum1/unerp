@@ -10,31 +10,32 @@
       <input pInputText [value]="machineDisplay || 'N/A'" readonly />
     </div>
     <div class="sp-field-group sp-field-full">
-      <label class="sp-label">Damage Part</label>
+      <label class="sp-label">Damage Part <span class="text-red-500">*</span></label>
       <textarea pInputTextarea rows="3" formControlName="damagePart"></textarea>
     </div>
     <div class="sp-field-group sp-field-full">
-      <label class="sp-label">Problem Description</label>
+      <label class="sp-label">Problem Description <span class="text-red-500">*</span></label>
       <textarea pInputTextarea rows="3" formControlName="problemDescription"></textarea>
     </div>
      <div class="sp-field-group sp-field-full">
-      <label class="sp-label">Root Cause</label>
+      <label class="sp-label">Root Cause <span class="text-red-500">*</span></label>
+  
       <textarea pInputTextarea rows="3" formControlName="rootCause"></textarea>
     </div>
     <div class="sp-field-group">
-      <label class="sp-label">Parts Available Inhouse?</label>
+      <label class="sp-label">Parts Available Inhouse? <span class="text-red-500">*</span></label>
       <p-select formControlName="availableInHouse" [options]="yesNoOptions"></p-select>
     </div>
     <div class="sp-field-group">
-      <label class="sp-label">Repairable Inhouse?</label>
+      <label class="sp-label">Repairable Inhouse? <span class="text-red-500">*</span></label>
       <p-select formControlName="repairableInHouse" [options]="yesNoOptions"></p-select>
     </div>
     <div class="sp-field-group">
-      <label class="sp-label">Purchase New?</label>
+      <label class="sp-label">Purchase New? <span class="text-red-500">*</span></label>
       <p-select formControlName="purchaseNew" [options]="yesNoOptions"></p-select>
     </div>
     <div class="sp-field-group">
-      <label class="sp-label">Reason of Damage</label>
+      <label class="sp-label">Reason of Damage <span class="text-red-500">*</span></label>
       <p-select formControlName="partsPriority" [options]="damageReasons"></p-select>
     </div>
   </div>

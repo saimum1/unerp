@@ -32,7 +32,7 @@
       </div>
 
       <!-- Menus -->
-      <div class="field mt-5 bg-blue-100 shadow-md p-4" *ngFor="let menu of project.menus; let i = index" >
+      <div class="field mt-5  shadow-md p-4" *ngFor="let menu of project.menus; let i = index" >
         <label>Menu Name *</label>
         <input type="text" pInputText placeholder="Menu Name" [(ngModel)]="menu.name" />
 

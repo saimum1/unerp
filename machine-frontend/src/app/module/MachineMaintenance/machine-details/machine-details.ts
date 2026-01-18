@@ -85,8 +85,10 @@ repairInfo: any | null = null;
 
 
   punchInOut(type: string) {
-
-console.log("punchinout")
+    const allReceived = this.repairInfo.every((item:any) => item.isReceived === true);
+    if(allReceived === false){
+      this.msg.add({ severity: 'warn', summary: 'Please receive all parts before punching out' });
+    }else{
   this.confirmationService.confirm({
     message: `Are you sure you want to  "${type}"?`,
     header: 'Confirm Deletion',
@@ -106,6 +108,10 @@ console.log("punchinout")
 
     }
   });
+    }
+
+console.log("punchinout",allReceived)
+
 }
 
 

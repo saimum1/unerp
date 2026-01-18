@@ -95,7 +95,7 @@ LEFT JOIN userinfo usr2
 WHERE mc.Status = @Status 
    AND (@areaid IS NULL OR mc.ZoneId = @areaid)
 AND mc.IsActive = 1
-ORDER BY mc.IssueDate DESC;
+ORDER BY mc.CrDt DESC;
 
     ";
 

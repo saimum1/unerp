@@ -69,7 +69,7 @@ export class AppMenu {
             icon: 'pi pi-cog',
             items: [
                 {
-                    label: 'Floor Issue',
+                    label: 'Machine Issue',
                     icon: 'pi pi-ticket',
                     items: [
                         {
