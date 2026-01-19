@@ -832,13 +832,15 @@ namespace garmentsiq.Services
 
                 if (isTechManager)
                 {
-                    repairSql.Append(" AND TechnicalManagerAppStatus IS NOT NULL AND TechnicalOfficerAppStatus = 'APPROVED'");
+                    repairSql.Append(@" AND (TechnicalManagerAppStatus IS NOT NULL AND TechnicalOfficerAppStatus = 'APPROVED')
+                    and (PMApvStatus IS NULL OR PMApvStatus = 'APPROVED')");
                 }
 
                 if (isPM)
                 {
+                      // AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
                     repairSql.Append(@"
-                        AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
+                      
                         AND PMApvStatus IS NOT NULL AND TechnicalOfficerAppStatus = 'APPROVED'
                     ");
                 }

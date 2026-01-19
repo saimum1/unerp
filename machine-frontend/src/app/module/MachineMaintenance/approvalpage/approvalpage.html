@@ -154,8 +154,10 @@
         <ng-template #header>
             <tr>
                 <th pSortableColumn="compId">Sl<p-sortIcon ></p-sortIcon></th>
-                <th pSortableColumn="compId">Complain ID<p-sortIcon field="compId"></p-sortIcon></th>
                 <th pSortableColumn="repairId">Repair ID<p-sortIcon field="repairId"></p-sortIcon></th>
+
+                <th pSortableColumn="compId">Complain ID<p-sortIcon field="compId"></p-sortIcon></th>
+                <th pSortableColumn="repairId">Machine Code</th>
                 <th pSortableColumn="crDt">Requisition Date<p-sortIcon field="crDt"></p-sortIcon></th>
                 <th pSortableColumn="aging">Machine Downtime<p-sortIcon field="aging"></p-sortIcon></th>
                 <th>Damage Part<p-sortIcon field="damagePart"></p-sortIcon></th>
@@ -181,9 +183,10 @@
         <ng-template #body let-repair let-i="rowIndex">
             <tr class="hover:bg-50">
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900"> {{ i + 1 }}.</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.repairId }}</td>
 
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compId }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.repairId }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compliandetails?.machineDetails?.machineCode }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ repair.aging }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.damagePart }}</td>

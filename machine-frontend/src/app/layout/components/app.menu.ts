@@ -153,6 +153,13 @@ export class AppMenu {
                             command: () => this.userStore.setCurrentMenu('sprequestlistpage'),
                             routerLink: ['/techofficersprequeststatus']
                         },
+                          {
+                            label: 'Production Manager',
+                            icon: 'pi pi-briefcase',
+                            permissionKey: 'productionmanagerpage',
+                            command: () => this.userStore.setCurrentMenu('productionmanagerpage'),
+                            routerLink: ['/productionmanagerapproval']
+                        },
                         {
                             label: 'Technical Manager',
                             icon: 'pi pi-briefcase',
@@ -160,13 +167,7 @@ export class AppMenu {
                             command: () => this.userStore.setCurrentMenu('technicalmanagerpage'),
                             routerLink: ['/techincalmanagerapproval']
                         },
-                        {
-                            label: 'Production Manager',
-                            icon: 'pi pi-briefcase',
-                            permissionKey: 'productionmanagerpage',
-                            command: () => this.userStore.setCurrentMenu('productionmanagerpage'),
-                            routerLink: ['/productionmanagerapproval']
-                        },
+                      
 
                         {
                             label: 'Tech DGM',

@@ -298,6 +298,27 @@ originalRepairInfo: any[] = [];
             return;
         }
 
+
+        if(this.approvalType === 'TECHNICAL_OFFICER' && status === 'APPROVED') {
+            const partsValid = item?.spareParts?.every((part: any) => {
+                        console.log("parts store",part)
+
+                    if (part.availableINStore === true)  if(part.partsAvailableStore === null || part.partsAvailableStore === undefined || part.partsAvailableStore === '') return false  
+                    if (part.availableINStore === false)if(part.revisedRemarkedby === null || part.revisedRemarkedby === undefined || part.revisedRemarkedby === '') return false
+                    return true; 
+                });
+
+                if (!partsValid) {
+                    this.msg.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: 'Spare parts validation failed. Please check Parts Available or Remarks.'
+                    })
+               
+                    return;
+                }
+            }
+
         const payload = {
             repairId: item.repairId,
             approvalType: this.approvalType,
@@ -305,13 +326,13 @@ originalRepairInfo: any[] = [];
             approvalEmpId: this.user?.id
         };
 
-        console.log('payload for approval', payload);
+        console.log('payload for approval', item);
         this.http.put(`${this.apiUrl}/api/v1/SpareParts/approval`, payload).subscribe({
             next: () => {
                 this.msg.add({
                     severity: 'success',
                     summary: 'Success',
-                    detail: 'Approval updated successfully'
+                    detail: `${status} updated successfully`
                 });
                 this.loadRepairInfo();
             },
