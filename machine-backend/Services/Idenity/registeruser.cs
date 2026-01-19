@@ -420,7 +420,7 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 Email = ISNULL(@Email, Email),
                 FullName = ISNULL(@FullName, FullName),
                 PhotoUrl = ISNULL(@PhotoUrl, PhotoUrl),
-                Passwordhash = @Password ,   
+                Passwordhash = @Password,    
                 PermissionGroupId = ISNULL(@PermissionGroupId, PermissionGroupId),
                 UpdatedAt = GETDATE(),
                 RoleId = @RoleId,
@@ -460,7 +460,7 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
     }
 }
  
- 
+
  
     }
 }

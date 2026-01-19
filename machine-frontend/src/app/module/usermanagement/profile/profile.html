@@ -1,0 +1,258 @@
+<p-toast></p-toast>
+
+<div class="w-full  mx-auto p-3 sm:p-4 md:p-6">
+  <div class="bg-white dark:bg-surface-800 rounded-xl shadow-lg overflow-hidden">
+    
+    <!-- Profile Header with Image -->
+    <div class="relative bg-gradient-to-br from-primary-500 to-primary-600 px-4 py-8 sm:py-12">
+      <!-- Decorative Background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"></div>
+      
+      <!-- Profile Image -->
+      <div class="relative flex justify-center mb-4">
+        <p-avatar 
+          *ngIf="!getProfileImage()" 
+          [label]="getInitials(editableData.fullName)"
+          size="xlarge"
+          shape="circle"
+          class="w-20 h-20 sm:w-24 sm:h-24 text-2xl sm:text-3xl font-semibold bg-white/95 text-primary-600 border-3 border-white/30 shadow-xl">
+        </p-avatar>
+        <img 
+          *ngIf="getProfileImage()" 
+          [src]="getProfileImage()" 
+          alt="Profile"
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-3 border-white/30 shadow-xl">
+      </div>
+      
+      <!-- Name Section - View Mode -->
+      <div *ngIf="!isEditMode" class="text-center relative">
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-1 drop-shadow-sm">
+          {{ user?.fullName }}
+        </h2>
+        <p class="text-sm sm:text-base text-white/95 font-medium drop-shadow-sm">
+          {{ roleName }}
+        </p>
+      </div>
+
+      <!-- Name Section - Edit Mode -->
+      <div *ngIf="isEditMode" class="relative max-w-sm mx-auto">
+        <input 
+          type="text" 
+          pInputText 
+          [(ngModel)]="editableData.fullName"
+          class="w-full text-center text-lg sm:text-xl font-semibold px-3 py-2 rounded-lg border-2 border-white/30 bg-white/95 text-900 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white"
+          placeholder="Full Name">
+      </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="p-4 sm:p-6 space-y-4">
+      
+      <!-- Email -->
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+          <i class="pi pi-envelope text-primary-500 text-sm"></i>
+          <span>Email *</span>
+        </label>
+        <div *ngIf="!isEditMode" class="px-3 py-2.5 bg-gray-50 dark:bg-surface-700 rounded-lg text-sm sm:text-base text-900 dark:text-white">
+          {{ user?.email }}
+        </div>
+        <input 
+          *ngIf="isEditMode"
+          type="email" 
+          pInputText 
+          [(ngModel)]="editableData.email"
+          class="w-full px-3 py-2.5 border-2 border-gray-300 dark:border-surface-600 rounded-lg text-sm sm:text-base bg-white dark:bg-surface-700 text-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          placeholder="Email Address">
+      </div>
+
+      <!-- User Code -->
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+          <i class="pi pi-id-card text-primary-500 text-sm"></i>
+          <span>User Code *</span>
+        </label>
+        <div *ngIf="!isEditMode" class="px-3 py-2.5 bg-gray-50 dark:bg-surface-700 rounded-lg text-sm sm:text-base text-900 dark:text-white">
+          {{ user?.userCode }}
+        </div>
+        <input 
+          *ngIf="isEditMode"
+          type="text" 
+          pInputText 
+          [(ngModel)]="editableData.userCode"
+          class="w-full px-3 py-2.5 border-2 border-gray-300 dark:border-surface-600 rounded-lg text-sm sm:text-base bg-white dark:bg-surface-700 text-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          placeholder="User Code">
+      </div>
+
+      <!-- Photo URL (Edit Mode Only) -->
+      <div *ngIf="isEditMode" class="space-y-1.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+          <i class="pi pi-image text-primary-500 text-sm"></i>
+          <span>Photo URL</span>
+        </label>
+        <input 
+          type="text" 
+          pInputText 
+          [(ngModel)]="editableData.photoUrl"
+          class="w-full px-3 py-2.5 border-2 border-gray-300 dark:border-surface-600 rounded-lg text-sm sm:text-base bg-white dark:bg-surface-700 text-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+          placeholder="https://example.com/photo.jpg">
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-200 dark:border-surface-600 my-4"></div>
+
+      <!-- Unit & Zone - Grid Layout on Desktop -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Unit -->
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+            <i class="pi pi-building text-primary-500 text-sm"></i>
+            <span>Unit</span>
+          </label>
+          <select 
+                       [disabled]="true"
+
+            [(ngModel)]="editableData.unitId"
+            (ngModelChange)="onUnitChange($event)"
+            class="w-full px-3 py-2.5 border-2 rounded-lg text-sm sm:text-base bg-white dark:bg-surface-700 text-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 disabled:bg-gray-50 dark:disabled:bg-surface-800 disabled:cursor-not-allowed disabled:opacity-60"
+            [ngClass]="isEditMode ? 'border-gray-300 dark:border-surface-600' : 'border-transparent'">
+            <option [ngValue]="null">Select unit</option>
+            <option *ngFor="let u of unitOptions" [value]="u.value">{{ u.label }}</option>
+          </select>
+        </div>
+
+        <!-- Zone -->
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+            <i class="pi pi-map-marker text-primary-500 text-sm"></i>
+            <span>Zone</span>
+          </label>
+          <select 
+            [disabled]="true"
+            [(ngModel)]="editableData.zoneId"
+            class="w-full px-3 py-2.5 border-2 rounded-lg text-sm sm:text-base bg-white dark:bg-surface-700 text-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 disabled:bg-gray-50 dark:disabled:bg-surface-800 disabled:cursor-not-allowed disabled:opacity-60"
+            [ngClass]="isEditMode ? 'border-gray-300 dark:border-surface-600' : 'border-transparent'">
+            <option [ngValue]="null">Select zone</option>
+            <option *ngFor="let z of zoneOptions" [value]="z.value">{{ z.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+          <i class="pi pi-user text-primary-500 text-sm"></i>
+          <span>Role</span>
+        </label>
+       
+        <select 
+                      [disabled]="true"
+
+          [(ngModel)]="editableData.roleId"
+          class="w-full px-3 py-2.5 border-2 border-gray-300 dark:border-surface-600 rounded-lg text-sm sm:text-base bg-white dark:bg-surface-700 text-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+          <option [ngValue]="null">Select role</option>
+          <option *ngFor="let r of roles" [value]="r.id">{{ r.id }} - {{ r.roleName }}</option>
+        </select>
+      </div>
+
+      <!-- Permission Group -->
+           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+          <i class="pi pi-shield text-primary-500 text-sm"></i>
+          <span>Permission Group</span>
+        </label>
+        <div class="px-3 py-2.5 bg-gray-50 dark:bg-surface-700 rounded-lg text-sm sm:text-base text-900 dark:text-white">
+          {{ permissionGroup }}
+        </div>
+      </div>
+
+       <div class="space-y-1.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+          <i class="pi pi-shield text-primary-500 text-sm"></i>
+          <span>Category</span>
+        </label>
+        <div class="px-3 py-2.5 bg-gray-50 dark:bg-surface-700 rounded-lg text-sm sm:text-base text-900 dark:text-white">
+          {{ userType }}
+        </div>
+      </div>
+</div>
+      <!-- Divider -->
+      <div class="border-t border-gray-200 dark:border-surface-600 my-4"></div>
+
+      <!-- Additional Info - Compact Grid on Mobile -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Member Since -->
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+            <i class="pi pi-calendar text-primary-500 text-sm"></i>
+            <span>Member Since</span>
+          </label>
+          <div class="px-3 py-2.5 bg-gray-50 dark:bg-surface-700 rounded-lg text-sm text-900 dark:text-white">
+            {{ user?.createdAt | date:'mediumDate' }}
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+            <i class="pi pi-check-circle text-primary-500 text-sm"></i>
+            <span>Status</span>
+          </label>
+          <div class="px-3 py-2.5 bg-gray-50 dark:bg-surface-700 rounded-lg">
+            <span 
+              class="inline-block px-3 py-1 rounded-full text-xs sm:text-sm font-semibold"
+              [ngClass]="user?.isActive ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-200 dark:bg-gray-700 text-600 dark:text-400'">
+              {{ user?.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Last Updated -->
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-600 dark:text-400 uppercase tracking-wide">
+          <i class="pi pi-clock text-primary-500 text-sm"></i>
+          <span>Last Updated</span>
+        </label>
+        <div class="px-3 py-2.5 bg-gray-50 dark:bg-surface-700 rounded-lg text-sm text-900 dark:text-white">
+          {{ user?.updatedAt | date:'medium' }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="px-4 sm:px-6 pb-4 sm:pb-6">
+      <button 
+        *ngIf="!isEditMode"
+        pButton 
+        type="button" 
+        label="Edit Profile" 
+        icon="pi pi-pencil"
+        class="w-full py-2.5 sm:py-3"
+        (click)="toggleEditMode()">
+      </button>
+
+      <div *ngIf="isEditMode" class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+        <button 
+          pButton 
+          type="button" 
+          label="Cancel" 
+          icon="pi pi-times"
+          class="flex-1 p-button-secondary py-2.5 sm:py-3"
+          (click)="toggleEditMode()"
+          [disabled]="showLoader">
+        </button>
+        <button 
+          pButton 
+          type="button" 
+          label="Save Changes" 
+          icon="pi pi-check"
+          class="flex-1 py-2.5 sm:py-3"
+          (click)="saveProfile()"
+          [loading]="showLoader">
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

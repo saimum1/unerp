@@ -25,7 +25,7 @@ import { InputIcon } from "primeng/inputicon";
     RegisterUserComponent,
     ButtonModule,
     ConfirmDialogModule,
-    ToastModule // <-- ADD THIS TO IMPORTS
+    ToastModule 
     ,
     Tooltip,
     IconField

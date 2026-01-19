@@ -299,6 +299,8 @@ originalRepairInfo: any[] = [];
         }
 
 
+     
+
         if(this.approvalType === 'TECHNICAL_OFFICER' && status === 'APPROVED') {
             const partsValid = item?.spareParts?.every((part: any) => {
                         console.log("parts store",part)
@@ -314,11 +316,30 @@ originalRepairInfo: any[] = [];
                         summary: 'Error',
                         detail: 'Spare parts validation failed. Please check Parts Available or Remarks.'
                     })
+
+                    this.confirmationService.confirm({
+                        message: 'Spare parts validation failed. Please check Parts Available or Remarks',
+                        header: 'Alert',
+                        icon: 'pi pi-exclamation-triangle',
+                            acceptLabel: 'Ok',
+                            acceptVisible: true, 
+                            rejectVisible: false 
+                     
+                    })
+                    this.loadRepairInfo();  
                
                     return;
                 }
             }
 
+
+
+        
+
+
+       let approvedatafnc=():void=>{
+
+    
         const payload = {
             repairId: item.repairId,
             approvalType: this.approvalType,
@@ -342,8 +363,31 @@ originalRepairInfo: any[] = [];
                     summary: 'Error',
                     detail: 'Failed to update approval'
                 });
+                    this.loadRepairInfo();  
+
             }
         });
+            }
+
+
+
+
+                   if(status === 'APPROVED') {
+            this.confirmationService.confirm({
+                message: 'Are you sure you want to approve this item?',
+                header: 'Confirmation',
+                icon: 'pi pi-exclamation-triangle',
+                acceptLabel: 'Yes',
+                acceptVisible: true,
+                rejectLabel: 'No',
+                rejectVisible: true,
+                accept: () => {
+                    approvedatafnc();
+                },
+            })
+        }else{
+            approvedatafnc();
+        }
     }
 
     loadUnits() {

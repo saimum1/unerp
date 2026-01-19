@@ -125,7 +125,7 @@ namespace garmentsiq.Services
                     SELECT 
                         Id, Guid, UserCode, Email, PasswordHash, FullName,
                         RoleId, ProjectListId, PhotoUrl, PermissionGroupId,
-                        IsActive, CreatedAt, UpdatedAt, ZoneId, UnitId
+                        IsActive, CreatedAt, UpdatedAt, ZoneId, UnitId,UserType
                     FROM UserInfo
                     WHERE Email = @UserCode OR UserCode = @UserCode 
                 ";

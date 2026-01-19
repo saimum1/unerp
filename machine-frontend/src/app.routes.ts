@@ -160,6 +160,7 @@ export const appRoutes: Routes = [
                 loadComponent: () => import('@/module/MachineMaintenance/Settings/dashboard/dashboard').then(c => c.Dashboard),
                 data: { breadcrumb: 'Dashboard' }
             },
+          
     {
         path: '',
         component: AppLayout,
@@ -188,7 +189,11 @@ export const appRoutes: Routes = [
             },
         
 
-
+     {
+                path: 'profile',
+                loadComponent: () => import('@/module/usermanagement/profile/profile').then(c => c.ProfileComponent),
+                data: { breadcrumb: 'Profile' }
+            },
 
             {
               
