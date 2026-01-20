@@ -121,6 +121,92 @@ ORDER BY mc.CrDt DESC;
 
 
 
+public async Task<IEnumerable<RepairTicketViewI>> GetWaitingDataByIdAsync( int? CompId)
+{
+
+    _logger.LogInformation("Fetching selected data with status");
+
+    try
+    {
+        string sql = @"
+      SELECT 
+    mc.CompId, 
+    mc.IssueDate, 
+
+    z.ZoneId, 
+    z.Zone AS ZoneName, 
+
+    m.MachineId, 
+    m.MachineCode, 
+
+   
+    m.Gauge,
+    m.InternalSlNo,
+    m.Brand,
+    m.Origin,
+    m.Model,
+    m.MachineKey,
+    m.PurchaseDate,
+    m.Status AS MachineStatus,
+
+    o.OperatorId, 
+    mc.OperatorName AS OperatorName,
+
+    mc.Shift, 
+    mc.IssueType, 
+    mc.IssueDescription, 
+    mc.Status, 
+    mc.CrDt AS AssignDate,
+    mc.TechResponsId, 
+    mc.TechInChargeId, 
+    mc.TechAssignedId,
+    mc.RepairStartTime, 
+    mc.RepairEndTime, 
+    mc.TotalDownTime, 
+    mc.RepairRemarks,
+    usr2.FullName AS FixedBy,
+    usr.FullName AS TechAssignedName,
+    u.UnitName,
+    u.UnitId
+
+FROM MachineComplain mc
+INNER JOIN Zone z 
+    ON mc.ZoneId = z.ZoneId
+INNER JOIN Unit u 
+    ON z.UnitId = u.UnitId
+INNER JOIN Machine m 
+    ON mc.MachineID = m.MachineId
+LEFT JOIN Operator o 
+    ON mc.OperatorId = o.OperatorId
+LEFT JOIN userinfo usr 
+    ON mc.TechAssignedId = usr.Id
+LEFT JOIN userinfo usr2 
+    ON mc.TechResponsePunchOutId = usr2.Id
+
+WHERE mc.CompId = @CompId 
+AND mc.IsActive = 1
+ORDER BY mc.CrDt DESC;
+
+    ";
+
+        var result = await _dapper.QueryAsync<RepairTicketViewI>(
+            sql,
+            Data.DatabaseConnectionName.Maintenance,
+            new { CompId = CompId}
+        );
+
+        return result;
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error fetching waiting list");
+        return Enumerable.Empty<RepairTicketViewI>();
+    }
+}
+ 
+
+
+
 
 
 

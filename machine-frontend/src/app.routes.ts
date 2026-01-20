@@ -189,7 +189,7 @@ export const appRoutes: Routes = [
             },
         
 
-     {
+           {
                 path: 'profile',
                 loadComponent: () => import('@/module/usermanagement/profile/profile').then(c => c.ProfileComponent),
                 data: { breadcrumb: 'Profile' }

@@ -81,7 +81,9 @@
             'IssueDescription',
             'Status',
             'CreatedByName',
-            'TechResponsName'
+            'TechResponsName',
+            'agingText',
+            'IssueDate'
         ]"
         >
             <!-- Caption: Search & Filters -->
@@ -102,15 +104,15 @@
 
             <!-- Table Header -->
             <ng-template #header>
-                <tr>
-                    <th pSortableColumn="compId">Serial<p-sortIcon field="compId"></p-sortIcon></th>
-                    <th pSortableColumn="compId">Complain Id<p-sortIcon field="compId"></p-sortIcon></th>
-                    <th pSortableColumn="compId">Unit<p-sortIcon field="compId"></p-sortIcon></th>
-                    <th pSortableColumn="zoneId">Zone<p-sortIcon field="zoneId"></p-sortIcon></th>
+                <tr >
+                    <th >Serial</th>
+                    <th pSortableColumn="CompId">Complain Id<p-sortIcon field="CompId"></p-sortIcon></th>
+                    <th pSortableColumn="UnitName">Unit<p-sortIcon field="compId"></p-sortIcon></th>
+                    <th >Zone</th>
                     <th pSortableColumn="machineID">Machine ID<p-sortIcon field="machineID"></p-sortIcon></th>
-                    <th pSortableColumn="techInChargeId">Technician<p-sortIcon field="techInChargeId"></p-sortIcon></th>
-                    <th pSortableColumn="issueDate">Issue Date<p-sortIcon field="issueDate"></p-sortIcon></th>
-                    <th pSortableColumn="repairStartTime">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
+                    <th pSortableColumn="techInChargeId">Technician</th>
+                    <th pSortableColumn="IssueDate">Issue Date<p-sortIcon field="IssueDate"></p-sortIcon></th>
+                    <th pSortableColumn="agingText">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
                     <th pSortableColumn="repairEndTime">Issue Created By<p-sortIcon field="repairEndTime"></p-sortIcon></th>
                 </tr>
             </ng-template>
@@ -118,7 +120,7 @@
             <!-- Table Body -->
             <ng-container *ngIf="viewrows.length > 0; else noData">
                 <ng-template #body let-r>
-                    <tr>
+                    <tr style="transition: all 300ms;" (click)="loadWaitingMachinesById(r.CompId)" class="hover:bg-gray-100 cursor-pointer  ease-in-out transform hover:scale-[1.01]" >
                         <td>{{'MC'+'_'+ r.DisplaySlNo + '_' + (r.MachineCrDt | date:'ddMMyyy') }}</td>
                         <td>{{ r.CompId }}</td>
                         <td>{{ r.UnitName }}</td>
@@ -152,3 +154,10 @@
         <app-approvalpage [approvalType]="'DASHBOARD'"></app-approvalpage>
     </div>
 </div>
+
+
+
+
+    <p-dialog header="Machine Details" [(visible)]="showDetails" [modal]="true" [style]="{ width: '90vw' }" [breakpoints]="{ '960px': '95vw' }" [draggable]="false" [resizable]="false" (onHide)="closeDialog()" styleClass="rounded-xl">
+        <app-machine-details *ngIf="selectedMachine" [item]="selectedMachine" pageType="DASHBOARD" > </app-machine-details>
+    </p-dialog>

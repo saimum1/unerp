@@ -1,5 +1,5 @@
 <div *ngIf="item" class="p-4 space-y-5 text-sm">
-  <div class="pt-4 flex flex-wrap gap-2 justify-start">
+  <div class="pt-4 flex flex-wrap gap-2 justify-start" *ngIf="pageType!=='DASHBOARD'"> 
 
     <p-button
       *ngIf="userStore.hasFunctionPermission('punch_in_permission') &&  !item.punchIn"
@@ -115,7 +115,7 @@
   
   
   
-  <div class="pt-4 flex flex-wrap gap-2 justify-start" *ngIf="pageType !== 'waiting'">
+  <div class="pt-4 flex flex-wrap gap-2 justify-start" *ngIf="pageType === 'inprogress' "> 
 
     <p-button
       *ngIf="!item.punchInOut"
@@ -241,10 +241,9 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.purchaseNew ? 'Yes' : 'No' }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.partsPriority }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.rootCause }} </td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900" *ngIf="pageType!== 'DASHBOARD'">
                   <button
                     pButton
-                    
                     icon="pi pi-trash"
                     class="p-button-sm p-button-danger ml-4"
                     (click)="deleteRepair(repair.repairId)"

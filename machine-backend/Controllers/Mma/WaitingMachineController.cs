@@ -26,6 +26,16 @@ namespace garmentsiq.Controllers
             return Ok(data);
         }
 
+
+         [HttpGet("getbyid")]
+        public async Task<IActionResult> GetWaitingByid([FromQuery]  int? CompId)
+        {
+            _logger.LogInformation("Selected Machine List");
+            var data = await _service.GetWaitingDataByIdAsync(CompId);
+            return Ok(data);
+        }
+ 
+
         [HttpGet("{CompId}")]
         public async Task<IActionResult> GetDetails(int CompId)
         {

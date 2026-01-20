@@ -17,6 +17,10 @@ import { computeAging } from '@/module/Fucntions/Aging';
 import { ChartModule } from "primeng/chart";
 import { Button } from "primeng/button";
 import { Select } from "primeng/select";
+import { RepairTicketI } from '../../waiting-machine/waiting-machine';
+import { Dialog } from "primeng/dialog";
+import { MachineDetails } from "../../machine-details/machine-details";
+import { MachineDetailsVM } from '../../inprogress-machine/inprogress-machine';
 
 
 @Component({
@@ -24,12 +28,12 @@ import { Select } from "primeng/select";
   imports: [CommonModule, Csloader, TableModule, DatePicker, FormsModule,
     InputTextModule,
     IconFieldModule,
-    InputIconModule, Approvalpage, ChartModule, Button],
+    InputIconModule, Approvalpage, ChartModule, Button, Dialog, MachineDetails],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
 export class Dashboard {
- 
+   selectedMachine: MachineDetailsVM | null = null;
   // Data Arrays
   last12monthdata:any[]=[];
   downtimeChartData: any;
@@ -49,13 +53,15 @@ downtimeChartOptions: any;
 loading = false;
 
 
-
+showDetails = false;
 
 
 unitsSummary: any[] = [];
 selectedUnitId: number | null = null;
 loadingUnits = false;
 loadingMachines = false;
+
+  machines: RepairTicketI[] = []; 
 
   constructor(
     private machineComplainService: MachineComplainService,
@@ -98,6 +104,51 @@ loadingMachines = false;
       error: err => console.error('Error loading units', err)
     });
   }
+
+
+    loadWaitingMachinesById(id: any) {
+      console.log("compid",id)
+      this.http.get<RepairTicketI[]>(`${this.apiUrl}/api/v1/WaitingMachine/getbyid`,{ params: { CompId: id} }).subscribe({
+        next: data => {
+          console.log("selected machine   data", data);
+        let item = data[0];
+
+           this.selectedMachine = {
+    compId: item.compId,
+
+    // Existing interface fields
+    unit: item.unitName?? 'N/A',          // no unit in API yet
+    zone: item.zoneName ?? 'N/A',
+
+    GG: item.gauge ?? 'N/A',
+    machineId: item.machineCode ?? item.machineId?.toString() ?? 'N/A',
+    mcBrand: item.brand ?? 'N/A',
+    factorySerial: item.internalSlNo ?? 'N/A',
+
+    issueType: item.issueType ?? 'N/A',
+    issueDescription: item.issueDescription ?? 'N/A',
+    shift: item.shift ?? 'N/A',
+
+    technicianName: item.techAssignedName ?? 'N/A',
+    operatorName: item.operatorName ?? 'N/A',
+
+    issueRaisedTime: item.issueDate ?? 'N/A',
+    status: item.status ?? 'N/A',
+
+    startTime: item.repairStartTime ?? 'N/A',
+    endTime: item.repairEndTime ?? 'N/A',
+
+    // Derived fields
+    punchIn: item.repairStartTime ?? null,
+    punchOut: item.repairEndTime ?? null,
+
+    page: 'waiting'
+  };
+          this.showDetails = true;
+        },
+        error: err => console.error('Failed to load waiting machines', err)
+      });
+    }
 
 
   prepareDowntimeChart(data: any[]): void {
@@ -229,5 +280,12 @@ loadUnitsSummary(): void {
   handleError(err: any, action: string) {
     console.error(`Error ${action}:`, err);
     this.messageService.add({ severity: 'error', summary: 'Error', detail: `Failed to ${action}.` });
+  }
+
+
+
+  closeDialog() {
+    this.showDetails = false;
+    this.selectedMachine = null;
   }
 }
