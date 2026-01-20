@@ -75,7 +75,8 @@ builder.Services.AddCors(options =>
                 "http://192.168.10.232",
                 "http://localhost:5006",
                 "http://127.0.0.1:5000",  
-                "http://localhost:5000"   
+                "http://localhost:5000" ,
+                "http://localhost:59105"  
             )
             .AllowAnyMethod()
             .AllowAnyHeader()

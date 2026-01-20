@@ -748,7 +748,7 @@ clearFilters() {
 }
 
 private applyAllFilters() {
-    console.log("selected unit",typeof(this.selectedUnit),this.originalRepairInfo);
+    console.log("selected unit",this.selectedUnit,typeof(this.selectedUnit),this.originalRepairInfo);
     this.repairInfo = this.originalRepairInfo.filter(row => {
         console.log("new row",typeof(row?.compliandetails?.unitId))
         const crDate = new Date(row.compliandetails?.crDt || row.createdDate);
@@ -757,7 +757,7 @@ private applyAllFilters() {
 
         if (this.selectedStatus && row.currentUserStatus !== this.selectedStatus) return false;
 
-        if (this.selectedUnit && (row?.compliandetails?.unitId).toString() !==  this.selectedUnit) return false;
+        if (this.selectedUnit && row?.compliandetails?.unitId !==  this.selectedUnit) return false;
 
         if (this.selectedApprovalType) {
             const approvalKeyMap: any = {

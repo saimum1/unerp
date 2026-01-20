@@ -67,7 +67,7 @@
       </select>
     </div> -->
 
-<div class="field">
+<!-- <div class="field">
   <p-select
     [(ngModel)]="selectedStatus"
     [options]="statusOptions"
@@ -78,22 +78,48 @@
     class="w-full"
     (onChange)="applyDropdownFilters()"
   >
-    <!-- Selected item template -->
+
     <ng-template pTemplate="selectedItem" let-value>
       <span class="p-selectitem-label">
         {{ value ? value : 'All Status' }}
       </span>
     </ng-template>
 
-    <!-- Dropdown item template -->
+
     <ng-template pTemplate="item" let-option>
       <span class="block px-3 py-1.5 text-sm">
         {{ option.label }}
       </span>
     </ng-template>
   </p-select>
-</div>
+</div> -->
 
+<div class="field">
+  <p-select
+    [(ngModel)]="selectedStatus"
+    [options]="statusOptions"
+    optionLabel="label"
+    optionValue="value"
+    filter="true"
+    placeholder="All Status"
+    class="w-full"
+    (onChange)="applyDropdownFilters()"
+  />
+
+    <!-- <ng-template pTemplate="selectedItem" let-value>
+      <span class="p-selectitem-label">
+        {{ value ? value : 'All Status' }}
+      </span>
+    </ng-template>
+
+
+    <ng-template pTemplate="item" let-option>
+      <span class="block px-3 py-1.5 text-sm">
+        {{ option.label }}
+      </span>
+    </ng-template>
+  </p-select> -->
+</div>
 
     <!-- Unit Filter -->
     <!-- <div class="field">
@@ -119,21 +145,21 @@
     filter="true"
     class="w-full"
     (onChange)="applyDropdownFilters()"
-  >
-    <!-- Selected item -->
-    <ng-template pTemplate="selectedItem" let-value>
+  />
+ 
+    <!-- <ng-template pTemplate="selectedItem" let-value>
       <span class="p-selectitem-label">
         {{ value ? value : 'All Units' }}
       </span>
     </ng-template>
 
-    <!-- Dropdown item -->
+
     <ng-template pTemplate="item" let-unit>
       <span class="block px-3 py-1.5 text-sm">
         {{ unit.label }}
       </span>
     </ng-template>
-  </p-select>
+  </p-select> -->
 </div>
 
 
