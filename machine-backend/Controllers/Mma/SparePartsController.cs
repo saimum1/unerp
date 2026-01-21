@@ -53,6 +53,8 @@ namespace garmentsiq.Controllers
 
             return Ok(repair);
         }
+
+        
  [HttpPut("store-details")]
     public async Task<IActionResult> UpdateStoreDetails([FromBody] StoreDetailsDto dto)
     {

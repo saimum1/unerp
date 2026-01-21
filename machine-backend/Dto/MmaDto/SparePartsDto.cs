@@ -150,6 +150,7 @@ namespace garmentsiq.Dto
             {
                 public string ApprovalType { get; set; } = default!;
                 public string? UserId { get; set; }
+                public string? CompId { get; set; }
             }
 
 public class RepairApprovalWaitingDto

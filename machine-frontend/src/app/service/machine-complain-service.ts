@@ -39,7 +39,7 @@ export interface MachineComplainI {
 export interface MachineComplainViewI {
   compId: number;
   issueDate: string;
-
+IssueDate: string;
   unitId: number;
   unitName: string;
 

@@ -1,3 +1,4 @@
+using Dapper;
 using garmentsiq.DapperConnection;
 using garmentsiq.Dto;
 using garmentsiq.Models;
@@ -703,8 +704,11 @@ namespace garmentsiq.Services
                 bool sprecieving = false;
                 bool dashboard = false;
 
+
                 switch (dto.ApprovalType?.ToUpper())
                 {
+
+
                     case "PM":
                         statusColumn = "PMApvStatus";
                         isPM = true;
@@ -735,6 +739,7 @@ namespace garmentsiq.Services
                     case "DASHBOARD":
                         dashboard = true;
                         break;
+
                 }
 
                 // =========================
@@ -801,6 +806,9 @@ namespace garmentsiq.Services
                 // =========================
                 // 3. Apply filter if ApprovalType matched
                 // =========================
+
+
+                var parameters = new DynamicParameters();
                 if (!string.IsNullOrEmpty(statusColumn))
                 {
                     repairSql.Append($" AND {statusColumn} IN ('PENDING', 'APPROVED', 'REJECTED')");
@@ -838,7 +846,7 @@ namespace garmentsiq.Services
 
                 if (isPM)
                 {
-                      // AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
+                    // AND (TechnicalManagerAppStatus IS NULL OR TechnicalManagerAppStatus = 'APPROVED')
                     repairSql.Append(@"
                       
                         AND PMApvStatus IS NOT NULL AND TechnicalOfficerAppStatus = 'APPROVED'
@@ -854,17 +862,30 @@ namespace garmentsiq.Services
                     ");
                 }
 
+
+
+                _logger.LogInformation($"copmid -----> {dto.CompId}");
                 if (dashboard)
                 {
                     repairSql.Append(@"
-                        AND TechInChargeAppStatus = 'PENDING'
+                        AND 
+                        (TechInChargeAppStatus = 'PENDING'
                         or TechnicalOfficerAppStatus = 'PENDING'
                         or TechnicalManagerAppStatus = 'PENDING' 
                         or PMApvStatus = 'PENDING'
-                        or DGMApvStatus = 'PENDING'
+                        or DGMApvStatus = 'PENDING')
                     ");
+
+                    if (!string.IsNullOrWhiteSpace(dto.CompId) &&
+                         !dto.CompId.Equals("null", StringComparison.OrdinalIgnoreCase))
+                    {
+                        repairSql.Append(" AND CAST(CompId AS NVARCHAR(50)) = @CompId ");
+                        parameters.Add("@CompId", dto.CompId);
+                    }
+
                 }
 
+ 
                 repairSql.Append(" ORDER BY ReqDate DESC;");
 
                 // =========================
@@ -872,7 +893,8 @@ namespace garmentsiq.Services
                 // =========================
                 var repairs = await _dapper.QueryAsync<RepairInfoDto>(
                     repairSql.ToString(),
-                    Data.DatabaseConnectionName.Maintenance
+                    Data.DatabaseConnectionName.Maintenance,
+                    parameters
                 );
 
                 var repairList = repairs.ToList();

@@ -114,7 +114,7 @@ originalRepairInfo: any[] = [];
 
     @Input() approvalType: string = '';
     @Input() approvalEmpId!: number;
-
+    @Input() selectedcompid: string  = 'null';
     constructor(
         private http: HttpClient,
         private msg: MessageService,
@@ -192,10 +192,10 @@ originalRepairInfo: any[] = [];
 
     loadRepairInfo() {
         const userId = this.user?.id ?? 0;
-
+            console.log("compiddd",this.selectedcompid)
         this.http
             .get<any>(`${this.apiUrl}/api/v1/SpareParts/details`, {
-                params: { approvalType: this.approvalType, userId: userId.toString() }
+                params: { approvalType: this.approvalType, userId: userId.toString() ,compId: this.selectedcompid}
             })
             .subscribe({
                 next: (data) => {
@@ -775,6 +775,11 @@ private applyAllFilters() {
     });
 }
 
+
+
+toggleSpare(repair: any) {
+  repair.__expanded = !repair.__expanded;
+}
 
 
     

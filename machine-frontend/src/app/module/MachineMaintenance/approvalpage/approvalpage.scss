@@ -218,3 +218,23 @@
 .p-datatable-wrapper {
     overflow-x: auto;           /* prevent horizontal breaking */
 }
+
+
+
+
+
+
+.sp-expand-row td {
+  animation: slideDown 0.25s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -52,9 +52,11 @@ downtimeChartOptions: any;
   toDate: Date | null = null;
 loading = false;
 
+selectedcompid: string = '';
 
 showDetails = false;
-
+showMachineList=false
+showMachineOneDetails=false
 
 unitsSummary: any[] = [];
 selectedUnitId: number | null = null;
@@ -77,20 +79,11 @@ loadingMachines = false;
   }
 
 
- getDownTimeString(totalDownTimeMinutes: number): string {
-    if (totalDownTimeMinutes >= 1440) {
-      const days = Math.floor(totalDownTimeMinutes / 1440);
-      const hours = Math.floor((totalDownTimeMinutes % 1440) / 60);
-      const minutes = totalDownTimeMinutes % 60;
-      return `${days}d ${hours}h ${minutes}m`;
-    } else if (totalDownTimeMinutes >= 60) {
-      const hours = Math.floor(totalDownTimeMinutes / 60);
-      const minutes = totalDownTimeMinutes % 60;
-      return `${hours}h ${minutes}m`;
-    } else {
-      return `${totalDownTimeMinutes}m`;
-    }
-  }
+getDownTimeString(totalDownTimeMinutes: number): string {
+  const hours = Math.floor(totalDownTimeMinutes / 60);
+  const minutes = totalDownTimeMinutes % 60;
+  return `${hours}h ${minutes}m`;
+}
 
 
   loadLAst12monthdata(): void {
@@ -106,64 +99,40 @@ loadingMachines = false;
   }
 
 
-    loadWaitingMachinesById(id: any) {
-      console.log("compid",id)
-      this.http.get<RepairTicketI[]>(`${this.apiUrl}/api/v1/WaitingMachine/getbyid`,{ params: { CompId: id} }).subscribe({
-        next: data => {
-          console.log("selected machine   data", data);
-        let item = data[0];
-
-           this.selectedMachine = {
-    compId: item.compId,
-
-    // Existing interface fields
-    unit: item.unitName?? 'N/A',          // no unit in API yet
-    zone: item.zoneName ?? 'N/A',
-
-    GG: item.gauge ?? 'N/A',
-    machineId: item.machineCode ?? item.machineId?.toString() ?? 'N/A',
-    mcBrand: item.brand ?? 'N/A',
-    factorySerial: item.internalSlNo ?? 'N/A',
-
-    issueType: item.issueType ?? 'N/A',
-    issueDescription: item.issueDescription ?? 'N/A',
-    shift: item.shift ?? 'N/A',
-
-    technicianName: item.techAssignedName ?? 'N/A',
-    operatorName: item.operatorName ?? 'N/A',
-
-    issueRaisedTime: item.issueDate ?? 'N/A',
-    status: item.status ?? 'N/A',
-
-    startTime: item.repairStartTime ?? 'N/A',
-    endTime: item.repairEndTime ?? 'N/A',
-
-    // Derived fields
-    punchIn: item.repairStartTime ?? null,
-    punchOut: item.repairEndTime ?? null,
-
-    page: 'waiting'
-  };
-          this.showDetails = true;
-        },
-        error: err => console.error('Failed to load waiting machines', err)
-      });
+    loadWaitingMachinesById( compid: any) {
+      this.selectedcompid=compid?.toString()
+      this.showMachineOneDetails=true
     }
 
 
-  prepareDowntimeChart(data: any[]): void {
+
+prepareDowntimeChart(data: any[]): void {
 
   const labels = data.map(x => x.MonthName);
-  const values = data.map(x => x.TotalDownTimeMinutes);
+
+  const downtimeMinutes = data.map(x => x.TotalDownTimeMinutes);
+  const unitCounts = data.map(x => x.UnitCount);
 
   this.downtimeChartData = {
     labels,
     datasets: [
       {
         label: 'Downtime (Minutes)',
-        data: values,
-        borderRadius: 10,
-        barThickness: 30
+        data: downtimeMinutes,
+        backgroundColor: '#3B82F6', // blue
+        borderRadius: 8,
+        barThickness: 28,
+        minBarLength: 8, // ✅ FORCE MIN HEIGHT
+        yAxisID: 'y'
+      },
+      {
+        label: 'Units',
+        data: unitCounts,
+        backgroundColor: '#EF4444', // red
+        borderRadius: 8,
+        barThickness: 18,
+        minBarLength: 8, // ✅ FORCE MIN HEIGHT
+        yAxisID: 'y1'
       }
     ]
   };
@@ -173,15 +142,31 @@ loadingMachines = false;
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        display: false
+        position: 'top'
       },
       tooltip: {
         callbacks: {
           label: (ctx: any) => {
-            const min = ctx.raw;
-            const h = Math.floor(min / 60);
-            const m = min % 60;
-            return `Downtime: ${h}h ${m}m`;
+            const index = ctx.dataIndex;
+            const row = data[index];
+
+            // Downtime bar
+            if (ctx.dataset.label === 'Downtime (Minutes)') {
+              const min = ctx.raw;
+              const h = Math.floor(min / 60);
+              const m = min % 60;
+              return `Downtime: ${h}h ${m}m`;
+            }
+
+            // Unit bar
+            if (ctx.dataset.label === 'Units') {
+              return [
+                `Units: ${row.UnitCount}`,
+                `Names: ${row.UnitNames}`
+              ];
+            }
+
+            return ctx.raw;
           }
         }
       }
@@ -194,18 +179,33 @@ loadingMachines = false;
       },
       y: {
         beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Downtime (Hours)'
+        },
         ticks: {
           callback: (value: number) => {
-            const h = Math.floor(value / 60);
-            return `${h}h`;
+            return `${Math.floor(value / 60)}h`;
           }
+        }
+      },
+      y1: {
+        beginAtZero: true,
+        position: 'right',
+        grid: {
+          drawOnChartArea: false
+        },
+        title: {
+          display: true,
+          text: 'Unit Count'
+        },
+        ticks: {
+          stepSize: 1
         }
       }
     }
   };
 }
-
-
 
 
 
@@ -222,7 +222,9 @@ loadUnitsSummary(): void {
   });
 }
 
+
   loadMachinesForUnit(unitId: number): void {
+  
     this.loading = true;
     this.selectedUnitId = unitId;
     this.http.get<any[]>(this.apiUrl+`/api/v1/dashboard?unitId=${unitId}`).subscribe({
@@ -236,8 +238,12 @@ loadUnitsSummary(): void {
       this.originalRows = enrichedData;
       this.viewrows = [...enrichedData];
         this.loading = false;
+        this.showMachineList=true;
       },
-      error: err => console.error('Error loading units', err)
+      error: err => {console.error('Error loading units', err);
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: `Failed to load units.` });
+      }
+  
     });
   }
 
@@ -257,8 +263,9 @@ loadUnitsSummary(): void {
 
     if (to) to.setHours(23, 59, 59, 999);
 
+    console.log("fromto",from,to,this.viewrows)
     this.viewrows = this.originalRows.filter(row => {
-      const issueDate = new Date(row.issueDate);
+      const issueDate = new Date(row.IssueDate);
       if (from && issueDate < from) return false;
       if (to && issueDate > to) return false;
       return true;
@@ -285,7 +292,7 @@ loadUnitsSummary(): void {
 
 
   closeDialog() {
-    this.showDetails = false;
+    this.showDetails =  false;
     this.selectedMachine = null;
   }
 }

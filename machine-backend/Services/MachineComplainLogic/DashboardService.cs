@@ -74,7 +74,8 @@ namespace garmentsiq.Services
                 u2.FullName AS OperatorNameFull,
                 mc.MachineCode,
                 u3.FullName AS TechResponsName,
-                u4.FullName AS CreatedByName
+                u4.FullName AS CreatedByName,
+                mc.InternalSlNo
             FROM MachineComplain m
             LEFT JOIN Zone z ON z.ZoneId = m.ZoneId
             LEFT JOIN Unit u ON u.UnitId = m.UnitId
@@ -125,31 +126,86 @@ namespace garmentsiq.Services
 
         public async Task<IEnumerable<dynamic>> GetMonthWiseDowntimeData()
         {
+            // string sql = @"
+            //                         SELECT
+            //             FORMAT(mc.CrDt, 'MMM') AS MonthName,
+            //             YEAR(mc.CrDt) AS YearNo,
+            //             SUM(
+            //                 DATEDIFF(
+            //                     MINUTE,
+            //                     mc.CrDt,
+            //                     ISNULL(mc.RepairEndTime, GETDATE())
+            //                 )
+            //             ) AS TotalDownTimeMinutes
+            //         FROM MT.dbo.MachineComplain mc
+            //         WHERE
+            //             mc.CrDt >= DATEADD(MONTH, -11, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1))
+            //             AND mc.IsActive = 1
+            //         GROUP BY
+            //             YEAR(mc.CrDt),
+            //             MONTH(mc.CrDt),
+            //             FORMAT(mc.CrDt, 'MMM')
+            //         ORDER BY
+            //             YearNo,
+            //             MONTH(mc.CrDt);
+
+            //     ";
+
             string sql = @"
-                                    SELECT
-                        FORMAT(mc.CrDt, 'MMM') AS MonthName,
-                        YEAR(mc.CrDt) AS YearNo,
-                        SUM(
-                            DATEDIFF(
-                                MINUTE,
-                                mc.CrDt,
-                                ISNULL(mc.RepairEndTime, GETDATE())
-                            )
-                        ) AS TotalDownTimeMinutes
-                    FROM MT.dbo.MachineComplain mc
-                    WHERE
-                        mc.CrDt >= DATEADD(MONTH, -11, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1))
-                        AND mc.IsActive = 1
-                    GROUP BY
-                        YEAR(mc.CrDt),
-                        MONTH(mc.CrDt),
-                        FORMAT(mc.CrDt, 'MMM')
-                    ORDER BY
-                        YearNo,
-                        MONTH(mc.CrDt);
+SELECT
+    FORMAT(mc.CrDt, 'MMM') AS MonthName,
+    YEAR(mc.CrDt) AS YearNo,
 
-                ";
+    -- ✅ All unit names (single column)
+    STUFF((
+        SELECT DISTINCT ', ' + ISNULL(u2.UnitName, 'Unknown')
+        FROM MachineComplain mc2
+        LEFT JOIN Unit u2 ON u2.UnitId = mc2.UnitId
+        WHERE
+            mc2.IsActive = 1
+            AND mc2.CrDt >= DATEADD(
+                MONTH,
+                -11,
+                DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1)
+            )
+            AND YEAR(mc2.CrDt) = YEAR(mc.CrDt)
+            AND MONTH(mc2.CrDt) = MONTH(mc.CrDt)
+        FOR XML PATH(''), TYPE
+    ).value('.', 'NVARCHAR(MAX)'), 1, 2, '') AS UnitNames,
 
+    -- ✅ NEW ATTRIBUTE: distinct unit count
+    COUNT(DISTINCT mc.UnitId) AS UnitCount,
+
+    -- ✅ Existing metric untouched
+    SUM(
+        DATEDIFF(
+            MINUTE,
+            mc.CrDt,
+            ISNULL(mc.RepairEndTime, GETDATE())
+        )
+    ) AS TotalDownTimeMinutes
+
+FROM MachineComplain mc
+WHERE
+    mc.CrDt >= DATEADD(
+        MONTH,
+        -11,
+        DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1)
+    )
+    AND mc.IsActive = 1
+
+GROUP BY
+    YEAR(mc.CrDt),
+    MONTH(mc.CrDt),
+    FORMAT(mc.CrDt, 'MMM')
+
+ORDER BY
+    YearNo,
+    MONTH(mc.CrDt);
+
+     
+            ";
+ 
 
             var result = await _dapper.QueryAsync<dynamic>(
                  sql,
