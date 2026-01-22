@@ -30,7 +30,7 @@ interface NotificationsBars {
     template: `
         <div class="layout-topbar">
             <div class="topbar-left">
-                <a tabindex="0" #menubutton type="button" class="menu-button" (click)="onMenuButtonClick()">
+                <a tabindex="0" #menubutton type="button" class="menu-button" (click)="onMenuButtonClick()" >
                     <i class="pi pi-chevron-left"></i>
                 </a>
                 <img class="horizontal-logo" src="/layout/images/logo-white.svg" alt="logo"/>
@@ -50,7 +50,7 @@ interface NotificationsBars {
                     <li class="profile-item static sm:relative">
                        <a class="right-sidebar-button relative " pStyleClass="@next" enterFromClass="hidden"
                            enterActiveClass="animate-scalein" leaveActiveClass="animate-fadeout" leaveToClass="hidden"
-                           [hideOnOutsideClick]="true">
+                           [hideOnOutsideClick]="true" >
                             
                            
                            <p-avatar styleClass="w-10! h-10! " >
@@ -63,7 +63,7 @@ interface NotificationsBars {
                         >
                             <ul class="flex flex-col gap-1">
                                 <li >
-                                    <a    routerLink="/profile"     class="label-small dark:text-surface-400 flex gap-2 py-2 px-2.5 rounded-lg items-center hover:bg-emphasis transition-colors duration-150 cursor-pointer">
+                                    <a   routerLink="/profile"     class="label-small dark:text-surface-400 flex gap-2 py-2 px-2.5 rounded-lg items-center hover:bg-emphasis transition-colors duration-150 cursor-pointer">
                                         <i class="pi pi-user"></i>
                                      <span>Profile</span>
                                
@@ -123,6 +123,9 @@ export class AppTopbar implements OnInit {
         this.layoutService.showConfigSidebar();
     }
 
+    hidemenu() {
+        this.layoutService.hideConfigSidebar();
+    }
     toggleSearchBar() {
         this.layoutService.layoutState.update((value) => ({...value, searchBarActive: !value.searchBarActive}));
     }
