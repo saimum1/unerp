@@ -59,21 +59,21 @@
                 <th pSortableColumn="repairId">Machine Code</th>
                 <th pSortableColumn="crDt">Requisition Date<p-sortIcon field="crDt"></p-sortIcon></th>
                 <th pSortableColumn="aging">Machine Downtime<p-sortIcon field="aging"></p-sortIcon></th>
-                <th>Damage Part<p-sortIcon field="damagePart"></p-sortIcon></th>
-                <th>Problem Description<p-sortIcon field="problemDescription"></p-sortIcon></th>
-                <th>Available<p-sortIcon field="availableInHouse"></p-sortIcon></th>
-                <th>Repairable<p-sortIcon field="repairableInHouse"></p-sortIcon></th>
-                <th>Purchase New<p-sortIcon field="purchaseNew"></p-sortIcon></th>
-                <th>Parts Priority<p-sortIcon field="partsPriority"></p-sortIcon></th>
-                <th>Root Cause<p-sortIcon field="rootCause"></p-sortIcon></th>
-                <th *ngIf="approvalType === 'STORE_OFFICER'" pSortableColumn="isReceived">Is Received<p-sortIcon field="isReceived"></p-sortIcon></th>
+                <th>Damage Part</th>
+                <th>Problem Description</th>
+                <th>Available</th>
+                <th>Repairable</th>
+                <th>Purchase New</th>
+                <th>Parts Priority</th>
+                <th>Root Cause</th>
+                <th *ngIf="approvalType === 'STORE_OFFICER'" pSortableColumn="isReceived">Is Received</th>
                 <th
                     *ngIf="userStore.hasFunctionPermission(['tech_officer_approval','sprecive_status_permission','tech_in_charge_approval','product_manager_approval','technical_manager_approval','tech_in_approval','tech_dgm_approval','storeOfficerForm']) && approvalType !== 'TECHNICIAN' "
-                    pSortableColumn="action"
+               
                 >
-                    Action<p-sortIcon field="action"></p-sortIcon>
+                    Action
                 </th>
-                <th *ngIf="approvalType === 'TECHNICIAN' " pSortableColumn="approvalStatus">Approval Status<p-sortIcon field="approvalStatus"></p-sortIcon></th>
+                <th *ngIf="approvalType === 'TECHNICIAN' " pSortableColumn="approvalStatus">Approval Status</th>
                 <th *ngIf="approvalType === 'TECHNICIAN' || approvalType === 'TECH_IN_CHARGE'"></th>
                 <th *ngIf="userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER'">Approval List</th>
             </tr>

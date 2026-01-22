@@ -7,6 +7,8 @@ import { signal, Injectable, computed } from '@angular/core';
 export interface GlobalUserInfo {
   user: {
     userId: number;
+    photoUrl?: string;
+    signatureUrl?: string;
     id?: number;
     userCode: string;
     userName: string;

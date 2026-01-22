@@ -15,6 +15,7 @@ import {AvatarModule} from 'primeng/avatar';
 import {FormsModule} from "@angular/forms";
 import { AuthService } from '@/pages/auth/AuthGurd/auth.service';
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+import { buildFileUrl } from '@/module/usermanagement/profile/imagebuilder';
 
 interface NotificationsBars {
     id: string;
@@ -47,26 +48,27 @@ interface NotificationsBars {
                     <span class="font-medium text-surface-950 dark:text-surface-0">{{ name }}</span>
                    
                     <li class="profile-item static sm:relative">
-                        <a class="right-sidebar-button relative " pStyleClass="@next" enterFromClass="hidden"
+                       <a class="right-sidebar-button relative " pStyleClass="@next" enterFromClass="hidden"
                            enterActiveClass="animate-scalein" leaveActiveClass="animate-fadeout" leaveToClass="hidden"
                            [hideOnOutsideClick]="true">
                             
                            
-                           <p-avatar styleClass="w-10! h-10!">
-                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkcMKh11l9FLRwa2kTls-6aFrVZPyiZZ6RKBuCUpHruEvKcw9-Y37ckv-ZrlxCLTS4Vw0&usqp=CAU"/>
+                           <p-avatar styleClass="w-10! h-10! " >
+                                <img style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; " [src]="this.imageUrl" alt="Profile" />
                             </p-avatar>
-                        </a>
+                        </a> 
+
                         <div
                             class="list-none p-2 m-0 rounded-2xl border border-surface overflow-hidden absolute bg-surface-0 dark:bg-surface-900 hidden origin-top w-52 mt-2 right-0 z-999 top-auto shadow-[0px_56px_16px_0px_rgba(0,0,0,0.00),0px_36px_14px_0px_rgba(0,0,0,0.01),0px_20px_12px_0px_rgba(0,0,0,0.02),0px_9px_9px_0px_rgba(0,0,0,0.03),0px_2px_5px_0px_rgba(0,0,0,0.04)]"
                         >
                             <ul class="flex flex-col gap-1">
-                                <li>
-                                    <a   routerLink="/profile"  class="label-small dark:text-surface-400 flex gap-2 py-2 px-2.5 rounded-lg items-center hover:bg-emphasis transition-colors duration-150 cursor-pointer">
+                                <li >
+                                    <a    routerLink="/profile"     class="label-small dark:text-surface-400 flex gap-2 py-2 px-2.5 rounded-lg items-center hover:bg-emphasis transition-colors duration-150 cursor-pointer">
                                         <i class="pi pi-user"></i>
                                      <span>Profile</span>
                                
-                                    </a>
-                                </li>
+                                    </a> 
+                                </li>  
                                 <li>
                                     <a (click)="onConfigButtonClick()" class="label-small dark:text-surface-400 flex gap-2 py-2 px-2.5 rounded-lg items-center hover:bg-emphasis transition-colors duration-150 cursor-pointer">
                                         <i class="pi pi-cog"></i>
@@ -94,7 +96,8 @@ export class AppTopbar implements OnInit {
 
     userStore = inject(UserStore);
     public name =this.userStore?.user()?.user.fullName
-
+    public userData = this.userStore.user();
+    imageUrl = buildFileUrl(this.userData?.user?.photoUrl || '');
     layoutService = inject(LayoutService);
 
     ngOnInit() {
@@ -129,7 +132,7 @@ export class AppTopbar implements OnInit {
         private auth: AuthService,
         private router: Router,
     ) { 
-        
+           
             // console.log("user indo",this.userStore.user() !== null ? this.userStore.user() : null);
             console.log("name",this.name) 
     }

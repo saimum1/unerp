@@ -423,6 +423,7 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 Passwordhash = @Password,    
                 PermissionGroupId = ISNULL(@PermissionGroupId, PermissionGroupId),
                 UpdatedAt = GETDATE(),
+                SignatureUrl = ISNULL(@SignatureUrl, SignatureUrl),
                 RoleId = @RoleId,
                 ZoneId = @ZoneId,
                 UnitId = @UnitId,
@@ -445,6 +446,7 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 dto.ZoneId,
                 dto.UnitId,
                 dto.UserType,
+                dto.SignatureUrl
                
             });
 

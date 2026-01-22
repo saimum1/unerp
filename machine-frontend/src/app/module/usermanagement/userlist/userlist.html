@@ -123,10 +123,11 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                     <ng-container *ngIf="item.photoUrl; else noPhoto">
                         <img
-                            [src]="item.photoUrl"
-                            alt="photo"
-                            class="w-10 h-10 rounded-full border" />
-                    </ng-container>
+                        src="{{ apiUrl + '/api/v1/fileupload/download/' + item.photoUrl }}"
+                        alt="photo"
+                        class="w-10 h-10 rounded-full border" />
+
+                                        </ng-container>
                     <ng-template #noPhoto>
                         <span class="text-400 italic text-sm">No Photo</span>
                     </ng-template>

@@ -34,6 +34,7 @@ namespace garmentsiq.Models
         public Guid? ProjectListId { get; set; }
 
         public string? PhotoUrl { get; set; } 
+        public string? SignatureUrl { get; set; }
         public string? UserType { get; set; } 
         public int? PermissionGroupId { get; set; }
 

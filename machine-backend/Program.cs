@@ -8,6 +8,7 @@ using DotNetEnv;
 using garmentsiq.Extensions;
 using GarmentsIQ.Services;
 using garmentsiq.DapperConnection;
+using garmentsiq.IdentityServices;
 
 Env.Load();
 
@@ -61,6 +62,7 @@ builder.Services.AddScoped<RepairTicketInfo>();
 builder.Services.AddScoped<DapperService>();
 builder.Services.AddScoped<SparePartsService>();
 builder.Services.AddScoped<DashboardService>();
+builder.Services.AddScoped<FileUploadService>();
 
 // CORS - Updated configuration
 builder.Services.AddCors(options =>
