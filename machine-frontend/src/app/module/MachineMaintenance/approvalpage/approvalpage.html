@@ -488,7 +488,7 @@
         </div>
 
         <div class="field w-100 flex justify-end align-end" style="display: flex; width: 100%; justify-content: flex-end; align-items: flex-end">
-            <button type="button" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-40" (click)="saveStoreDetails()">Save</button>
+            <button *ngIf="selectedRepair?.isReceived === false || selectedRepair?.isReceived === null " type="button" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-40" (click)="saveStoreDetails()">Save</button>
         </div>
     </form>
 </p-dialog>
