@@ -154,3 +154,33 @@ td {
     print-color-adjust: exact !important;
   }
 }
+
+
+@media print {
+
+  /* Hide EVERYTHING */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show ONLY the PDF */
+  #pdf-content,
+  #pdf-content * {
+    visibility: visible;
+  }
+
+  /* Force it to top-left like body replacement */
+  #pdf-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 190mm;
+    margin: 0;
+    padding: 0;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+}

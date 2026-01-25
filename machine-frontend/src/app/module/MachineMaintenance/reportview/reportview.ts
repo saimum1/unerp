@@ -7,6 +7,7 @@ import { CardModule } from 'primeng/card';
 import { RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { buildFileUrl } from '@/module/usermanagement/profile/imagebuilder';
 
 @Component({
   selector: 'app-reportview',
@@ -22,7 +23,7 @@ export class Reportview implements OnInit,OnChanges {
   private apiUrl= environment.productionApiUrl
 
 
-  approvalList: { label: string; status: string }[] = [];
+  approvalList: { label: string; status: string ;signature: string}[] = [];
 
     constructor(
     private http: HttpClient,
@@ -34,7 +35,6 @@ export class Reportview implements OnInit,OnChanges {
   ngOnChanges(): void {
     if (!this.selecteddata) return;
     this.loadRportData(this.selecteddata?.compId)
-    this.prepareApprovals();
     console.log("report data",this.selecteddata)
 
   }
@@ -46,42 +46,52 @@ export class Reportview implements OnInit,OnChanges {
       next: data => {
          console.log("report dataxxx",data[0])
             this.data = data[0];
+        this.prepareApprovals(data[0]);
+
       },
       error: err => console.error('Error loading units', err)
     });
   }
 
-  prepareApprovals() {
+  prepareApprovals(reportdata:any) {
     const d = this.selecteddata;
+    console.log("report approval data",d)
     this.approvalList = [];
 
-    if (d.technicalOfficerAppStatus) {
+    // if (d.technicalOfficerAppStatus) {
+    //   this.approvalList.push({
+    //     label: 'Technical Officer',
+    //     status: d.technicalOfficerAppStatus
+    //   });
+    // }
+
+      if (d.pmApvStatus) {
       this.approvalList.push({
-        label: 'Technical Officer',
-        status: d.technicalOfficerAppStatus
+        label: 'Unit Production Head',
+        status: d.pmApvStatus,
+        signature:buildFileUrl(reportdata.PMUserSignature) 
       });
     }
 
     if (d.technicalManagerAppStatus) {
       this.approvalList.push({
         label: 'Technical Manager',
-        status: d.technicalManagerAppStatus
+        status: d.technicalManagerAppStatus,
+        signature:buildFileUrl(reportdata.TechnicalManagerAppSignature)
       });
     }
 
     if (d.dgmApvStatus) {
       this.approvalList.push({
         label: 'Technical DGM',
-        status: d.dgmApvStatus
+        status: d.dgmApvStatus,
+        signature:buildFileUrl(reportdata.DGMUserSignature)
       });
     }
 
-    if (d.pmApvStatus) {
-      this.approvalList.push({
-        label: 'Production Manager',
-        status: d.pmApvStatus
-      });
-    }
+
+    console.log("approval list",this.approvalList)
+  
   }
 
   printPDF() {

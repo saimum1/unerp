@@ -265,7 +265,10 @@ ORDER BY
                 u3.FullName AS TechResponsName,
                 u4.FullName AS CreatedByName,
                 ri.RepairId,
-                u5.FullName As TechInChargeName
+                u5.FullName As TechInChargeName,
+                u6.SignatureUrl As PMUserSignature,
+                u7.SignatureUrl As TechnicalManagerAppSignature,
+                u8.SignatureUrl As DGMUserSignature
             FROM MachineComplain m
             LEFT JOIN Zone z ON z.ZoneId = m.ZoneId
             LEFT JOIN RepairInfo ri ON ri.CompId = m.CompId
@@ -275,6 +278,9 @@ ORDER BY
             LEFT JOIN userinfo u3 ON u3.Id = m.TechResponsId
             LEFT JOIN userinfo u4 ON u4.Guid = m.CrBy
             LEFT JOIN userinfo u5 ON u5.Id = ri.TechInChargeId
+            LEFT JOIN userinfo u6 ON u6.Id = ri.PMUserId
+            LEFT JOIN userinfo u7 ON u7.Id = ri.TechnicalManagerAppId
+            LEFT JOIN userinfo u8 ON u8.Id = ri.DGMUserId
 
             WHERE m.RepairEndTime IS NULL
                   AND m.IsActive = 1

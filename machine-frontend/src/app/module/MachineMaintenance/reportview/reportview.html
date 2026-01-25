@@ -126,7 +126,7 @@
         <div class="section-header">Store Requisition Approval</div>
         <table class="approval-table">
             <tr>
-                <td class="label" colspan="2">
+                <td class="label" colspan="3">
                     <span style="display: flex; justify-content: center;">
                         Approval by specific accessed user through application
                     </span>
@@ -143,6 +143,10 @@
                     }">
                     {{ apv.status }}
                 </td>
+                <td class="value">
+                    <img style="width: 8rem;height: 2rem;" [src]="apv.signature" alt="Signature" class="signature-image">
+                </td>
+
             </tr>
         </table>
 

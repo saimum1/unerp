@@ -111,7 +111,7 @@
       </div>
 
       <!-- File Uploads Section - Only in Edit Mode -->
-      <div *ngIf="isEditMode" class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-surface-700 dark:to-surface-800 rounded-lg p-4 mb-4">
+      <div  class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-surface-700 dark:to-surface-800 rounded-lg p-4 mb-4">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Photo Upload -->
           <div class="space-y-2">
@@ -132,6 +132,7 @@
                 </div>
               </div>
               <input
+              *ngIf="isEditMode"
                 type="file"
                 accept="image/*"
                 (change)="onPhotoSelected($event)"
@@ -166,6 +167,7 @@
                 </div>
               </div>
               <input
+              *ngIf="isEditMode"
                 type="file"
                 accept="image/*"
                 (change)="onSignatureSelected($event)"

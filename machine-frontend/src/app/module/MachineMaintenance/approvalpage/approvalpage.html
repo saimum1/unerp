@@ -454,8 +454,8 @@
     </ng-container>
 </p-dialog>
 
-<p-dialog header="Report" [(visible)]="showreportDialog" [modal]="true" [style]="{ width: '95vw' }" [breakpoints]="{ '960px': '95vw' }" [draggable]="false" [resizable]="false">
-    <!-- Your child form component will go here -->
+<p-dialog  header="Report" [(visible)]="showreportDialog" [modal]="true" [style]="{ width: '95vw' }" [breakpoints]="{ '960px': '95vw' }" [draggable]="false" [resizable]="false" [closable]="true">
+   
     <app-reportview [selecteddata]="selectedRepair"></app-reportview>
 </p-dialog>
 
