@@ -28,6 +28,7 @@ export class AppMenu {
                 {
                     label: `Sample Dashboard`,
                     icon: 'pi pi-fw pi-chart-bar',
+                    permissionKey: 'sampledashboard', // Add permission key
                     routerLink: ['/samplecheck'],
                 }
             ]
