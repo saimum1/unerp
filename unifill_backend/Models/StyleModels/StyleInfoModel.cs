@@ -2,13 +2,13 @@
 {
     public class StyleInfoModel
     {
-        public string OCBID { get; set; }
+        public string? OCBID { get; set; }
         public string? BuyerStyleName { get; set; }
         public DateTime? OCDate { get; set; }
         public string? Merchant { get; set; }
-        public string Department { get; set; }
-        public string Season { get; set; }
-        public string ContactName { get; set; }
+        public string? Department { get; set; }
+        public string? Season { get; set; }
+        public string? ContactName { get; set; }
         public DateTime? MinExfDt { get; set; }
         public DateTime? PCD { get; set; }
         public int OrderQty { get; set; }

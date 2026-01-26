@@ -338,8 +338,10 @@ namespace garmentsiq.Handlers
                     });
                 int SampleCheckId = await GetSampleCheckId() ?? 0;
 
-                foreach (var item in missingExtraEntryModel.MissingExtraItems) 
+                if (missingExtraEntryModel.MissingExtraItems != null)
                 {
+                    foreach (var item in missingExtraEntryModel.MissingExtraItems) 
+                    {
                     string query = @"
                    INSERT INTO SampleCheckDetails
                     (SampleCheckId, MainCatId, SubCatId, Remarks, Color, CheckType, Qty, AddedBy, AddedAt)
@@ -359,8 +361,8 @@ namespace garmentsiq.Handlers
                             AddedBy= item.AddedBy,
                             AddedAt= DateTime.Now
                         });
+                    }
                 }
-                
 
                 return true;
             }

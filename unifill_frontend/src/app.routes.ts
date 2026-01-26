@@ -155,11 +155,11 @@ export const appRoutes: Routes = [
     // =============================
     // 🔐 MAIN APP (Protected)
     // =============================
-       {
-                path: 'dasboard',
-                loadComponent: () => import('@/module/MachineMaintenance/Settings/dashboard/dashboard').then(c => c.Dashboard),
-                data: { breadcrumb: 'Dashboard' }
-            },
+    {
+            path: 'dashboard',
+            loadComponent: () => import('@/module/landingdashboard/landingdashboard').then(c => c.Landingdashboard),
+            data: { breadcrumb: 'Module' }
+    },
           
     {
         path: '',
