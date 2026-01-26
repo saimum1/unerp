@@ -69,6 +69,12 @@ private autoRouted = false;
                             permissionKey: 'gmp',
                             icon: 'pi pi-fw pi-users',
                             routerLink: ['/user/user/groupmenu']
+                        },
+                        {
+                            label: 'Profile',
+                            permissionKey: 'profile',
+                            icon: 'pi pi-fw pi-users',
+                            routerLink: ['/user/profile']
                         }
                     ]
                 }

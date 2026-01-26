@@ -16,6 +16,8 @@ import {FormsModule} from "@angular/forms";
 import { AuthService } from '@/pages/auth/AuthGurd/auth.service';
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 import { buildFileUrl } from '@/module/usermanagement/profile/imagebuilder';
+import { Dialog } from "primeng/dialog";
+import { ProfileComponent } from "@/module/usermanagement/profile/profile";
 
 interface NotificationsBars {
     id: string;
@@ -26,7 +28,7 @@ interface NotificationsBars {
 @Component({
     selector: '[app-topbar]',
     standalone: true,
-    imports: [RouterModule, CommonModule, FormsModule, StyleClassModule, AppBreadcrumb, InputTextModule, ButtonModule, IconFieldModule, InputIconModule, RippleModule, BadgeModule, OverlayBadgeModule, AvatarModule],
+    imports: [RouterModule, CommonModule, FormsModule, StyleClassModule, AppBreadcrumb, InputTextModule, ButtonModule, IconFieldModule, InputIconModule, RippleModule, BadgeModule, OverlayBadgeModule, AvatarModule, Dialog, ProfileComponent],
     template: `
         <div class="layout-topbar">
             <div class="topbar-left">
@@ -63,7 +65,7 @@ interface NotificationsBars {
                         >
                             <ul class="flex flex-col gap-1">
                                 <li >
-                                    <a   routerLink="/user/profile"     class="label-small dark:text-surface-400 flex gap-2 py-2 px-2.5 rounded-lg items-center hover:bg-emphasis transition-colors duration-150 cursor-pointer">
+                                    <a     (click)="showProfilePage = true" class="label-small dark:text-surface-400 flex gap-2 py-2 px-2.5 rounded-lg items-center hover:bg-emphasis transition-colors duration-150 cursor-pointer">
                                         <i class="pi pi-user"></i>
                                      <span>Profile</span>
                                
@@ -87,8 +89,12 @@ interface NotificationsBars {
                     </li>
                 </ul>
             </div>
-        </div>`
-})
+        </div>
+        <p-dialog header="Update Rejected Repair" [(visible)]="showProfilePage" [modal]="true" [style]="{width: '95vw'}" [closable]="true">
+            <app-profile  ></app-profile>
+        </p-dialog>
+        `
+}) 
 
 
 
@@ -99,6 +105,7 @@ export class AppTopbar implements OnInit {
     public userData = this.userStore.user();
     imageUrl = buildFileUrl(this.userData?.user?.photoUrl || '');
     layoutService = inject(LayoutService);
+    showProfilePage: boolean = false;
 
     ngOnInit() {
         console.log("topbar user info",this.userStore.user() !== null ? this.userStore.user() : null);

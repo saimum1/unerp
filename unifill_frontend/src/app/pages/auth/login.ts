@@ -32,7 +32,7 @@ import { ToastModule } from 'primeng/toast';
       class="mx-auto h-10 w-auto"
     />
     <h2 class="mt-10 text-center text-2xl font-bold tracking-tight">
-      Sign in to Machine Maintenance
+      Sign in to Unifill ERP
     </h2>
   </div>
 
