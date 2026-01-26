@@ -27,6 +27,7 @@ export interface GlobalUserInfo {
     Role: { Id: number; RoleName: string };
     PermissionGroup: { Id: number; GroupName: string };
     Projects: Array<{
+      Id: number;
       ProjectName: string;
       Menus: Array<{ MenuPermissionKey: string; FunctionPermissionKeys: string }>;
     }>;
@@ -40,6 +41,7 @@ export class UserStore {
   private currentMenuKey = signal<string | null>(null);
   private currentFunctionKeys = signal<string[]>([]); // 🔥 All function keys
   private allFunctionKeys = signal<string[]>([]);     // 🔥 Global flat permissions
+private currentProjectId = signal<number | null>(null);
 
   // Computed helpers
   userName = computed(() => this.user()?.user.userName || '');
@@ -49,6 +51,17 @@ export class UserStore {
     if (!ctx) return [];
     return ctx.Projects.flatMap(p => p.Menus.map(m => m.MenuPermissionKey));
   });
+
+
+
+  setCurrentProject(projectId: number) {
+    this.currentProjectId.set(projectId);
+    localStorage.setItem('current_project', projectId.toString());
+  }
+
+  getCurrentProjectId() {
+    return this.currentProjectId();
+  }
 
   constructor() {
     // Load user from localStorage
@@ -70,6 +83,11 @@ export class UserStore {
     const menuKey = localStorage.getItem('current_menu');
     if (menuKey) {
       this.currentMenuKey.set(menuKey);
+    }
+
+    const storedProject = localStorage.getItem('current_project');
+    if (storedProject) {
+      this.currentProjectId.set(+storedProject);
     }
   }
 
@@ -125,33 +143,6 @@ export class UserStore {
     this.currentFunctionKeys.set([]);
   }
 
-  /** =============================
-   * FUNCTION PERMISSIONS
-   * ============================= */
-  // private setGlobalFunctionKeys(userData: GlobalUserInfo) {
-  //   const ctx = userData.userContext;
-  //   if (!ctx) {
-  //     this.allFunctionKeys.set([]);
-  //     localStorage.removeItem('function_permissions');
-  //     return;
-  //   }
-  //   console.log("userinfoxx",ctx)
-  //   const allKeys: string[] = [];
-  //   ctx.Projects.forEach(p =>
-  //     p.Menus.forEach(m => {
-  //       if (m.FunctionPermissionKeys) {
-  //         const keys = m.FunctionPermissionKeys
-  //           .split(/[,|]/)
-  //           .map(k => k.trim())
-  //           .filter(Boolean);
-  //         allKeys.push(...keys);
-  //       }
-  //     })
-  //   );
-
-  //   this.allFunctionKeys.set(allKeys);
-  //   localStorage.setItem('function_permissions', JSON.stringify(allKeys));
-  // }
 
   private setGlobalFunctionKeys(userData: GlobalUserInfo) {
   const ctx = userData.userContext;
@@ -188,17 +179,7 @@ export class UserStore {
     return this.allFunctionKeys();
   }
 
-  // hasFunctionPermission(key: string): boolean {
-  //   return this.allFunctionKeys().includes(key);
-  // }
 
-//   hasFunctionPermission(key: string | string[]): boolean {
-//   const keysArray = Array.isArray(key) ? key : [key];
-//   const allKeys = this.allFunctionKeys(); // get current keys
-
-//   // Return true if any key exists in allFunctionKeys
-//   return keysArray.some(k => allKeys.includes(k));  
-// }
 
   hasFunctionPermission(key: string | string[]): boolean {
     const keysArray = Array.isArray(key) ? key : [key];

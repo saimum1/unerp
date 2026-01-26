@@ -1,11 +1,75 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+
+interface DashboardCard {
+  id: number;
+  title: string;
+  icon: string;
+  route: string;
+  color: string;
+}
 
 @Component({
   selector: 'app-landingdashboard',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './landingdashboard.html',
   styleUrl: './landingdashboard.scss'
 })
-export class Landingdashboard {
+export class Landingdashboard implements OnInit {
+  private userStore = inject(UserStore);
+  private router = inject(Router);
 
+  private colors = ['#3b82f6', '#ec4899', '#8b5cf6', '#6366f1', '#10b981', '#f59e0b'];
+
+  cards: DashboardCard[] = [];
+
+  ngOnInit() {
+    const projects = this.userStore.user()?.userContext?.Projects || [];
+
+    if (projects.length === 0) {
+      // No projects, maybe redirect to /unauthorized or logout
+      this.router.navigate(['/']);
+      return;
+    }
+
+    if (projects.length === 1) {
+      // Only one project → skip dashboard
+      const project = projects[0];
+      this.userStore.setCurrentProject(project.Id);
+      const route = this.getProjectRoute(project.ProjectName);
+      this.router.navigate([route]);
+      return;
+    }
+
+    // Multiple projects → show dashboard
+    this.cards = projects.map((p, i) => ({
+      id: p.Id,
+      title: p.ProjectName,
+      icon: this.getProjectIcon(p.ProjectName),
+      route: this.getProjectRoute(p.ProjectName),
+      color: this.colors[i % this.colors.length]
+    }));
+  }
+
+  navigateTo(card: DashboardCard) {
+    this.userStore.setCurrentProject(card.id);
+    this.router.navigate([card.route]);
+  }
+
+  private getProjectIcon(name: string): string {
+    if (name.toLowerCase().includes('machine')) return '📈';
+    if (name.toLowerCase().includes('check')) return '📊';
+    if (name.toLowerCase().includes('accessify')) return '👥';
+    return '⚙️';
+  }
+
+  private getProjectRoute(name: string): string {
+    if (name.toLowerCase().includes('machine')) return '/machine';
+    if (name.toLowerCase().includes('check')) return '/bomcheck';
+    if (name.toLowerCase().includes('accessify')) return '/user';
+    return '/';
+  }
 }

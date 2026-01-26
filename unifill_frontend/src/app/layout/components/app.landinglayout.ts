@@ -22,6 +22,7 @@ import { LayoutService } from '@/layout/service/layout.service';
         <app-configurator location="landing" />
     </div>`
 })
+
 export class LandingLayout {
     layoutService: LayoutService = inject(LayoutService);
 }

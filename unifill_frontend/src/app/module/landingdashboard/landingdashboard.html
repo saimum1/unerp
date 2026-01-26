@@ -1,1 +1,18 @@
-<p>landingdashboard works!</p>
+<div class="dashboard-container">
+  <h1 class="dashboard-title">Dashboard</h1>
+  <p class="dashboard-subtitle">Select a project to get started</p>
+  
+  <div class="cards-grid">
+    <div *ngFor="let card of cards" 
+         class="dashboard-card"
+         [style.--card-color]="card.color"
+         (click)="navigateTo(card)"
+         role="button"
+         tabindex="0"
+         (keydown.enter)="navigateTo(card)"
+         (keydown.space)="navigateTo(card)">
+      <div class="card-icon">{{ card.icon }}</div>
+      <h3 class="card-title">{{ card.title }}</h3>
+    </div>
+  </div>
+</div>
