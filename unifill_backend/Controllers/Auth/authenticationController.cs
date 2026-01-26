@@ -181,8 +181,6 @@ namespace garmentsiq.Controllers
 
                 // Generate 4-digit OTP
                 string otp = Random.Shared.Next(1000, 9999).ToString();
- 
-                // Cache OTP for 1 hour
                 _cache.Set($"OTP_{email}", otp, TimeSpan.FromHours(1));
 
                 string htmlBody = $@"
@@ -197,7 +195,7 @@ namespace garmentsiq.Controllers
                 
                 await _mailService.SendEmailAsync(
                     email,
-                    "ERP Account Password Reset OTP",
+                    "Unifill ERP Account Password Reset OTP",
                     htmlBody 
                 );
 

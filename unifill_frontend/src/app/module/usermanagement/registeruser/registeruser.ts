@@ -172,37 +172,39 @@ export class RegisterUserComponent implements OnInit {
     }
 
     this.showLoader = true;
-    const payload = { ...this.user, sendMail: this.sendMail, clientDomain: window.location.origin };
+
+    const payload = { ...this.user, sendMail: this.sendMail, clientDomain: window.location.origin + '/unifillerp' };
     console.log("payload to update",payload)
-    if (this.updatemode) {
-      this.http.put(`${this.apiUrl}/api/v1/identity/user`, payload).subscribe({
-        next: (res: any) => {
-          console.log("upadte result",res)
-          this.showLoader = false;
-          if (res.success) this.messageService.add({ severity: 'success', summary: 'Updated', detail: res.message });
-          else this.messageService.add({ severity: 'error', summary: 'Error', detail: res.message });
-        },
-        error: () => {
-          this.showLoader = false;
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Update failed' });
-        }
-      });
-    } else {
-      this.http.post(`${this.apiUrl}/api/v1/identity/register`, payload).subscribe({
-        next: (res: any) => {
-          this.showLoader = false;
-          if (res.success) {
-            this.messageService.add({ severity: 'success', summary: 'Success', detail: res.message });
-            this.resetForm();
-          } else {
-            this.messageService.add({ severity: 'error', summary: 'Error', detail: res.message });
-          }
-        },
-        error: () => {
-          this.showLoader = false;
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Registration failed' });
-        }
-      });
-    }
+
+    // if (this.updatemode) {
+    //   this.http.put(`${this.apiUrl}/api/v1/identity/user`, payload).subscribe({
+    //     next: (res: any) => {
+    //       console.log("upadte result",res)
+    //       this.showLoader = false;
+    //       if (res.success) this.messageService.add({ severity: 'success', summary: 'Updated', detail: res.message });
+    //       else this.messageService.add({ severity: 'error', summary: 'Error', detail: res.message });
+    //     },
+    //     error: () => {
+    //       this.showLoader = false;
+    //       this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Update failed' });
+    //     }
+    //   });
+    // } else {
+    //   this.http.post(`${this.apiUrl}/api/v1/identity/register`, payload).subscribe({
+    //     next: (res: any) => {
+    //       this.showLoader = false;
+    //       if (res.success) {
+    //         this.messageService.add({ severity: 'success', summary: 'Success', detail: res.message });
+    //         this.resetForm();
+    //       } else {
+    //         this.messageService.add({ severity: 'error', summary: 'Error', detail: res.message });
+    //       }
+    //     },
+    //     error: () => {
+    //       this.showLoader = false;
+    //       this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Registration failed' });
+    //     }
+    //   });
+    // }
   }
 }
