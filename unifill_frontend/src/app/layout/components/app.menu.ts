@@ -1,6 +1,6 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed,  inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AppMenuitem } from './app.menuitem';
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 
@@ -19,7 +19,8 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 })
 export class AppMenu {
     private userStore = inject(UserStore);
-
+private autoRouted = false;
+    private router = inject(Router);
     // Define the model as a signal to track changes
     model = signal<any[]>([
         {
@@ -237,55 +238,12 @@ export class AppMenu {
         }
     ]);
 
-    // Use computed to create a reactive filtered menu
-    // filteredMenu = computed(() => {
-    //     const ctx = this.userStore.user()?.userContext;
-    //     if (!ctx) return [];
+   
 
-    //     const allowedKeys = ctx.Projects.flatMap((p) => p.Menus.map((m) => m.MenuPermissionKey));
-    // console.log(
-    //     "menu permission",ctx, allowedKeys
-    // )
-    //     const filterItems = (items: any[]): any[] => {
-    //         return items
-    //             .map((item) => {
-    //                 if (item.separator) return item;
-
-    //                 const copy = { ...item };
-
-    //                 //  Filter children FIRST
-    //                 if (copy.items) {
-    //                     copy.items = filterItems(copy.items);
-    //                 }
-
-    //                 const hasPermission = !copy.permissionKey || allowedKeys.includes(copy.permissionKey);
-
-    //                 const hasVisibleChildren = copy.items && copy.items.length > 0;
-
-    //                 //  Keep item if:
-    //                 // - user has permission
-    //                 // - OR any child is visible
-    //                 if (hasPermission || hasVisibleChildren) {
-    //                     return copy;
-    //                 }
-
-    //                 return null;
-    //             })
-    //             .filter(Boolean);
-    //     };
-
-    //     //  Remove useless separators
-    //     const cleaned = filterItems(this.model()).filter((item, index, arr) => {
-    //         if (!item.separator) return true;
-    //         return index !== 0 && index !== arr.length - 1;
-    //     });
-
-    //     console.log('filtered menu', cleaned);
-    //     return cleaned;
-    // });
 
     filteredMenu = computed(() => {
         const ctx = this.userStore.user()?.userContext;
+        
         if (!ctx) return [];
         const projectId = this.userStore.getCurrentProjectId();
         if (!ctx || !projectId) return [];
@@ -331,6 +289,33 @@ export class AppMenu {
             return i !== 0 && i !== arr.length - 1;
         });
 
+            if (!this.autoRouted && cleaned.length) {
+        const firstRoute = this.findFirstRoute(cleaned);
+        if (firstRoute) {
+            this.autoRouted = true;
+            queueMicrotask(() => {
+                this.router.navigate(firstRoute);
+            });
+        }
+    }
+
         return cleaned;
     });
+
+
+
+    private findFirstRoute(items: any[]): string[] | null {
+    for (const item of items) {
+        if (item.routerLink) {
+            return item.routerLink;
+        }
+
+        if (item.items?.length) {
+            const found = this.findFirstRoute(item.items);
+            if (found) return found;
+        }
+    }
+    return null;
+}
+
 }

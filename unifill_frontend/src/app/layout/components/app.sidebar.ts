@@ -13,7 +13,11 @@ import { CommonModule } from '@angular/common';
         <div class="sidebar-header">
             <a class="logo" [routerLink]="['/']">
                 <!-- <img class="logo-image w-121" src="assets/images/unifillgrouplogo.png" alt="logo" /> -->
-                <span class="app-name">Unifill</span>
+                <span class="app-name">
+                    
+                <img src="assets/images/unifillgrouplogo.png" alt="logo" class="inline-block w-[100%] h-6 "/>    
+                <!-- Unifill -->
+            </span>
                 </a
             >
             <button class="layout-sidebar-anchor z-2" type="button" (click)="anchor()"></button>
