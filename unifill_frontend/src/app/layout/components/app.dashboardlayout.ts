@@ -15,7 +15,7 @@ import { AuthService } from '@/pages/auth/AuthGurd/auth.service';
 @Component({
     selector: 'app-dashboardlayout',
     standalone: true,
-    imports: [CommonModule, AppTopbar, AppSidebar, RouterModule, AppConfigurator, AppBreadcrumb, AppFooter, AppSearch, AppRightMenu],
+    imports: [CommonModule, AppTopbar,  RouterModule, AppConfigurator, AppBreadcrumb, AppFooter, AppSearch, AppRightMenu],
     template: `
         <div class="layout-wrapper" [ngClass]="containerClass()">
             <!-- <div app-sidebar></div> -->
