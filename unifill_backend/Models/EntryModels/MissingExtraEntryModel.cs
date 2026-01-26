@@ -15,7 +15,7 @@
             public int SubCatId { get; set; }
             public string? color { get; set; } = string.Empty;
             public int qty { get; set; }
-            public string type { get; set; }
+            public string? type { get; set; }
             public string? AddedBy { get; set; } = string.Empty;
             public DateTime? AddedAt { get; set; }
             public string? remarks { get; set; } = string.Empty;

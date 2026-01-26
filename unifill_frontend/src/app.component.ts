@@ -11,7 +11,7 @@ import { provideRouter, withHashLocation } from '@angular/router';
       <p-toast></p-toast>
     <router-outlet></router-outlet>`,
     providers: [
-    MessageService   // ✅ ADD THIS
+    MessageService   
    ],
 })
 export class AppComponent {

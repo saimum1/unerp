@@ -28,7 +28,7 @@ namespace garmentsiq.Controllers.SampleCheck
         public async Task<IActionResult> MissingAndExtraEntryList(string OCBID)
         {
             var Data = await _missingExtraEntryService.MissingExtraItemHistory(OCBID);
-            if (Data.Count > 0)
+            if (Data?.Count > 0)
                 return Ok(Data);
             else
                 return NoContent();

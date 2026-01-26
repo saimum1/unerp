@@ -18,11 +18,14 @@ namespace garmentsiq.Repositories
             try
             {
                 var Data =  await _dbHandler.GetBomInfosAsync(OCBID);
-                foreach(var x in Data)
+                if (Data != null)
                 {
-                    x.BalanceToBook = x.ReqQty - x.BookedQty;
-                    x.BalanceToRcv = x.BookedQty - x.RcvQty;
-                    x.StockBlnc = x.RcvQty - x.IssueQty;
+                    foreach(var x in Data)
+                    {
+                        x.BalanceToBook = x.ReqQty - x.BookedQty;
+                        x.BalanceToRcv = x.BookedQty - x.RcvQty;
+                        x.StockBlnc = x.RcvQty - x.IssueQty;
+                    }
                 }
                 return Data;
             }
@@ -49,9 +52,12 @@ namespace garmentsiq.Repositories
             try
             {
                 var Data = await _dbHandler.GetPoAsync(OCBID);
-                foreach(var x in Data)
+                if (Data != null)
                 {
-                    x.DeliveryLead = (x.Exfydate.Value -DateTime.Now).Days;
+                    foreach(var x in Data)
+                    {
+                        x.DeliveryLead = x.Exfydate.HasValue ? (x.Exfydate.Value - DateTime.Now).Days : 0;
+                    }
                 }
                 return Data;
             }

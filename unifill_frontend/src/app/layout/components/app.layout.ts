@@ -21,15 +21,15 @@ import { AuthService } from '@/pages/auth/AuthGurd/auth.service';
             <div app-sidebar></div>
               <div style="display: flex;flex-direction: column;width: 100vw;">
                     <div app-topbar></div>
-                <div class="layout-content-wrapper">
-                    <div class="layout-content-wrapper-inside">
-                        <div class="layout-content">
-                            <div app-breadcrumb></div>
-                            <router-outlet></router-outlet>
+                        <div class="layout-content-wrapper">
+                            <div class="layout-content-wrapper-inside">
+                                <div class="layout-content">
+                                    <div app-breadcrumb></div>
+                                    <router-outlet></router-outlet>
+                                </div>
+                                <div app-footer></div>
+                            </div>
                         </div>
-                        <div app-footer></div>
-                    </div>
-                </div>
             </div>
             <app-configurator />
             <div app-search></div>

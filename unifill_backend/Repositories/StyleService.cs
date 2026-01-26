@@ -31,8 +31,8 @@ namespace garmentsiq.Repositories
             if(Data!=null)
             {
                 Data.DelLead = Data.MinExfDt.HasValue ? (Data.MinExfDt.Value.Date - DateTime.Today).Days : 0;
-                Data.ProdLead = Data.MinExfDt.HasValue ? (Data.MinExfDt.Value.Date - Data.PCD.Value.Date).Days : 0;
-                Data.OrderLead = Data.MinExfDt.HasValue ? (Data.MinExfDt.Value.Date - Data.OCDate.Value.Date).Days : 0;
+                Data.ProdLead = (Data.MinExfDt.HasValue && Data.PCD.HasValue) ? (Data.MinExfDt.Value.Date - Data.PCD.Value.Date).Days : 0;
+                Data.OrderLead = (Data.MinExfDt.HasValue && Data.OCDate.HasValue) ? (Data.MinExfDt.Value.Date - Data.OCDate.Value.Date).Days : 0;
             }
             return Data;
         }
