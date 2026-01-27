@@ -62,14 +62,14 @@ export class Landingdashboard implements OnInit {
   private getProjectIcon(name: string): string {
     if (name.toLowerCase().includes('machine')) return '📈';
     if (name.toLowerCase().includes('check')) return '📊';
-    if (name.toLowerCase().includes('accessify')) return '👥';
+    if (name.toLowerCase().includes('user')) return '👥';
     return '⚙️';
   }
 
   private getProjectRoute(name: string): string {
     if (name.toLowerCase().includes('machine')) return '/machine';
     if (name.toLowerCase().includes('check')) return '/bomcheck';
-    if (name.toLowerCase().includes('accessify')) return '/user';
+    if (name.toLowerCase().includes('user')) return '/user';
     return '/';
   }
 }

@@ -41,7 +41,7 @@
                 <tr>
                     <td>{{ r.UnitName }}</td>
                     <td>
-                        <a style="color: red; text-decoration: underline" href="#" (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
+                        <a style="color: red; text-decoration: underline"  (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
                     </td>
                     <td class="text-red-600">{{ getDownTimeString(r.TotalDownTimeMinutes) }}</td>
                 </tr>

@@ -90,7 +90,7 @@ interface NotificationsBars {
                 </ul>
             </div>
         </div>
-        <p-dialog header="Update Rejected Repair" [(visible)]="showProfilePage" [modal]="true" [style]="{width: '95vw'}" [closable]="true">
+        <p-dialog header="Profile Information" [(visible)]="showProfilePage" [modal]="true" [style]="{width: '95vw'}" [closable]="true">
             <app-profile  ></app-profile>
         </p-dialog>
         `

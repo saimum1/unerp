@@ -362,7 +362,7 @@ public async Task<dynamic?> GetUserContextAsync(int userId , int projectId)
         public async Task<User?> GetUserByEmailAsync(string email)
         {
             string sql = "SELECT * FROM userinfo WHERE Email = @Email";
-            return await _dapper.QueryFirstOrDefaultAsync<User>(sql, DatabaseConnectionName.Accessify, new { Email = email });
+            return await _dapper.QueryFirstOrDefaultAsync<User>(sql, DatabaseConnectionName.Maintenance, new { Email = email });
         }
 
         public async Task UpdateUserPasswordAsync(string email, string newPassword)
@@ -372,7 +372,7 @@ public async Task<dynamic?> GetUserContextAsync(int userId , int projectId)
 
             string sql = "UPDATE userinfo SET PasswordHash = @PasswordHash WHERE Email = @Email";
 
-            await _dapper.ExecuteAsync(sql, DatabaseConnectionName.Accessify,
+            await _dapper.ExecuteAsync(sql, DatabaseConnectionName.Maintenance,
                 new { PasswordHash = hashedPassword, Email = email });
 
             _logger.LogInformation("Password updated (hashed) for user: {Email}", email);
