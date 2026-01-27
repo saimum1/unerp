@@ -188,6 +188,63 @@ namespace garmentsiq.Services
 
 
 
+        public async Task<UserLogged?> AuthenticateMEUserAsync(string username, string password , int projectId)
+        {
+            try
+            {
+                _logger.LogInformation("Refreshing user: {Username}", username);
+
+                const string sql = @"
+                    SELECT 
+                        Id, Guid, UserCode, Email, PasswordHash, FullName,
+                        RoleId, ProjectListId, PhotoUrl, PermissionGroupId,
+                        IsActive, CreatedAt, UpdatedAt, ZoneId, UnitId,UserType,SignatureUrl
+                    FROM UserInfo
+                    WHERE Email = @UserCode OR UserCode = @UserCode 
+                ";
+
+                var user = await _dapper.QueryFirstOrDefaultAsync<User>(
+                    sql,
+                    DatabaseConnectionName.Maintenance,
+                    new { UserCode = username }
+                );
+
+                if (user == null)
+                {
+                    _logger.LogWarning("User not found: {Username}", username);
+                    return null;
+                }
+
+                if (!user.IsActive)
+                {
+                    _logger.LogWarning("Inactive user Refreshing attempt: {Username}", username);
+                    return null;
+                }
+
+                _logger.LogInformation("Refreshing  for user from db", user.PasswordHash, password); 
+                _logger.LogInformation("Refreshing  for user from user", password); 
+
+                  if (!(user.PasswordHash.ToString() == password.ToString()))   
+                {
+                    _logger.LogWarning("Password mismatch for user: {Username}", username);
+                    return null;
+                } 
+
+                 var userContext = await GetUserContextAsync(user.Id, projectId); 
+
+                return new UserLogged
+                { 
+                    User = user,
+                    Token = "",
+                    UserContext = userContext 
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Authentication error for user: {Username}", username);
+                return null;
+            }
+        }
 
 
 

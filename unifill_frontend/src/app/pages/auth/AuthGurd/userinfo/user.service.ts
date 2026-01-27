@@ -9,6 +9,7 @@ export interface GlobalUserInfo {
     userId: number;
     photoUrl?: string;
     signatureUrl?: string;
+    passwordHash: string ;
     id?: number;
     userCode: string;
     userName: string;
@@ -39,8 +40,8 @@ export class UserStore {
   user = signal<GlobalUserInfo | null>(null);
 
   private currentMenuKey = signal<string | null>(null);
-  private currentFunctionKeys = signal<string[]>([]); // 🔥 All function keys
-  private allFunctionKeys = signal<string[]>([]);     // 🔥 Global flat permissions
+  private currentFunctionKeys = signal<string[]>([]); 
+  private allFunctionKeys = signal<string[]>([]);     
 private currentProjectId = signal<number | null>(null);
 
   // Computed helpers

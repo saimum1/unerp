@@ -77,7 +77,48 @@ namespace garmentsiq.Controllers
 
 
 
+      [HttpPost("refresh-login")]
+        public async Task<IActionResult> RefreshLogin([FromBody] Dictionary<string, string> loginData)
+        {
+            _logger.LogInformation("Login attempt received.", loginData);
+            if (loginData == null || !loginData.ContainsKey("usercode") || !loginData.ContainsKey("password") || !loginData.ContainsKey("projectId"))
+            {
+                return BadRequest(new { success = false, message = "User code, password, and project ID are required." });
+            }
 
+            string userCode = loginData["usercode"];
+            string password = loginData["password"];
+            int projectId = int.Parse(loginData["projectId"]);
+
+            try
+            {
+
+                var user = await _loginService.AuthenticateMEUserAsync(userCode, password, projectId);
+
+                if (user == null)
+                {
+                    return Ok(new
+                    {
+                        success = false,
+                        message = "Login unsuccessful.",
+                        result = '0'
+                    });
+                }
+
+                // Login successful. The 'result' is now a strongly-typed object.
+                return Ok(new
+                {
+                    success = true,
+                    message = "Login successful.",
+                    result = user
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred during the login process for user: {UserCode}", userCode);
+                return StatusCode(500, new { success = false, message = "An internal server error occurred." });
+            }
+        }
 
 
         //    [HttpPost("send-otp")]

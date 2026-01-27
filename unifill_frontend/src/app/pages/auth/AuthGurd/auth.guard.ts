@@ -1,16 +1,3 @@
-// import { inject } from '@angular/core';
-// import { CanActivateFn, Router } from '@angular/router';
-// import { AuthService } from './auth.service';
-// // import { AuthService } from './auth.service';
-
-// export const AuthGuard: CanActivateFn = () => {
-//     console.log("authgurd checking---")
-//     const auth = inject(AuthService);
-//     const router = inject(Router);
-//     return auth.isLoggedIn() ? true : router.parseUrl('/auth/login');
-// };
-
-
 
 import { inject } from '@angular/core';
 import { CanActivateFn, Router, ActivatedRouteSnapshot } from '@angular/router';
@@ -22,7 +9,7 @@ export const AuthGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
 
     const auth = inject(AuthService);
     const router = inject(Router);
-    const userStore = inject(UserStore); // ✅ use the instance
+    const userStore = inject(UserStore); 
 
     if (!auth.isLoggedIn()) {
         return router.parseUrl('/auth/login');
