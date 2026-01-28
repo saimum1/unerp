@@ -169,6 +169,25 @@ export const appRoutes: Routes = [
                 path: 'machinelist',
                 loadComponent: () => import('@/module/MachineMaintenance/Settings/machine-register/machine-register').then((c) => c.MachineRegister),
                 data: { breadcrumb: `Machine list` }
+            },
+            {
+                path: 'nocform',
+                loadComponent: () => import('@/module/YarnRequisition/nocform/nocform').then((c) => c.Nocform),
+                data: { breadcrumb: 'Style Wise Yarn & (RM) NOC' }
+            }
+        ]
+    },
+
+    {
+        path: 'yarn',
+        component: AppLayout,
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard],
+        children: [
+            {
+                path: 'nocform',
+                loadComponent: () => import('@/module/YarnRequisition/nocform/nocform').then((c) => c.Nocform),
+                data: { breadcrumb: 'Style Wise Yarn & (RM) NOC' }
             }
         ]
     },

@@ -70,6 +70,13 @@ export class Landingdashboard implements OnInit {
     if (name.toLowerCase().includes('machine')) return '/machine';
     if (name.toLowerCase().includes('check')) return '/bomcheck';
     if (name.toLowerCase().includes('user')) return '/user';
+    if (name.toLowerCase().includes('yarn')) return '/yarn';
     return '/';
   }
 }
+
+
+
+
+
+

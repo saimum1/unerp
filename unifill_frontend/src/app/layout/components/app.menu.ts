@@ -1,4 +1,4 @@
-import { Component, computed,  inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AppMenuitem } from './app.menuitem';
@@ -19,7 +19,7 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 })
 export class AppMenu {
     private userStore = inject(UserStore);
-private autoRouted = false;
+    private autoRouted = false;
     private router = inject(Router);
     // Define the model as a signal to track changes
     model = signal<any[]>([
@@ -81,17 +81,17 @@ private autoRouted = false;
             ]
         },
 
+        // machine maintenance menu items
+
         {
             label: '',
             icon: 'pi pi-cog',
             items: [
                 {
-                    
-                            label: `Machine Maintenance Dashboard`,
-                            icon: 'pi pi-fw pi-chart-bar',
-                            permissionKey: 'machinedashboard',
-                            routerLink: ['/machine/machinedashboard']
-                      
+                    label: `Machine Maintenance Dashboard`,
+                    icon: 'pi pi-fw pi-chart-bar',
+                    permissionKey: 'machinedashboard',
+                    routerLink: ['/machine/machinedashboard']
                 },
                 {
                     label: 'Machine Issue',
@@ -237,19 +237,55 @@ private autoRouted = false;
                             permissionKey: 'machinelistpage',
                             command: () => this.userStore.setCurrentMenu('machinelistpage'),
                             routerLink: ['/machine/machinelist']
-                        }
+                        },
+                         
                     ]
                 }
             ]
-        }
+        },
+
+        // yarn requisition menu items
+
+
+
+         {
+            label: '',
+            icon: 'pi pi-th-large',
+            items: [
+                {
+                    label: 'Yarn Requisition',
+                    icon: 'pi pi-fw pi-comment',
+                    // permissionKey: 'user-management', // Add permission key
+                    items: [
+                        {
+                            label: 'Style Wise NOC',
+                            icon: 'pi pi-fw pi-pen-to-square',
+                            permissionKey: 'nocform', // Add permission key
+                            routerLink: ['/yarn/nocform'],
+                            command: () => {
+                                this.userStore.setCurrentMenu('nocform');
+                            }
+                        },
+                        {
+                            label: 'NOC Pending List',
+                            icon: 'pi pi-fw pi-clock',
+                            permissionKey: 'nocform', // Add permission key
+                            routerLink: ['/yarn/nocform'],
+                            command: () => {
+                                this.userStore.setCurrentMenu('nocform');
+                            }
+                        },
+                       
+                    ]
+                }
+            ]
+        },
+       
     ]);
-
-   
-
 
     filteredMenu = computed(() => {
         const ctx = this.userStore.user()?.userContext;
-        
+
         if (!ctx) return [];
         const projectId = this.userStore.getCurrentProjectId();
         if (!ctx || !projectId) return [];
@@ -295,33 +331,30 @@ private autoRouted = false;
             return i !== 0 && i !== arr.length - 1;
         });
 
-            if (!this.autoRouted && cleaned.length) {
-        const firstRoute = this.findFirstRoute(cleaned);
-        if (firstRoute) {
-            this.autoRouted = true;
-            queueMicrotask(() => {
-                this.router.navigate(firstRoute);
-            });
+        if (!this.autoRouted && cleaned.length) {
+            const firstRoute = this.findFirstRoute(cleaned);
+            if (firstRoute) {
+                this.autoRouted = true;
+                queueMicrotask(() => {
+                    this.router.navigate(firstRoute);
+                });
+            }
         }
-    }
 
         return cleaned;
     });
 
-
-
     private findFirstRoute(items: any[]): string[] | null {
-    for (const item of items) {
-        if (item.routerLink) {
-            return item.routerLink;
-        }
+        for (const item of items) {
+            if (item.routerLink) {
+                return item.routerLink;
+            }
 
-        if (item.items?.length) {
-            const found = this.findFirstRoute(item.items);
-            if (found) return found;
+            if (item.items?.length) {
+                const found = this.findFirstRoute(item.items);
+                if (found) return found;
+            }
         }
+        return null;
     }
-    return null;
-}
-
 }
