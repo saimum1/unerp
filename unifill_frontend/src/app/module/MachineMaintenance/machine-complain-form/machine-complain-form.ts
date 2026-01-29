@@ -5,7 +5,7 @@ import {
   SimpleChanges, inject
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { HttpClient } from '@angular/common/http';
 
 // PrimeNG
@@ -25,15 +25,13 @@ import { Fieldset } from "primeng/fieldset";
   selector: 'app-machine-complain-form',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     ReactiveFormsModule,
     ButtonModule,
     SelectModule,
     TextareaModule,
     ToastModule,
-    ConfirmDialog,
-    
+    ConfirmDialog
 ],
   providers: [ConfirmationService],
   templateUrl: './machine-complain-form.html',

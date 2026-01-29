@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { HttpClient } from '@angular/common/http';
 import { Component, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,7 @@ import { Approvalpage } from "../approvalpage/approvalpage";
 
 @Component({
   selector: 'app-techinchargeapp',
-  imports: [CommonModule, FormsModule, Approvalpage],
+  imports: [FormsModule, Approvalpage],
   templateUrl: './techinchargeapp.html',
   styleUrl: './techinchargeapp.scss'
 })

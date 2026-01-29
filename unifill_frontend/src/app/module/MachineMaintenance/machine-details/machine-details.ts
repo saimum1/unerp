@@ -7,7 +7,7 @@ import {
   SimpleChanges,
   inject
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { HttpClient } from '@angular/common/http';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmationService, MessageService } from 'primeng/api';
@@ -42,7 +42,7 @@ export interface MachineDetailsVM {
 @Component({
   selector: 'app-machine-details',
   standalone: true,
-  imports: [CommonModule, ButtonModule, ConfirmDialog, SpForm, Dialog, TableModule],
+  imports: [ButtonModule, ConfirmDialog, SpForm, Dialog, TableModule],
   providers: [ConfirmationService],
   templateUrl: './machine-details.html'
 })

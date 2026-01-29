@@ -1,10 +1,10 @@
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
 
 @Component({
     selector: 'logo-widget',
     standalone: true,
-    imports: [CommonModule],
+    imports: [],
     template: `
       <svg class="fill-primary-950 dark:fill-primary" width="134" height="28" viewBox="0 0 134 28" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g clip-path="url(#clip0_2949_44618)">

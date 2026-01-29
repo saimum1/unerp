@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { TopbarWidget } from '@/pages/landing/components/topbarwidget';
 import { RouterModule } from '@angular/router';
 import { FooterWidget } from '@/pages/landing/components/footerwidget';
@@ -9,7 +9,7 @@ import { LayoutService } from '@/layout/service/layout.service';
 @Component({
     selector: 'app-landing-layout',
     standalone: true,
-    imports: [CommonModule, TopbarWidget, RouterModule, FooterWidget, AppConfigurator],
+    imports: [TopbarWidget, RouterModule, FooterWidget, AppConfigurator],
     template: ` <div class="w-full min-h-screen">
         <topbar-widget />
         <main>

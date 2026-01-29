@@ -1,5 +1,5 @@
 import { Component, inject, viewChild, ViewChild, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { StyleSearch } from '../style-search/style-search';
 import { ButtonModule } from 'primeng/button';
 import { HttpClient } from '@angular/common/http';
@@ -14,7 +14,7 @@ import { MessageService } from 'primeng/api';
 @Component({
     standalone: true,
     selector: 'app-sample-home',
-    imports: [Info, StyleSearch, StyleInfo, CommonModule, ButtonModule, DialogModule, MissingAndExtra, MissingAndExtraList, Info],
+    imports: [Info, StyleSearch, StyleInfo, ButtonModule, DialogModule, MissingAndExtra, MissingAndExtraList, Info],
     templateUrl: './sample-home.html',
     styleUrl: './sample-home.scss'
 })

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { HttpClient } from '@angular/common/http';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
@@ -15,15 +15,13 @@ import { Csloader } from "@/elements/cloader/csloader/csloader";
   selector: 'app-menulist',
   standalone: true,
   imports: [
-    CommonModule,
     TableModule,
     DialogModule,
     ButtonModule,
     ConfirmDialogModule,
     ToastModule,
     Createmenu,
-    Csloader,
-
+    Csloader
 ],
   providers: [ConfirmationService, MessageService],
   templateUrl: './menulist.html',

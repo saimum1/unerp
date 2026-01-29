@@ -14,13 +14,15 @@ interface Breadcrumb {
     standalone: true,
     imports: [CommonModule, RouterModule],
     template: `<nav class="layout-breadcrumb">
-        <ol>
-            <ng-template ngFor let-item let-last="last" [ngForOf]="breadcrumbs$ | async">
-                <li class="font-medium text-surface-950 dark:text-surface-0 text-xl">{{ item.label }}</li>
-                <li *ngIf="!last" class="layout-breadcrumb-chevron">/</li>
-            </ng-template>
-        </ol>
-    </nav> `
+          <ol>
+            @for (item of breadcrumbs$ | async; track item; let last = $last) {
+              <li class="font-medium text-surface-950 dark:text-surface-0 text-xl">{{ item.label }}</li>
+              @if (!last) {
+                <li class="layout-breadcrumb-chevron">/</li>
+              }
+            }
+          </ol>
+        </nav>`
 })
 export class AppBreadcrumb {
     private readonly _breadcrumbs$ = new BehaviorSubject<Breadcrumb[]>([]);

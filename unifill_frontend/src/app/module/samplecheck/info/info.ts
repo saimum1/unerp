@@ -4,14 +4,14 @@ import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Csloader } from '@/elements/cloader/csloader/csloader';
-import { NgFor, CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-info',
     standalone: true,
-    imports: [TabsModule, TableModule, NgFor, CommonModule, ButtonModule, Csloader],
+    imports: [TabsModule, TableModule, CommonModule, ButtonModule, Csloader],
     templateUrl: './info.html',
     styleUrls: ['./info.scss']
 })

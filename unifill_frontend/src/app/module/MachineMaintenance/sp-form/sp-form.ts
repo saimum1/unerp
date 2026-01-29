@@ -2,7 +2,7 @@
 
 import { Component, OnInit, Input, SimpleChanges, Output, EventEmitter, inject } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { TextareaModule } from 'primeng/textarea';
@@ -43,7 +43,6 @@ export interface RepairInfoDTO {
   selector: 'app-sp-form',
   standalone: true,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormsModule,
     InputTextModule,
@@ -53,7 +52,7 @@ export interface RepairInfoDTO {
     SelectModule,
     ToastModule,
     DialogModule
-  ],
+],
   providers: [],
   templateUrl: './sp-form.html',
   styleUrls: ['./sp-form.scss']

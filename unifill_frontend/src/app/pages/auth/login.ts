@@ -1,4 +1,4 @@
-import {CommonModule} from '@angular/common';
+
 import {Component, inject} from '@angular/core';
 import {AuthLogoWidget} from '@/pages/auth/components/authlogowidget';
 import {GoogleWidget} from '@/pages/auth/components/googlewidget';
@@ -17,88 +17,90 @@ import { ToastModule } from 'primeng/toast';
 @Component({
     selector: 'app-login',
     standalone: true,
-    imports: [CommonModule, RouterModule, InputTextModule, FormsModule, CheckboxModule, ButtonModule, Uniloader,ToastModule],
+    imports: [RouterModule, InputTextModule, FormsModule, CheckboxModule, ButtonModule, Uniloader, ToastModule],
     providers: [MessageService],
     template: `
      <div class="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8 bg-gray-900 text-white">
-      <!-- //src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" -->
+       <!-- //src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" -->
        <p-toast></p-toast>
-
-       
-  <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-    <img
-      src="assets/images/unifillgrouplogo.png"
-      alt="Unifill Group"
-      class="mx-auto h-10 w-auto"
-    />
-    <h2 class="mt-10 text-center text-2xl font-bold tracking-tight">
-      Sign in to Unifill ERP
-    </h2>
-  </div>
-
-  <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-
-    <form (ngSubmit)="onLogin()" class="space-y-6">
-
-      <!-- Email -->
-      <div>
-        <label for="username" class="block text-sm font-medium text-gray-100">Email or Username</label>
-        <div class="mt-2">
-          <input
-            id="username"
-            type="email"
-            name="username"
-            [(ngModel)]="username"
-            required
+     
+     
+       <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+         <img
+           src="assets/images/unifillgrouplogo.png"
+           alt="Unifill Group"
+           class="mx-auto h-10 w-auto"
+           />
+           <h2 class="mt-10 text-center text-2xl font-bold tracking-tight">
+             Sign in to Unifill ERP
+           </h2>
+         </div>
+     
+         <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+     
+           <form (ngSubmit)="onLogin()" class="space-y-6">
+     
+             <!-- Email -->
+             <div>
+               <label for="username" class="block text-sm font-medium text-gray-100">Email or Username</label>
+               <div class="mt-2">
+                 <input
+                   id="username"
+                   type="email"
+                   name="username"
+                   [(ngModel)]="username"
+                   required
             class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-white outline-1 outline-white/10
                    placeholder:text-gray-500 focus:outline-2 focus:outline-indigo-500"
-          />
-        </div>
-      </div>
-
-      <!-- Password -->
-      <div>
-        <div class="flex items-center justify-between">
-          <label for="password" class="block text-sm font-medium text-gray-100">Password</label>
-          <a
-          [routerLink]="['/auth/reset-password']"
-       
-           class="text-sm font-semibold text-indigo-400 hover:text-indigo-300">
-            Reset password!
-          </a>
-        </div>
-        <div class="mt-2">
-          <input
-            id="password"
-            type="password"
-            name="password"
-            [(ngModel)]="password"
-            required
+                   />
+                 </div>
+               </div>
+     
+               <!-- Password -->
+               <div>
+                 <div class="flex items-center justify-between">
+                   <label for="password" class="block text-sm font-medium text-gray-100">Password</label>
+                   <a
+                     [routerLink]="['/auth/reset-password']"
+     
+                     class="text-sm font-semibold text-indigo-400 hover:text-indigo-300">
+                     Reset password!
+                   </a>
+                 </div>
+                 <div class="mt-2">
+                   <input
+                     id="password"
+                     type="password"
+                     name="password"
+                     [(ngModel)]="password"
+                     required
             class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-white outline-1 outline-white/10
                    placeholder:text-gray-500 focus:outline-2 focus:outline-indigo-500"
-          />
-        </div>
-      </div>
-
-      <!-- Login Button -->
-      <button
-        type="submit"
+                     />
+                   </div>
+                 </div>
+     
+                 <!-- Login Button -->
+                 <button
+                   type="submit"
         class="flex w-full justify-center rounded-md bg-indigo-500 px-3 py-1.5 text-sm font-semibold
                hover:bg-indigo-400 transition-colors"
-      >
-        Sign in
-      </button>
-    </form>
-  </div>
-
-  <app-uniloader *ngIf="showloader"></app-uniloader>
-
-</div>
-
-
- 
-        
-    `
+                   >
+                   Sign in
+                 </button>
+               </form>
+             </div>
+     
+             @if (showloader) {
+               <app-uniloader></app-uniloader>
+             }
+     
+           </div>
+     
+     
+     
+     
+     `
 })
 export class Login {
   showloader=false

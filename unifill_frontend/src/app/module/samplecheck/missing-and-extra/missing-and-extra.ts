@@ -8,14 +8,14 @@ import { ToggleButtonModule } from 'primeng/togglebutton';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { ButtonModule } from 'primeng/button';
 import { SelectButtonModule } from 'primeng/selectbutton';
-import { CommonModule } from '@angular/common';
+
 import { environment } from 'src/environments/environment';
 import { FormsModule } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 @Component({
     standalone: true,
     selector: 'app-missing-and-extra',
-    imports: [FieldsetModule, SelectModule, InputTextModule, MultiSelectModule, ToggleButtonModule, ButtonModule, SelectButtonModule, FloatLabelModule, CommonModule, FormsModule],
+    imports: [FieldsetModule, SelectModule, InputTextModule, MultiSelectModule, ToggleButtonModule, ButtonModule, SelectButtonModule, FloatLabelModule, FormsModule],
     templateUrl: './missing-and-extra.html',
     styleUrl: './missing-and-extra.scss'
 })

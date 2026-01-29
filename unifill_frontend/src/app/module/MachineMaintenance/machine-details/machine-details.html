@@ -1,169 +1,148 @@
-<div *ngIf="item" class="p-4 space-y-5 text-sm">
-  <div class="pt-4 flex flex-wrap gap-2 justify-start" *ngIf="pageType!=='DASHBOARD'"> 
-
-    <p-button
-      *ngIf="userStore.hasFunctionPermission('punch_in_permission') &&  !item.punchIn"
-      label="Start fixing"
-      size="small"
-      icon="pi pi-sign-in"
-      (onClick)="punchInOut('Punch In')"
-    ></p-button>
-
-    <p-button
-        [style]="{'background-color': 'green'}"
-      *ngIf="userStore.hasFunctionPermission('punch_out_permission') &&   item.punchIn && !item.punchOut"
-      label="fixed"
-      size="small"
-      icon="pi pi-sign-out"
- 
-      
-      (onClick)="punchInOut('Punch Out')"
-    ></p-button>
-
+@if (item) {
+  <div class="p-4 space-y-5 text-sm">
+    @if (pageType!=='DASHBOARD') {
+      <div class="pt-4 flex flex-wrap gap-2 justify-start">
+        @if (userStore.hasFunctionPermission('punch_in_permission') &&  !item.punchIn) {
+          <p-button
+            label="Start fixing"
+            size="small"
+            icon="pi pi-sign-in"
+            (onClick)="punchInOut('Punch In')"
+          ></p-button>
+        }
+        @if (userStore.hasFunctionPermission('punch_out_permission') &&   item.punchIn && !item.punchOut) {
+          <p-button
+            [style]="{'background-color': 'green'}"
+            label="fixed"
+            size="small"
+            icon="pi pi-sign-out"
+            (onClick)="punchInOut('Punch Out')"
+          ></p-button>
+        }
+      </div>
+    }
+    <!-- ===== BASIC INFO GRID ===== -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-xs font-medium text-600">Unit</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.unit }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-600">Zone</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.zone }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-600">Machine</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.machineId }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-600">Shift</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.shift }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-600">Issue Type</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.issueType }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-600">Operator</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.operatorName }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-600">Technician</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.technicianName }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-600">Issue Time</label>
+        <div class="mt-1 p-2 rounded border ">
+          {{ item.issueRaisedTime }}
+        </div>
+      </div>
+    </div>
+    <!-- ===== DESCRIPTION (FULL WIDTH) ===== -->
+    <div>
+      <label class="block text-xs font-medium text-600">
+        Issue Description
+      </label>
+      <div class="mt-1 p-3 rounded border  whitespace-pre-wrap">
+        {{ item.issueDescription }}
+      </div>
+    </div>
+    <!-- ===== OPTIONAL TIMES ===== -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      @if (item.startTime) {
+        <div>
+          <label class="block text-xs font-medium text-600">Start Time</label>
+          <div class="mt-1 p-2 rounded border ">
+            {{ item.startTime }}
+          </div>
+        </div>
+      }
+      @if (item.endTime) {
+        <div>
+          <label class="block text-xs font-medium text-600">End Time</label>
+          <div class="mt-1 p-2 rounded border ">
+            {{ item.endTime }}
+          </div>
+        </div>
+      }
+    </div>
+    <!-- ===== ACTIONS ===== -->
+    @if (pageType === 'inprogress' ) {
+      <div class="pt-4 flex flex-wrap gap-2 justify-start">
+        @if (!item.punchInOut) {
+          <p-button
+            label="+ Spare Part Request"
+            size="small"
+            icon="pi pi-sign-in"
+            (onClick)="openDetails()"
+          ></p-button>
+        }
+      </div>
+    }
+    <!-- Confirm -->
+    <p-confirmDialog appendTo="body"></p-confirmDialog>
   </div>
-  <!-- ===== BASIC INFO GRID ===== -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+}
 
-    <div>
-      <label class="block text-xs font-medium text-600">Unit</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.unit }}
-      </div>
-    </div>
-
-    <div>
-      <label class="block text-xs font-medium text-600">Zone</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.zone }}
-      </div>
-    </div>
-
-    <div>
-      <label class="block text-xs font-medium text-600">Machine</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.machineId }}
-      </div>
-    </div>
-
-    <div>
-      <label class="block text-xs font-medium text-600">Shift</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.shift }}
-      </div>
-    </div>
-
-    <div>
-      <label class="block text-xs font-medium text-600">Issue Type</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.issueType }}
-      </div>
-    </div>
-
-    <div>
-      <label class="block text-xs font-medium text-600">Operator</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.operatorName }}
-      </div>
-    </div>
-
-    <div>
-      <label class="block text-xs font-medium text-600">Technician</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.technicianName }}
-      </div>
-    </div>
-
-    <div>
-      <label class="block text-xs font-medium text-600">Issue Time</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.issueRaisedTime }}
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ===== DESCRIPTION (FULL WIDTH) ===== -->
-  <div>
-    <label class="block text-xs font-medium text-600">
-      Issue Description
-    </label>
-    <div class="mt-1 p-3 rounded border  whitespace-pre-wrap">
-      {{ item.issueDescription }}
-    </div>
-  </div>
-
-  <!-- ===== OPTIONAL TIMES ===== -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-    <div *ngIf="item.startTime">
-      <label class="block text-xs font-medium text-600">Start Time</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.startTime }}
-      </div>
-    </div>
-
-    <div *ngIf="item.endTime">
-      <label class="block text-xs font-medium text-600">End Time</label>
-      <div class="mt-1 p-2 rounded border ">
-        {{ item.endTime }}
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ===== ACTIONS ===== -->
-  
-  
-  
-  <div class="pt-4 flex flex-wrap gap-2 justify-start" *ngIf="pageType === 'inprogress' "> 
-
-    <p-button
-      *ngIf="!item.punchInOut"
-      label="+ Spare Part Request"
-      size="small"
-      icon="pi pi-sign-in"
-      (onClick)="openDetails()"
-    ></p-button>
-   
-
-  </div>
-
-
-
-
-
-
-
-  <!-- Confirm -->
-  <p-confirmDialog appendTo="body"></p-confirmDialog>
-
-</div>
-
-   <p-dialog
+<p-dialog
   header="Spare Parts Details"
   [(visible)]="showDetails"
   [modal]="true"
-    appendTo="body"
+  appendTo="body"
   [style]="{ width: '40vw',height:'100vh' }"
   [breakpoints]="{ '960px': '95vw' }"
   [draggable]="false"
   [resizable]="false"
   (onHide)="closeDialog()"
->
+  >
 
-<app-sp-form
-   [selecteditem]="editingRepair || item"
-   [updatemode]="editingRepair !== null ? true : false"
-   pageType="waiting"
-  (saved)="onFormSaved()">
-</app-sp-form>
-
-
+  <app-sp-form
+    [selecteditem]="editingRepair || item"
+    [updatemode]="editingRepair !== null ? true : false"
+    pageType="waiting"
+    (saved)="onFormSaved()">
+  </app-sp-form>
 
 
 
 
-</p-dialog> 
+
+
+</p-dialog>
 
 
 
@@ -172,35 +151,35 @@
 
 <!-- Repair Info Table -->
 <!-- <div  class="mt-4">
-  <h5 class="text-sm font-semibold mb-2">Repair Info</h5>
+<h5 class="text-sm font-semibold mb-2">Repair Info</h5>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-    <div><b>Damage Part:</b> {{ repairInfo.damagePart }}</div>
-    <div><b>Problem Description:</b> {{ repairInfo.problemDescription }}</div>
-    <div><b>Available In House:</b> {{ repairInfo.availableInHouse ? 'Yes' : 'No' }}</div>
-    <div><b>Repairable In House:</b> {{ repairInfo.repairableInHouse ? 'Yes' : 'No' }}</div>
-    <div><b>Purchase New:</b> {{ repairInfo.purchaseNew ? 'Yes' : 'No' }}</div>
-    <div><b>Parts Priority:</b> {{ repairInfo.partsPriority }}</div>
-    <div><b>Root Cause:</b> {{ repairInfo.rootCause }}</div>
-  </div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+  <div><b>Damage Part:</b> {{ repairInfo.damagePart }}</div>
+  <div><b>Problem Description:</b> {{ repairInfo.problemDescription }}</div>
+  <div><b>Available In House:</b> {{ repairInfo.availableInHouse ? 'Yes' : 'No' }}</div>
+  <div><b>Repairable In House:</b> {{ repairInfo.repairableInHouse ? 'Yes' : 'No' }}</div>
+  <div><b>Purchase New:</b> {{ repairInfo.purchaseNew ? 'Yes' : 'No' }}</div>
+  <div><b>Parts Priority:</b> {{ repairInfo.partsPriority }}</div>
+  <div><b>Root Cause:</b> {{ repairInfo.rootCause }}</div>
+</div>
 
-  <h5 class="text-sm font-semibold mb-2">Spare Parts Requested</h5>
-  <p-table [value]="repairInfo.spareParts" [paginator]="false" [rows]="5" class="p-datatable-sm">
-    <ng-template pTemplate="header">
-      <tr>
-        <th>Part ID</th>
-        <th>Part Name</th>
-        <th>Quantity</th>
-      </tr>
-    </ng-template>
-    <ng-template pTemplate="body" let-part>
-      <tr>
-        <td>{{ part.partId }}</td>
-        <td>{{ part.partsName || 'N/A' }}</td>
-        <td>{{ part.qty }}</td>
-      </tr>
-    </ng-template>
-  </p-table>
+<h5 class="text-sm font-semibold mb-2">Spare Parts Requested</h5>
+<p-table [value]="repairInfo.spareParts" [paginator]="false" [rows]="5" class="p-datatable-sm">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Part ID</th>
+      <th>Part Name</th>
+      <th>Quantity</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-part>
+    <tr>
+      <td>{{ part.partId }}</td>
+      <td>{{ part.partsName || 'N/A' }}</td>
+      <td>{{ part.qty }}</td>
+    </tr>
+  </ng-template>
+</p-table>
 </div> -->
 
 
@@ -210,30 +189,29 @@
 
 
 
-  <!-- Projects Table -->
-<div class="relative overflow-x-auto rounded-lg border shadow-sm " *ngIf="repairInfo?.length > 0" >
-  <table class="min-w-full border-collapse text-sm">
-    <thead class="border-gray-100">
-      <tr>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Sl</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Requisition ID</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Damage Part</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Problem Description</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Available</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Repairable</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Purchase New</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Parts Priority</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Root Cause</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200"></th>
-      </tr>
-    </thead>
-    <tbody class="w-full">
-      <ng-container *ngIf="repairInfo?.length > 0; else noData" >
-      
-        <ng-container *ngFor="let repair of repairInfo; let i = index"  >
-       
-          <!-- Repair row -->
-            <tr class="w-full"> 
+<!-- Projects Table -->
+@if (repairInfo?.length > 0) {
+  <div class="relative overflow-x-auto rounded-lg border shadow-sm " >
+    <table class="min-w-full border-collapse text-sm">
+      <thead class="border-gray-100">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Sl</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Requisition ID</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Damage Part</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Problem Description</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Available</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Repairable</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Purchase New</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Parts Priority</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200">Root Cause</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider border-b border-gray-200"></th>
+        </tr>
+      </thead>
+      <tbody class="w-full">
+        @if (repairInfo?.length > 0) {
+          @for (repair of repairInfo; track repair; let i = $index) {
+            <!-- Repair row -->
+            <tr class="w-full">
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ i + 1 }} .</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.repairId }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.damagePart }}</td>
@@ -243,7 +221,8 @@
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.purchaseNew ? 'Yes' : 'No' }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.partsPriority }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.rootCause }} </td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-900" *ngIf="pageType!== 'DASHBOARD'">
+              @if (pageType!== 'DASHBOARD') {
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
                   <button
                     pButton
                     icon="pi pi-trash"
@@ -251,64 +230,59 @@
                     (click)="deleteRepair(repair.repairId)"
                     title="Delete"
                   ></button>
-
-
-                  
-                  <button
-                  *ngIf="hasAnyRejection(repair)"
-                  (click)="editRepair(repair)"
-                    pButton
-                    severity="secondary"
-                  size="small"
-                    icon="pi pi-pencil"
-                    class="p-button-sm p-button ml-4"
-                    
-                    title="Edit"
-                  ></button>
-              </td>
-            
-
+                  @if (hasAnyRejection(repair)) {
+                    <button
+                      (click)="editRepair(repair)"
+                      pButton
+                      severity="secondary"
+                      size="small"
+                      icon="pi pi-pencil"
+                      class="p-button-sm p-button ml-4"
+                      title="Edit"
+                    ></button>
+                  }
+                </td>
+              }
             </tr>
-        
             <!-- Spare parts nested row -->
-            <tr *ngIf="repair.spareParts?.length > 0">
-              <td colspan="7" class="px-6 py-2">
-                <div class=" p-3 rounded-lg">
-                  <h6 class="text-xs font-semibold mb-2">Spare Parts</h6>
-                  <table class="min-w-full  border">
-                    <thead >
-                      <tr>
-                        <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase border-b border-gray-200">Part Name</th>
-                        <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase border-b border-gray-200">Part ID</th>
-                        <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase border-b border-gray-200">Quantity</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let sp of repair.spareParts" class="hover:bg-100">
-                        <td class="px-3 py-1 text-sm text-900">{{ sp.partsName }}</td>
-                        <td class="px-3 py-1 text-sm text-900">{{ sp.partId }}</td>
-                        <td class="px-3 py-1 text-sm text-900">{{ sp.qty }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>
-      
-        </ng-container>
- 
-      </ng-container>
+            @if (repair.spareParts?.length > 0) {
+              <tr>
+                <td colspan="7" class="px-6 py-2">
+                  <div class=" p-3 rounded-lg">
+                    <h6 class="text-xs font-semibold mb-2">Spare Parts</h6>
+                    <table class="min-w-full  border">
+                      <thead >
+                        <tr>
+                          <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase border-b border-gray-200">Part Name</th>
+                          <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase border-b border-gray-200">Part ID</th>
+                          <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase border-b border-gray-200">Quantity</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (sp of repair.spareParts; track sp) {
+                          <tr class="hover:bg-100">
+                            <td class="px-3 py-1 text-sm text-900">{{ sp.partsName }}</td>
+                            <td class="px-3 py-1 text-sm text-900">{{ sp.partId }}</td>
+                            <td class="px-3 py-1 text-sm text-900">{{ sp.qty }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        } @else {
+          <tr>
+            <td colspan="7" class="px-6 py-4 text-center text-sm text-500">No data available.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
 
 
-      <ng-template #noData>
-        <tr>
-          <td colspan="7" class="px-6 py-4 text-center text-sm text-500">No data available.</td>
-        </tr>
-      </ng-template>
-    </tbody>
-  </table>
-</div>
-
-          
 
 

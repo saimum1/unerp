@@ -1,6 +1,6 @@
 import {Component, computed, ElementRef, inject, model, OnInit, signal, ViewChild} from '@angular/core';
 import {Route, Router, RouterModule} from '@angular/router';
-import {CommonModule} from '@angular/common';
+
 import {StyleClassModule} from 'primeng/styleclass';
 import {LayoutService} from '@/layout/service/layout.service';
 import {AppBreadcrumb} from './app.breadcrumb';
@@ -28,7 +28,7 @@ interface NotificationsBars {
 @Component({
     selector: '[app-topbar]',
     standalone: true,
-    imports: [RouterModule, CommonModule, FormsModule, StyleClassModule, AppBreadcrumb, InputTextModule, ButtonModule, IconFieldModule, InputIconModule, RippleModule, BadgeModule, OverlayBadgeModule, AvatarModule, Dialog, ProfileComponent],
+    imports: [RouterModule, FormsModule, StyleClassModule, AppBreadcrumb, InputTextModule, ButtonModule, IconFieldModule, InputIconModule, RippleModule, BadgeModule, OverlayBadgeModule, AvatarModule, Dialog, ProfileComponent],
     template: `
         <div class="layout-topbar">
             <div class="topbar-left">

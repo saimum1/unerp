@@ -2,12 +2,12 @@ import { Component, Input, OnChanges, SimpleChange, SimpleChanges, Output, Event
 import { Form } from '@angular/forms';
 import { FieldsetModule } from 'primeng/fieldset';
 import { FormDataModel } from '../missing-and-extra/missing-and-extra';
-import { NgFor, CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-missing-and-extra-list',
-    imports: [FieldsetModule, NgFor, CommonModule, ButtonModule],
+    imports: [FieldsetModule, CommonModule, ButtonModule],
     templateUrl: './missing-and-extra-list.html',
     styleUrl: './missing-and-extra-list.scss'
 })

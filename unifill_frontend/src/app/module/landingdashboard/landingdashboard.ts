@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 
 interface DashboardCard {
@@ -14,7 +14,7 @@ interface DashboardCard {
 @Component({
   selector: 'app-landingdashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './landingdashboard.html',
   styleUrl: './landingdashboard.scss'
 })

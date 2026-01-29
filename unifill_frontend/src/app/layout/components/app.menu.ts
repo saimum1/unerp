@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router, RouterModule } from '@angular/router';
 import { AppMenuitem } from './app.menuitem';
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
@@ -7,15 +7,19 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 @Component({
     selector: '[app-menu]',
     standalone: true,
-    imports: [CommonModule, AppMenuitem, RouterModule],
+    imports: [AppMenuitem, RouterModule],
     template: `
         <ul class="layout-menu">
-            <ng-container *ngFor="let item of filteredMenu(); let i = index">
-                <li app-menuitem *ngIf="!item.separator" [item]="item" [index]="i" [root]="true"></li>
-                <li *ngIf="item.separator" class="menu-separator"></li>
-            </ng-container>
+          @for (item of filteredMenu(); track item; let i = $index) {
+            @if (!item.separator) {
+              <li app-menuitem [item]="item" [index]="i" [root]="true"></li>
+            }
+            @if (item.separator) {
+              <li class="menu-separator"></li>
+            }
+          }
         </ul>
-    `
+        `
 })
 export class AppMenu {
     private userStore = inject(UserStore);

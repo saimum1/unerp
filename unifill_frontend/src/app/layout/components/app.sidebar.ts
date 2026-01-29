@@ -3,31 +3,33 @@ import { AppMenu } from './app.menu';
 import { LayoutService } from '@/layout/service/layout.service';
 import { RouterModule } from '@angular/router';
 import { AppTopbar } from '@/layout/components/app.topbar';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
     selector: '[app-sidebar]',
     standalone: true,
-    imports: [CommonModule, AppMenu, RouterModule, AppTopbar],
+    imports: [AppMenu, RouterModule, AppTopbar],
     template: ` <div class="layout-sidebar" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
-        <div class="sidebar-header">
+          <div class="sidebar-header">
             <a class="logo" [routerLink]="['/']">
-                <!-- <img class="logo-image w-121" src="assets/images/unifillgrouplogo.png" alt="logo" /> -->
-                <span class="app-name">
-                    
-                <img src="assets/images/unifillgrouplogo.png" alt="logo" class="inline-block w-[100%] h-6 "/>    
+              <!-- <img class="logo-image w-121" src="assets/images/unifillgrouplogo.png" alt="logo" /> -->
+              <span class="app-name">
+        
+                <img src="assets/images/unifillgrouplogo.png" alt="logo" class="inline-block w-[100%] h-6 "/>
                 <!-- Unifill -->
-            </span>
-                </a
-            >
-            <button class="layout-sidebar-anchor z-2" type="button" (click)="anchor()"></button>
-        </div>
-
-        <div #menuContainer class="layout-menu-container">
-            <div app-menu></div>
-        </div>
-        <div app-topbar *ngIf="isHorizontal() && !layoutService.isMobile()"></div>
-    </div>`
+              </span>
+              </a
+              >
+              <button class="layout-sidebar-anchor z-2" type="button" (click)="anchor()"></button>
+            </div>
+        
+            <div #menuContainer class="layout-menu-container">
+              <div app-menu></div>
+            </div>
+            @if (isHorizontal() && !layoutService.isMobile()) {
+              <div app-topbar></div>
+            }
+          </div>`
 })
 export class AppSidebar {
     timeout: any = null;
