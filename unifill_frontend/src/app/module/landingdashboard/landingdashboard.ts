@@ -63,6 +63,7 @@ export class Landingdashboard implements OnInit {
     if (name.toLowerCase().includes('machine')) return '📈';
     if (name.toLowerCase().includes('check')) return '📊';
     if (name.toLowerCase().includes('user')) return '👥';
+    if (name.toLowerCase().includes('finbit')) return '$';
     return '⚙️';
   }
 
@@ -70,7 +71,7 @@ export class Landingdashboard implements OnInit {
     if (name.toLowerCase().includes('machine')) return '/machine';
     if (name.toLowerCase().includes('check')) return '/bomcheck';
     if (name.toLowerCase().includes('user')) return '/user';
-    if (name.toLowerCase().includes('yarn')) return '/yarn';
+    if (name.toLowerCase().includes('finbit')) return '/finbit';
     return '/';
   }
 }

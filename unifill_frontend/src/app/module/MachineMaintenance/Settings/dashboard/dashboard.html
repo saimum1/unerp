@@ -41,7 +41,7 @@
                 <tr>
                     <td>{{ r.UnitName }}</td>
                     <td>
-                        <a style="color: red; text-decoration: underline"  (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
+                        <a style="color: red; text-decoration: underline;cursor: pointer;"  (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
                     </td>
                     <td class="text-red-600">{{ getDownTimeString(r.TotalDownTimeMinutes) }}</td>
                 </tr>
@@ -189,3 +189,6 @@
 <p-dialog header="" [(visible)]="showMachineOneDetails" [modal]="true" [style]="{ width: '90vw' }" [breakpoints]="{ '960px': '95vw' }" [draggable]="false" [resizable]="false" (onHide)="this.showMachineOneDetails = false" styleClass="rounded-xl">
     <app-approvalpage [approvalType]="'DASHBOARD'" [selectedcompid]="selectedcompid"></app-approvalpage>
 </p-dialog>
+
+
+<app-uniloader *ngIf="loading"></app-uniloader>

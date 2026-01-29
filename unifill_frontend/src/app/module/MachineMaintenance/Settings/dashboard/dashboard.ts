@@ -21,6 +21,7 @@ import { RepairTicketI } from '../../waiting-machine/waiting-machine';
 import { Dialog } from "primeng/dialog";
 import { MachineDetails } from "../../machine-details/machine-details";
 import { MachineDetailsVM } from '../../inprogress-machine/inprogress-machine';
+import { Uniloader } from "@/elements/cloader/uniloader/uniloader";
 
 
 @Component({
@@ -28,7 +29,7 @@ import { MachineDetailsVM } from '../../inprogress-machine/inprogress-machine';
   imports: [CommonModule, Csloader, TableModule, DatePicker, FormsModule,
     InputTextModule,
     IconFieldModule,
-    InputIconModule, Approvalpage, ChartModule, Button, Dialog, MachineDetails],
+    InputIconModule, Approvalpage, ChartModule, Button, Dialog, MachineDetails, Uniloader],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

@@ -270,11 +270,42 @@ export class AppMenu {
                             label: 'NOC Pending List',
                             icon: 'pi pi-fw pi-clock',
                             permissionKey: 'nocform', // Add permission key
-                            routerLink: ['/yarn/nocform'],
+                            routerLink: ['/yarn/nocpendinglist'],
                             command: () => {
                                 this.userStore.setCurrentMenu('nocform');
                             }
                         },
+                       
+                    ]
+                }
+            ]
+        },
+
+
+
+        // Finbit menu items
+        
+ 
+
+           {
+            label: '',
+            icon: 'pi pi-th-large',
+            items: [
+                {
+                    label: 'FintBit',
+                    icon: 'pi pi-fw pi-comment',
+                    // permissionKey: 'user-management', // Add permission key
+                    items: [
+                        {
+                            label: 'Style Wise NOC',
+                            icon: 'pi pi-fw pi-pen-to-square',
+                            permissionKey: 'calender', // Add permission key
+                            routerLink: ['/finbit/nocform'],
+                            command: () => {
+                                this.userStore.setCurrentMenu('calender');
+                            }
+                        },
+                       
                        
                     ]
                 }

@@ -66,6 +66,7 @@ builder.Services.AddScoped<DapperService>();
 builder.Services.AddScoped<SparePartsService>();
 builder.Services.AddScoped<DashboardService>();
 builder.Services.AddScoped<FileUploadService>();
+builder.Services.AddScoped<NocPendingandStyleService>();
 
 
 

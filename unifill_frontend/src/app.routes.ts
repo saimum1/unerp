@@ -188,6 +188,32 @@ export const appRoutes: Routes = [
                 path: 'nocform',
                 loadComponent: () => import('@/module/YarnRequisition/nocform/nocform').then((c) => c.Nocform),
                 data: { breadcrumb: 'Style Wise Yarn & (RM) NOC' }
+            },
+             {
+                path: 'nocpendinglist',
+                loadComponent: () => import('@/module/YarnRequisition/nocpendinglist/nocpendinglist').then((c) => c.Nocpendinglist),
+                data: { breadcrumb: 'NOC Pending List' }
+            }
+        ]
+    },
+
+
+
+        {
+        path: 'finbit',
+        component: AppLayout,
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard],
+        children: [
+            {
+                path: 'nocform',
+                loadComponent: () => import('@/module/YarnRequisition/nocform/nocform').then((c) => c.Nocform),
+                data: { breadcrumb: 'Style Wise Yarn & (RM) NOC' }
+            },
+             {
+                path: 'nocpendinglist',
+                loadComponent: () => import('@/module/YarnRequisition/nocpendinglist/nocpendinglist').then((c) => c.Nocpendinglist),
+                data: { breadcrumb: 'NOC Pending List' }
             }
         ]
     },
