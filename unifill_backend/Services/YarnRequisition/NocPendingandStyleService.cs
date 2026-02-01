@@ -27,14 +27,43 @@ namespace garmentsiq.Services
             _logger.LogInformation("Fetching NocPendingList data");
 
 string sql = @"
-   SELECT 
-    StlCode, 
-    OrderType,
-    OrderMotherCompany,
-    smvZipper,
-    smvbtn
-FROM VW_StyleMaster
-ORDER BY StlCode DESC;
+SELECT 
+    sm.StlCode, 
+    sm.StlDesc AS Style,
+    sm.PkD AS KnittStartDate,
+    sm.Bur_Name AS BuyerName,
+        yrm.RequisitionDate as RequisitionDate, 
+
+    (SELECT ISNULL(SUM(POQty), 1)
+     FROM MC01.dbo.tbl_Merstlpo
+     WHERE StlID = sm.StlCode
+       AND PONo <> '-') AS pottlqty,
+
+    (SELECT MIN(ExftyNew)
+     FROM MC01.dbo.tbl_Merstlpo AS tbl_Merstlpo_3
+     WHERE StlID = sm.StlCode
+       AND PONo <> '-') AS ExftyNew,
+
+    (SELECT MAX(ExftyNew)
+     FROM MC01.dbo.tbl_Merstlpo AS tbl_Merstlpo_2
+     WHERE StlID = sm.StlCode
+       AND PONo <> '-') AS lastExftyNew,
+
+    yrm.status AS NocStatus
+
+FROM [Planning_NW].[dbo].[VW_StyleMaster] sm
+
+LEFT JOIN [Planning_NW].[dbo].[YarnRequisitionMaster] yrm
+    ON yrm.StyleCode = sm.StlCode
+
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM YarnNocList yn
+    WHERE yn.StyleCode = sm.StlCode
+)
+
+ORDER BY sm.StlCode DESC;
+
 
 ";
 

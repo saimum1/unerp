@@ -1,4 +1,8 @@
 export function computeAging(createdDate: string, repairEndTime?: string): string {
+    if (!createdDate) {
+        return '';
+    }
+
     const start = new Date(createdDate).getTime();
     const end = repairEndTime ? new Date(repairEndTime).getTime() : Date.now();
 
