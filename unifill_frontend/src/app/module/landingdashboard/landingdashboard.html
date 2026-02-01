@@ -23,6 +23,7 @@
         tabindex="0"
         (keydown.enter)="navigateTo(card)"
         (keydown.space)="navigateTo(card)">
+        
         <div class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
           [style.background]="'linear-gradient(135deg, ' + card.color + '15, ' + card.color + '05)'">
         </div>
@@ -41,7 +42,20 @@
             [style.background]="'linear-gradient(135deg, ' + card.color + '30, transparent)'">
           </div>
         </div>
+
+      <div
+        class="absolute bottom-3 left-3 text-sm opacity-90 
+              transition-all duration-300
+              group-hover:opacity-100 group-hover:scale-110
+              pointer-events-none"
+        [style.color]="card.color">
+        🔗
+      </div>
+
+
+
       </div>
     }
   </div>
+  
 </div>
