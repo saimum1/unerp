@@ -64,6 +64,15 @@ export class Approvalpage {
         { label: 'Approved', value: 'APPROVED' },
         { label: 'Rejected', value: 'REJECTED' }
     ];
+
+    actionOptions = [
+        { label: 'Approval Status', value: 'APPS' },
+        { label: 'Download', value: 'DOWNLOAD' },
+        { label: 'Edit', value: 'EDIT' },
+        { label: 'Delete', value: 'DELETE' },
+        { label: 'Parts Info', value: 'PARTS_INFO' },
+        { label: 'Parts Recieve', value: 'PARTS_RECIEVE' },
+    ];
     private apiUrl = environment.productionApiUrl;
     repairInfo: any | null = null; // will store the response from backend
     showDetails = false;
@@ -81,7 +90,7 @@ export class Approvalpage {
 
     unitOptions: any[] = [];
 
-
+    showsparepartdialog = false;
 
 
 
@@ -130,6 +139,31 @@ originalRepairInfo: any[] = [];
         this.loadRepairInfo();
         this.loadUnits();
     }
+
+
+
+    getActionOptionsByRole(approvalType: string): any[] {
+
+  switch (approvalType) {
+
+    case 'TECH_IN_CHARGE':
+      return this.actionOptions.filter(a =>
+        ['APPS', 'DOWNLOAD', 'EDIT', 'PARTS_INFO'].includes(a.value)
+      );
+
+    case 'STORE_OFFICER':
+      return this.actionOptions.filter(a =>
+        ['PARTS_INFO'].includes(a.value)
+      );
+
+ 
+
+
+    default:
+      return [];
+  }
+}
+
 
     formatDateTimeLocal(date: string | Date): string {
         if (!date) return this.getCurrentDateTimeLocal(); // fallback to now if null
@@ -287,6 +321,29 @@ originalRepairInfo: any[] = [];
         return selected;
     }
 
+
+
+    onActionSelection(item: any, event: Event | any) {
+        const status = (event.target as HTMLSelectElement).value;
+        if (!status) return;
+
+        switch (status) {
+            case 'EDIT':
+                this.openSpareParts(item);
+                break;
+            case 'DOWNLOAD':
+                this.openReport(item);
+                break;
+            case 'APPS':
+                this.openApprovalDetails(item);  
+                break;
+            case 'PARTS_INFO':
+                this.openStoreForm(item);  
+                break;      
+        }
+        
+    }
+
     onApprovalChange(item: any, event: Event | any) {
         const status = (event.target as HTMLSelectElement).value;
         if (!status) return;
@@ -334,6 +391,8 @@ originalRepairInfo: any[] = [];
 
 
 
+
+      
         
 
 
@@ -714,6 +773,10 @@ originalRepairInfo: any[] = [];
 
 
 
+    openSpareParts(repair: any) {       
+        this.selectedRepair = repair;
+        this.showsparepartdialog = true;
+    }
 
 
 

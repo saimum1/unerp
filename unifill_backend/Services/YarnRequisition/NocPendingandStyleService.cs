@@ -15,10 +15,6 @@ namespace garmentsiq.Services
             _dapper = dapper;
             _logger = logger;
         }
-
-        /// <summary>
-        /// Get noc pending list data (no DTO, raw dynamic)
-        /// </summary>
         public async Task<IEnumerable<dynamic>> GetNocPendingListAsync(
             string? stlCode = null,
             int? buyerId = null,

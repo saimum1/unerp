@@ -17,6 +17,7 @@ import { Dialog } from "primeng/dialog";
 import {  SpForm } from "../sp-form/sp-form";
 import { TableModule } from "primeng/table";
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+import { CommonModule } from '@angular/common';
 
 export interface MachineDetailsVM {
   compId?: number;
@@ -42,7 +43,7 @@ export interface MachineDetailsVM {
 @Component({
   selector: 'app-machine-details',
   standalone: true,
-  imports: [ButtonModule, ConfirmDialog, SpForm, Dialog, TableModule],
+  imports: [ButtonModule, ConfirmDialog, SpForm, Dialog, TableModule,CommonModule], 
   providers: [ConfirmationService],
   templateUrl: './machine-details.html'
 })
