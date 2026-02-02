@@ -99,7 +99,7 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ i + 1 }}.</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.repairId }}</td>
 
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compId }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compId === 0? '-' : repair.compId }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compliandetails?.machineDetails?.machineCode }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ repair.aging }}</td>
