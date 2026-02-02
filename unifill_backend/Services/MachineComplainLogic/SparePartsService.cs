@@ -1,4 +1,5 @@
 using Dapper;
+using DocumentFormat.OpenXml.Drawing.Charts;
 using garmentsiq.DapperConnection;
 using garmentsiq.Dto;
 using garmentsiq.Models;
@@ -87,13 +88,14 @@ namespace garmentsiq.Services
                 // Insert into RepairInfo table and get the inserted RepairId
                 string repairSql = @"
             INSERT INTO RepairInfo
-                (CompId, DamagePart, ProblemDescription, AvailableInHouse, RepairableInHouse, PurchaseNew, PartsPriority, RootCause, ReqDate, IsActive, CrDt, CrBy,Status ,DGMApvStatus,PMApvStatus,TechnicalManagerAppStatus,TechInChargeAppStatus,TechnicalOfficerAppStatus)
+                (CompId, DamagePart, ProblemDescription, AvailableInHouse, RepairableInHouse, PurchaseNew, PartsPriority, RootCause, ReqDate, IsActive, CrDt, CrBy,Status ,DGMApvStatus,PMApvStatus,TechnicalManagerAppStatus,TechInChargeAppStatus,TechnicalOfficerAppStatus ,MachineID)
             OUTPUT INSERTED.RepairId
             VALUES 
-                (@CompId, @DamagePart, @ProblemDescription, @AvailableInHouse, @RepairableInHouse, @PurchaseNew, @PartsPriority, @RootCause, GETDATE(), 1, GETDATE(), @UserId,@Status,'PENDING','PENDING','PENDING','PENDING','PENDING');
+                (@CompId, @DamagePart, @ProblemDescription, @AvailableInHouse, @RepairableInHouse, @PurchaseNew, @PartsPriority, @RootCause, GETDATE(), 1, GETDATE(), @UserId,@Status,'PENDING','PENDING','PENDING','PENDING','PENDING',@MachineID);
         ";
 
                 // This will return the generated RepairId
+                
                 var repairId = await _dapper.QueryFirstOrDefaultAsync<int>(
                     repairSql,
                     Data.DatabaseConnectionName.Maintenance,
@@ -108,7 +110,8 @@ namespace garmentsiq.Services
                         dto.PartsPriority,
                         dto.RootCause,
                         UserId = dto.UserId,
-                        Status = "Waiting"
+                        Status = "Waiting",
+                        MachineID = dto.MachineID
                     }
                 );
 
@@ -745,62 +748,130 @@ namespace garmentsiq.Services
                 // =========================
                 // 2. Base Repair query
                 // =========================
-                var repairSql = new StringBuilder(@"
-            SELECT 
-                RepairId,
-                CompId,
-                DamagePart,
-                ProblemDescription,
-                AvailableInHouse,
-                RepairableInHouse,
-                PurchaseNew,
-                PartsPriority,
-                RootCause,
-                PMApvStatus,
-                PMApvDt,
-                PMUserId,
-                DGMApvStatus,
-                DGMApvDt,
-                DGMUserId,
-                IsReceived,
-                RecvDt,
-                TechInChargeId,
-                Status,
-                TechInChargeAppStatus,
-                TechInChargeAppDate,
-                TechnicalOfficerAppStatus,
-                TechnicalOfficerAppDate,
-                TechnicalOfficerAppId,
-                TechnicalManagerAppStatus,
-                TechnicalManagerAppDate,
-                TechnicalManagerAppId,
-                CrDt,
-                CrBy,
-                EditDt,
-                EditBy,
-                StoreDeliveryChallanNo, 
-                StoreDeliveryDate,
-                StoreSPIssuedPerson,
-                StoreissueCreatedById,
-                 IsReceived ,
-                RecvDt ,
-                RecvPersonId ,
-                DGMRejectDate ,
-                DGMremarks ,
+        //         var repairSql = new StringBuilder(@"
+        //     SELECT 
+        //         RepairId,
+        //         CompId,
+        //         DamagePart,
+        //         ProblemDescription,
+        //         AvailableInHouse,
+        //         RepairableInHouse,
+        //         PurchaseNew,
+        //         PartsPriority,
+        //         RootCause,
+        //         PMApvStatus,
+        //         PMApvDt,
+        //         PMUserId,
+        //         DGMApvStatus,
+        //         DGMApvDt,
+        //         DGMUserId,
+        //         IsReceived,
+        //         RecvDt,
+        //         TechInChargeId,
+        //         Status,
+        //         TechInChargeAppStatus,
+        //         TechInChargeAppDate,
+        //         TechnicalOfficerAppStatus,
+        //         TechnicalOfficerAppDate,
+        //         TechnicalOfficerAppId,
+        //         TechnicalManagerAppStatus,
+        //         TechnicalManagerAppDate,
+        //         TechnicalManagerAppId,
+        //         CrDt,
+        //         CrBy,
+        //         EditDt,
+        //         EditBy,
+        //         StoreDeliveryChallanNo, 
+        //         StoreDeliveryDate,
+        //         StoreSPIssuedPerson,
+        //         StoreissueCreatedById,
+        //          IsReceived ,
+        //         RecvDt ,
+        //         RecvPersonId ,
+        //         DGMRejectDate ,
+        //         DGMremarks ,
 
-                PMRejectDate ,
-                PMremarks ,
+        //         PMRejectDate ,
+        //         PMremarks ,
 
-                TechnicalOfficerRejectDate ,
-                TechnicalOfficerremarks ,
+        //         TechnicalOfficerRejectDate ,
+        //         TechnicalOfficerremarks ,
 
-                TechnicalManagerRejectDate ,
-                TechnicalManagerremarks,
+        //         TechnicalManagerRejectDate ,
+        //         TechnicalManagerremarks,
 
-                TechInChargeRejectDate ,
-                TechInChargeremarks 
-            FROM RepairInfo
-            WHERE IsActive = 1
+        //         TechInChargeRejectDate ,
+        //         TechInChargeremarks ,
+        //         machineID
+        //     FROM RepairInfo
+        //     WHERE IsActive = 1
+        // ");
+
+
+ 
+               var repairSql = new StringBuilder(@"
+           SELECT 
+    r.RepairId,
+    r.CompId,
+    r.DamagePart,
+    r.ProblemDescription,
+    r.AvailableInHouse,
+    r.RepairableInHouse,
+    r.PurchaseNew,
+    r.PartsPriority,
+    r.RootCause,
+    r.PMApvStatus,
+    r.PMApvDt,
+    r.PMUserId,
+    r.DGMApvStatus,
+    r.DGMApvDt,
+    r.DGMUserId,
+    r.IsReceived,
+    r.RecvDt,
+    r.TechInChargeId,
+    r.Status,
+    r.TechInChargeAppStatus,
+    r.TechInChargeAppDate,
+    r.TechnicalOfficerAppStatus,
+    r.TechnicalOfficerAppDate,
+    r.TechnicalOfficerAppId,
+    r.TechnicalManagerAppStatus,
+    r.TechnicalManagerAppDate,
+    r.TechnicalManagerAppId,
+    r.CrDt,
+    r.CrBy,
+    r.EditDt,
+    r.EditBy,
+    r.StoreDeliveryChallanNo, 
+    r.StoreDeliveryDate,
+    r.StoreSPIssuedPerson,
+    r.StoreissueCreatedById,
+    r.RecvPersonId,
+    r.DGMRejectDate,
+    r.DGMremarks,
+    r.PMRejectDate,
+    r.PMremarks,
+    r.TechnicalOfficerRejectDate,
+    r.TechnicalOfficerremarks,
+    r.TechnicalManagerRejectDate,
+    r.TechnicalManagerremarks,
+    r.TechInChargeRejectDate,
+    r.TechInChargeremarks,
+    r.MachineID,
+
+    m.MachineCode
+
+FROM RepairInfo r
+
+OUTER APPLY (
+    SELECT TOP 1 
+        m.MachineCode
+    FROM Machine m
+    WHERE m.MachineID = r.MachineID
+) m
+
+WHERE r.IsActive = 1
+
         ");
 
                 // =========================

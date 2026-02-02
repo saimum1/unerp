@@ -46,7 +46,7 @@
                     <p-button pButton icon="pi pi-trash" label="Clear Filters" severity="danger" (click)="clearFilters()"></p-button>
                 </div>
                 <!-- <div style="width: 20%;display: flex; justify-content: flex-end;"> -->
-                <p-button *ngIf="this.approvalType === 'TECH_IN_CHARGE'" pButton icon="pi-file-plus" label="Spare Parts" severity="info" (click)="showsparepartdialog = true"> </p-button>
+                <p-button *ngIf="this.approvalType === 'TECH_IN_CHARGE'" pButton icon="pi pi-file-plus" label="Spare Parts" severity="info" (click)="showsparepartdialog = true"> </p-button>
                 <!-- </div> -->
             </div>
         </ng-template>
@@ -100,7 +100,7 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.repairId }}</td>
 
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compId === 0? '-' : repair.compId }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compliandetails?.machineDetails?.machineCode }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.machineCode  }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ repair.aging }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.damagePart }}</td>

@@ -25,6 +25,7 @@ export interface MachineDetailsVM {
   zone: string;
   GG: string;
   machineId: string;
+  machineCode: string;
   mcBrand: string;
   factorySerial: string;
   issueType: string;

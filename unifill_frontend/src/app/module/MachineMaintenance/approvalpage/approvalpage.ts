@@ -521,6 +521,7 @@ originalRepairInfo: any[] = [];
 
     onFormsaved() {
         this.showRejectForm = false;
+        this.showsparepartdialog = false;
         this.loadRepairInfo();
     }
 

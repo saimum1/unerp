@@ -40,6 +40,7 @@ export interface MachineDetailsVM {
   zone: string;
   GG: string;
   machineId: string;
+  machineCode: string; 
   mcBrand: string;
   factorySerial: string;
   issueType: string;
@@ -135,7 +136,8 @@ export class InProgressMachine implements OnInit {
     zone: item.zoneName ?? 'N/A',
 
     GG: item.gauge ?? 'N/A',
-    machineId: item.machineCode ?? item.machineId?.toString() ?? 'N/A',
+    machineId: item.machineId?.toString() ?? 'N/A',
+    machineCode: item.machineCode ?? 'N/A',
     mcBrand: item.brand ?? 'N/A',
     factorySerial: item.internalSlNo ?? 'N/A',
 

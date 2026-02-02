@@ -26,6 +26,10 @@ namespace garmentsiq.Dto
         public bool PurchaseNew { get; set; }
         public string? PartsPriority { get; set; }
         public string? RootCause { get; set; }
+        public int MachineID { get; set; }
+        public string? MachineName { get; set; }
+        public string? MachineCode { get; set; }
+        public string? MachineType { get; set; }
 
 
             public string? PMApvStatus { get; set; }

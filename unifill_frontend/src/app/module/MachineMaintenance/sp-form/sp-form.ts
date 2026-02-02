@@ -443,6 +443,7 @@ export interface RepairInfoDTO {
   compId: number;
   damagePart: string;
   problemDescription: string;
+  machineId: string; 
   availableInHouse: boolean;
   repairableInHouse: boolean;
   purchaseNew: boolean;
@@ -541,6 +542,7 @@ export class SpForm implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['selecteditem'] && this.selecteditem) {
+      console.log("selecteddataforspareparts",this.selecteditem)
       this.bindSelectedItem(this.selecteditem);
     }
   }
@@ -561,7 +563,7 @@ export class SpForm implements OnInit, OnChanges {
 
       unitId: tech ? [null, Validators.required] : [null],
       zoneId: tech ? [null, Validators.required] : [null],
-      machineId: tech ? [null, Validators.required] : [null],
+      machineId:  [null, Validators.required] ,
 
       damagePart: [null, Validators.required],
       problemDescription: [null, Validators.required],
@@ -675,7 +677,7 @@ export class SpForm implements OnInit, OnChanges {
   private bindSelectedItem(item: any) {
 
     this.unitDisplay = item.unit ?? '';
-    this.machineDisplay = item.machineId ?? '';
+    this.machineDisplay = item.machineCode ?? '';
 
     this.SpForm.patchValue({
       damagePart: item.damagePart ?? null,
@@ -684,7 +686,8 @@ export class SpForm implements OnInit, OnChanges {
       repairableInHouse: item.repairableInHouse ?? null,
       purchaseNew: item.purchaseNew ?? null,
       partsPriority: item.partsPriority ?? null,
-      rootCause: item.rootCause ?? null
+      rootCause: item.rootCause ?? null,
+      machineId: item.machineId ?? null
     });
 
     this.sparePartsArray.clear();
@@ -717,10 +720,15 @@ export class SpForm implements OnInit, OnChanges {
     }
 
     const payload: RepairInfoDTO = {
+         ...this.SpForm.value,
       compId: this.selecteditem?.compId ?? 0,
       userId: this.user?.id,
-      ...this.SpForm.value
+      // machineId: this.selecteditem?.machineId,
+   
     };
+
+
+    console.log("payload for sparepart creation",payload,this.selecteditem,this.selecteditem?.machineId)
 
     const req$ = this.selecteditem?.repairId
       ? this.http.put(`${this.api}/api/v1/spareparts/${this.selecteditem.repairId}`, payload)
