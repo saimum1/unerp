@@ -53,6 +53,7 @@ export class RegisterUserComponent implements OnInit {
   userTypeOptions: any[] = [
     {label: 'Operator', value: 'OPERATOR'},
     {label: 'Technician', value: 'TECHNICIAN'},
+    {label: 'SUPER ADMIN', value: 'SUPER_ADMIN'},
   ];
 
   @Input() selectedata: any = {};
@@ -147,6 +148,17 @@ export class RegisterUserComponent implements OnInit {
 
   submitUser() {
     this.submitted = true;
+
+  if (this.userStore?.user()?.user?.userType !== 'SUPER_ADMIN') {
+    if (!this.user.roleid) {
+      this.messageService.add({
+        severity: 'warn',
+        summary: 'Validation',
+        detail: 'Please select Role'
+      });
+      return;
+    }
+  }
 
     // Check required fields
     if (!this.user.userCode || !this.user.email || (!this.updatemode && !this.user.password) || !this.user.fullName) {

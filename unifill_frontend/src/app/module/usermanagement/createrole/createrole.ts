@@ -46,12 +46,16 @@ export class createrole implements OnInit {
         PermissionGroupId: ''
     };
     projects: any[] = [];
+
+    
     // selectedProjectId: number | null = null;
     menus: any[] = [];
     updateMode = false;
     showLoader = false;
     apiUrl = environment.productionApiUrl;
     protected userStore = inject(UserStore);
+     usertype=this.userStore?.user()?.user?.userType || '';
+     allowedProjectIds = this.userStore?.user()?.userContext?.Projects?.map(p => p.Id) ?? [];
     constructor(
         private http: HttpClient,
         private messageService: MessageService
@@ -127,10 +131,30 @@ export class createrole implements OnInit {
         this.showLoader = true;
         this.http.get<{ data: GroupModel[] }>(`${this.apiUrl}/api/v1/permission-groups`).subscribe({
             next: (res) => {
-                console.log('this group from role', res);
-                this.groups = res?.data ?? [];
 
-                this.showLoader = false;
+                
+                console.log('this group from role', res);
+                
+                // this.groups = res?.data ?? [];
+
+                // this.showLoader = false;
+                             let groups = res?.data ?? [];
+          console.log("this group",res?.data,this.usertype,this.allowedProjectIds)
+        
+          if (this.usertype !== 'SUPER_ADMIN') {
+          const allowedIds = this.allowedProjectIds || [];
+
+                   groups.forEach(group => {
+            group.projects = (group.projects ?? []).filter(p => allowedIds.includes(p.projectId));
+          });
+
+          // Remove groups with no allowed projects
+          groups = groups.filter(group => (group.projects ?? []).length > 0);
+        }
+          // this.groups = res?.data ?? [];
+              this.groups = groups;
+        
+          this.showLoader = false;
             },
             error: (err) => {
                 console.error(err);

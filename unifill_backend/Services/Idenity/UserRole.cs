@@ -59,36 +59,109 @@ namespace garmentsiq.UserRole
 
 
         // GET ALL ROLES
-        public async Task<IEnumerable<UserRoleResponseDto>> GetAllRolesAsync()
-        {
-            try
-            {
-                const string sql = @"
-                    SELECT 
-                        Id,
-                        Guid,
-                        RoleName,
-                        ShortName,
-                        PermissionGroupId,
-                        Description,
-                        CreatedAt
-                    FROM UserRoles
-                    ORDER BY Id DESC;";
+        // public async Task<IEnumerable<UserRoleResponseDto>> GetAllRolesAsync()
+        // {
+        //     try
+        //     {
+        //         const string sql = @"
+        //             SELECT 
+        //                 Id,
+        //                 Guid,
+        //                 RoleName,
+        //                 ShortName,
+        //                 PermissionGroupId,
+        //                 Description,
+        //                 CreatedAt
+        //             FROM UserRoles
+        //             ORDER BY Id DESC;";
 
-                return await _dapper.QueryAsync<UserRoleResponseDto>(
-                    sql,
-                    DatabaseConnectionName.Maintenance
-                );
-            }
-            catch (Exception ex)
+        //         return await _dapper.QueryAsync<UserRoleResponseDto>(
+        //             sql,
+        //             DatabaseConnectionName.Maintenance
+        //         );
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         _logger.LogError(ex, "Error fetching user roles");
+        //         return Enumerable.Empty<UserRoleResponseDto>();
+        //     }
+        // }
+
+
+
+// Service method
+public async Task<IEnumerable<UserRoleResponseDto>> GetAllRolesAsync()
+{
+    try
+    {
+        const string sql = @"
+            SELECT 
+                ur.Id AS RoleId,
+                ur.Guid,
+                ur.RoleName,
+                ur.ShortName,
+                ur.PermissionGroupId,
+                ur.Description,
+                ur.CreatedAt,
+                pgp.ProjectId,
+                p.Name AS ProjectName
+            FROM UserRoles ur
+            LEFT JOIN PermissionGroupProjects pgp
+                ON ur.PermissionGroupId = pgp.PermissionGroupId
+            LEFT JOIN Projects p
+                ON p.Id = pgp.ProjectId
+            ORDER BY ur.Id DESC;";
+
+        // Query Dapper dynamically
+        var rows = await _dapper.QueryAsync<dynamic>(
+            sql,
+            DatabaseConnectionName.Maintenance
+        );
+
+        var roleDict = new Dictionary<int, UserRoleResponseDto>();
+
+        foreach (var row in rows)
+        {
+            // Cast dynamic properties explicitly
+            int roleId = (int)row.RoleId;
+
+            if (!roleDict.TryGetValue(roleId, out var role))
             {
-                _logger.LogError(ex, "Error fetching user roles");
-                return Enumerable.Empty<UserRoleResponseDto>();
+                role = new UserRoleResponseDto
+                {
+                    Id = roleId,
+                    Guid = (Guid)row.Guid,
+                    RoleName = row.RoleName?.ToString() ?? string.Empty,
+                    ShortName = row.ShortName?.ToString() ?? string.Empty,
+                    PermissionGroupId = ((int)row.PermissionGroupId).ToString(),
+                    Description = row.Description?.ToString() ?? string.Empty,
+                    CreatedAt = (DateTime)row.CreatedAt,
+                    Projects = new List<PermissionProjectDto>()
+                };
+
+                roleDict.Add(roleId, role);
+            }
+
+            // Add project if exists
+            if (row.ProjectId != null)
+            {
+                role.Projects.Add(new PermissionProjectDto
+                {
+                    ProjectId = (int)row.ProjectId,
+                    ProjectName = row.ProjectName?.ToString()
+                });
             }
         }
 
-
-
+        return roleDict.Values;
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error fetching user roles");
+        return Enumerable.Empty<UserRoleResponseDto>();
+    }
+}
+ 
 
 
 

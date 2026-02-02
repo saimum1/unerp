@@ -1,6 +1,7 @@
 using garmentsiq.DapperConnection;
 using garmentsiq.IdentityModels;
 using Microsoft.Extensions.Logging;
+using Sprache;
 using System.Threading.Tasks;
 
 namespace garmentsiq.IdentityServices
@@ -211,64 +212,114 @@ public async Task<(bool Success, string Message)> RegisterUserAsync(UserRegister
 
 
 
-      public async Task<IEnumerable<UserListDto>> GetListOfUser()
-            {
-                try
-                {
-                    string sql = @" SELECT 
-                        Id, 
-                        UserCode, 
-                        Email, 
-                        FullName, 
-                        PasswordHash as Password, 
-                        PhotoUrl, 
-                        PermissionGroupId , RoleId ,isActive, ZoneId, UnitId, UserType
-                    FROM userinfo"; 
+    //   public async Task<IEnumerable<UserListDto>> GetListOfUser()
+    //         {
+    //             try
+    //             {
+    //                 string sql = @" SELECT 
+    //                     Id, 
+    //                     UserCode, 
+    //                     Email, 
+    //                     FullName, 
+    //                     PasswordHash as Password, 
+    //                     PhotoUrl, 
+    //                     PermissionGroupId , RoleId ,isActive, ZoneId, UnitId, UserType
+    //                 FROM userinfo"; 
 
-                    var result = await _dapper.QueryAsync<UserListDto>(
-                        sql,
-                        Data.DatabaseConnectionName.Maintenance,
-                        null
-                    );  
+    //                 var result = await _dapper.QueryAsync<UserListDto>(
+    //                     sql,
+    //                     Data.DatabaseConnectionName.Maintenance,
+    //                     null
+    //                 );  
 
-                    return result;
-                } 
-                catch (Exception ex)
-                {
-                    _logger.LogError(ex, "Error fetching users");
-                    return Enumerable.Empty<UserListDto>();
-                }
-            }
+    //                 return result;
+    //             } 
+    //             catch (Exception ex)
+    //             {
+    //                 _logger.LogError(ex, "Error fetching users");
+    //                 return Enumerable.Empty<UserListDto>();
+    //             }
+    //         }
       
 
 
-    //    public async Task<bool> DeleteUserByCodeAsync(string userCode)
-    //     {
-    //         if (string.IsNullOrWhiteSpace(userCode))
-    //         {
-    //             _logger.LogWarning("DeleteUserByCodeAsync called with an empty userCode.");
-    //             return false;
-    //         }
+public async Task<IEnumerable<dynamic>> GetListOfUser(string userType, int roleId)
+{
+    try
+    {
+        _logger.LogInformation("Fetching users for UserType: {UserType}, RoleId: {RoleId}", userType, roleId);
+        string sql;
 
-    //         try
-    //         {
-    //             string sql = @"
-    //                 update userinfo set IsActive = 0 
-    //                 WHERE Id = @UserCode";
+        if (!string.IsNullOrEmpty(userType) && userType == "SUPER_ADMIN")
+        {
+            sql = @"SELECT 
+                        Id,
+                        UserCode,
+                        Email,
+                        FullName,
+                        PasswordHash as Password,
+                        PhotoUrl,
+                        PermissionGroupId,
+                        RoleId,
+                        IsActive,
+                        ZoneId,
+                        UnitId,
+                        UserType
+                    FROM userinfo";
+            
+            return await _dapper.QueryAsync<UserListDto>(
+                sql,
+                Data.DatabaseConnectionName.Maintenance,null
+            );
+        }
 
-    //             var rowsAffected = await _dapper.ExecuteAsync(
-    //                 sql, 
-    //                 Data.DatabaseConnectionName.Accessify, 
-    //                 new { UserCode = userCode });
+        // 🔹 Non-superadmin → only project-based users
+        sql = @"
+        
+SELECT DISTINCT
+    u.Id,
+    u.Guid,
+    u.UserCode,
+    u.Email,
+    u.FullName,
+    u.PasswordHash as Password,
+    u.PhotoUrl,
+    u.PermissionGroupId,
+    u.RoleId,
+    u.UnitId,
+    u.ZoneId,
+    u.IsActive,
+    u.UserType
+FROM userinfo u
+INNER JOIN UserRoles ur
+    ON ur.Id = u.RoleId
+INNER JOIN PermissionGroupProjects pgp
+    ON pgp.PermissionGroupId = ur.PermissionGroupId
+WHERE pgp.ProjectId IN
+(
+    SELECT pgp2.ProjectId
+    FROM UserRoles ur2
+    INNER JOIN PermissionGroupProjects pgp2
+        ON pgp2.PermissionGroupId = ur2.PermissionGroupId
+    WHERE ur2.Id   = @CurrentUserRoleId
+    and u.UserType != 'SUPER_ADMIN'
+);
 
-    //             return rowsAffected > 0;
-    //         }
-    //         catch (Exception ex)
-    //         {
-    //             _logger.LogError(ex, "An error occurred while attempting to delete user with UserCode: {UserCode}", userCode);
-    //             return false;
-    //         }
-    //     }
+
+                ";
+
+        return await _dapper.QueryAsync<UserListDto>(
+            sql,
+            Data.DatabaseConnectionName.Maintenance,
+            new {  CurrentUserRoleId = roleId }
+        );
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error fetching users");
+        return Enumerable.Empty<UserListDto>();
+    }
+}
 
 
 

@@ -52,9 +52,9 @@ public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
 
     
         [HttpGet("user")]
-        public async Task<IActionResult> GetUserList()
+        public async Task<IActionResult> GetUserList(    [FromQuery] string? userType, [FromQuery] int role)
         {
-            var result = await _registrationService.GetListOfUser();
+            var result = await _registrationService.GetListOfUser(userType == null ? "" : userType , role);
 
             if (result == null)
                 return StatusCode(500, new { success = false, message = "Failed to fetch users." });
@@ -67,7 +67,7 @@ public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
             });
         }
 
-
+ 
 
         [HttpDelete("user/{userCode}")]
         public async Task<IActionResult> DeleteUser(string userCode)

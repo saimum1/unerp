@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { DialogModule } from 'primeng/dialog';
@@ -10,6 +10,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 import { Csloader } from '@/elements/cloader/csloader/csloader';
 import { environment } from 'src/environments/environment';
 import { createrole } from "../createrole/createrole";
+import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 
 
 @Component({
@@ -31,6 +32,7 @@ import { createrole } from "../createrole/createrole";
 })
 export class Userrolelist implements OnInit {
 
+  userStore = inject(UserStore);
   apiUrl = environment.productionApiUrl;
   roles: any[] = [];
   selectedRole: any = null;
@@ -48,13 +50,33 @@ export class Userrolelist implements OnInit {
   }
 
   loadRoles() {
+        let usertype=this.userStore?.user()?.user?.userType || '';
+    const allowedProjectIds = this.userStore?.user()?.userContext?.Projects?.map(p => p.Id) ?? [];
     this.showLoader = true;
     this.http.get<any>(`${this.apiUrl}/api/v1/roles`)
       .subscribe({
         next: (res) => {
-          console.log("new role data",res)
-          this.roles = res?.data || [];
-          this.showLoader = false;
+          // console.log("new role data",res)
+          // this.roles = res?.data || [];
+          // this.showLoader = false;
+
+           const isSuperAdmin = usertype === 'SuperAdmin';
+      const allowedIds = allowedProjectIds || [];
+
+      let roles = res?.data ?? [];
+
+      if (!isSuperAdmin) {
+        // 1️⃣ Filter projects inside each role
+        roles.forEach((role: any) => {
+          role.projects = (role.projects ?? []).filter((p: any) => allowedIds.includes(p.projectId));
+        });
+
+        // 2️⃣ Remove roles with no projects left
+        roles = roles.filter((role : any) => (role.projects ?? []).length > 0);
+      }
+
+      this.roles = roles;
+      this.showLoader = false;
         },
         error: (err) => {
           console.error('Error fetching roles:', err);

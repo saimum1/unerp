@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { TableModule } from 'primeng/table';
@@ -13,6 +13,7 @@ import { environment } from 'src/environments/environment';
 import { Tooltip } from "primeng/tooltip";
 import { IconField } from "primeng/iconfield";
 import { InputIcon } from "primeng/inputicon";
+import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 
 @Component({
   selector: 'app-userlist',
@@ -36,12 +37,14 @@ import { InputIcon } from "primeng/inputicon";
 })
 export class Userlist implements OnInit {
 
+
   apiUrl = environment.productionApiUrl;
   users: any[] = [];
   selectedusers: any = null;
   showloader = false;
   showRegisterPopup: boolean = false;
-
+  userStore = inject(UserStore);
+ public user = this.userStore?.user();
 
   constructor(
     private http: HttpClient,
@@ -54,8 +57,16 @@ export class Userlist implements OnInit {
   }
 
   loadUsers() {
+    console.log("thisuser",this.user?.userContext)
+    let usertype=this.user?.user?.userType || '';
+    let role=this.user?.userContext?.Role?.Id || '';
     this.showloader = true;
-    this.http.get<any>(`${this.apiUrl}/api/v1/identity/user`)
+    this.http.get<any>(`${this.apiUrl}/api/v1/identity/user`,{
+      params: {
+        userType: usertype,
+        role: role.toString()
+      }
+    })
       .subscribe({
         next: (res) => {
           console.log("dataloaded of users",res?.data)

@@ -31,7 +31,15 @@ namespace garmentsiq.DTOs.UserRoles
         public DateTime CreatedAt { get; set; }
         public string PermissionGroupId { get; set; } = string.Empty;
   
-
+    public List<PermissionProjectDto> Projects { get; set; } = new();
 
     }
+
+
+
+    public class PermissionProjectDto
+{
+    public int ProjectId { get; set; }
+    public string? ProjectName { get; set; }
+}
 }

@@ -103,8 +103,9 @@ interface BackendGroup {
 })
 export class CreatePermissionComponent implements OnInit {
   apiUrl = environment.productionApiUrl; 
-    protected userStore = inject(UserStore);
-
+   userStore = inject(UserStore);
+     usertype=this.userStore?.user()?.user?.userType || '';
+     allowedProjectIds = this.userStore?.user()?.userContext?.Projects?.map(p => p.Id) ?? [];
   groups: GroupModel[] = []; 
   groupsCollapsed: { [id: number]: boolean } = {};
 
@@ -130,8 +131,21 @@ export class CreatePermissionComponent implements OnInit {
     this.http.get<{ data: GroupModel[] }>(`${this.apiUrl}/api/v1/permission-groups`)
       .subscribe({
         next: res => {
-          console.log("this group",res)
-          this.groups = res?.data ?? [];
+             let groups = res?.data ?? [];
+          console.log("this group",res?.data,this.usertype,this.allowedProjectIds)
+        
+          if (this.usertype !== 'SUPER_ADMIN') {
+          const allowedIds = this.allowedProjectIds || [];
+
+                   groups.forEach(group => {
+            group.projects = (group.projects ?? []).filter(p => allowedIds.includes(p.projectId));
+          });
+
+          // Remove groups with no allowed projects
+          groups = groups.filter(group => (group.projects ?? []).length > 0);
+        }
+          // this.groups = res?.data ?? [];
+              this.groups = groups;
           this.groups.forEach(g => {
             if (g.id != null) this.groupsCollapsed[g.id] = true;
           });
@@ -147,12 +161,22 @@ export class CreatePermissionComponent implements OnInit {
 
   // ----------------- Load Projects -----------------
   loadProjects() {
+
+    console.log("thicontex",this.userStore?.user()?.userContext);
+
+  
     this.http.get<{ data: ProjectFromApi[] }>(`${this.apiUrl}/api/v1/permissions/projects`)
       .subscribe({
         next: res => {
         
           console.log('project list', res);
-          this.projects = res?.data ?? [];
+          if (this.usertype === 'SUPER_ADMIN') {
+            this.projects = res?.data ?? [];
+          } else {
+            this.projects = res?.data?.filter(proj => this.allowedProjectIds.includes(proj.project.id)) ?? [];
+          }
+          // this.projects = res?.data ?? []; 
+          //  this.projects = res?.data?.filter(proj => allowedProjectIds.includes(proj.Id)) ?? [];
           this.resetSelectedProjects();
         },
         error: err => {
