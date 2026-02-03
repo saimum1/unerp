@@ -85,6 +85,7 @@
           <th pSortableColumn="issueDescription">Issue Description<p-sortIcon field="issueDescription"></p-sortIcon></th>
           <th pSortableColumn="status">Status<p-sortIcon field="status"></p-sortIcon></th>
           <!-- <th pSortableColumn="techInChargeId">Tech In-Charge<p-sortIcon field="techInChargeId"></p-sortIcon></th> -->
+          <th pSortableColumn="issueDate">Complain Date<p-sortIcon field="issueDate"></p-sortIcon></th>
           <th pSortableColumn="issueDate">Issue Date<p-sortIcon field="issueDate"></p-sortIcon></th>
           <th pSortableColumn="repairStartTime">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
           <th pSortableColumn="repairStartTime">Repair Start<p-sortIcon field="repairStartTime"></p-sortIcon></th>
@@ -96,9 +97,10 @@
 
       <!-- Table Body -->
       @if (viewrows.length > 0) {
-        <ng-template #body let-r>
+        <ng-template #body let-r ; let-i="rowIndex">
           <tr>
-            <td>{{'MC'+'_'+ r.displaySlNo + '_' + (r.createdDate | date:'ddMMyyy') }}</td>
+            <td>{{i+1}}</td>
+            <!-- <td>{{'MC'+'_'+ r.displaySlNo + '_' + (r.createdDate | date:'ddMMyyy') }}</td> -->
             <td>{{ r.compId }}</td>
             <td>{{ r.unitName }}</td>
             <td>{{ r.zoneName }}</td>
@@ -108,7 +110,7 @@
             <td>{{ r.issueType }}</td>
             <td>{{ r.issueDescription }}</td>
             <td>{{ r.status }}</td>
-            <!-- <td>{{ r.techInChargeId }}</td> -->
+           <td>{{ r.createdDate | date:'dd-MMM-yyyy HH:mm' }}</td>
             <td>{{ r.issueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
             <td class="text-red-600 ">
               {{ r.agingText }}

@@ -60,6 +60,7 @@
 
                 <th pSortableColumn="compId">Complain ID<p-sortIcon field="compId"></p-sortIcon></th>
                 <th pSortableColumn="repairId">Machine Code</th>
+                <th pSortableColumn="repairId">Complain Date</th>
                 <th pSortableColumn="crDt">Requisition Date<p-sortIcon field="crDt"></p-sortIcon></th>
                 <th pSortableColumn="aging">Machine Downtime<p-sortIcon field="aging"></p-sortIcon></th>
                 <th>Damage Part</th>
@@ -101,6 +102,8 @@
 
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compId === 0? '-' : repair.compId }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.machineCode  }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ (repair?.compliandetails?.crDt | date:'dd/MM/yyyy') ?? '-' }}</td>
+
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.crDt | date:'dd/MM/yyyy' }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ repair.aging }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.damagePart }}</td>

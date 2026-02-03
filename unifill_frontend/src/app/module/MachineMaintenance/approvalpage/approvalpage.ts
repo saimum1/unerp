@@ -131,7 +131,7 @@ originalRepairInfo: any[] = [];
     ) {}
 
     ngOnChanges(changes: SimpleChanges): void {
-        this.loadRepairInfo();
+        // this.loadRepairInfo();
         console.log('approval type', this.approvalType);
     }
 

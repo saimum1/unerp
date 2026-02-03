@@ -810,69 +810,69 @@ namespace garmentsiq.Services
 
  
                var repairSql = new StringBuilder(@"
-           SELECT 
-    r.RepairId,
-    r.CompId,
-    r.DamagePart,
-    r.ProblemDescription,
-    r.AvailableInHouse,
-    r.RepairableInHouse,
-    r.PurchaseNew,
-    r.PartsPriority,
-    r.RootCause,
-    r.PMApvStatus,
-    r.PMApvDt,
-    r.PMUserId,
-    r.DGMApvStatus,
-    r.DGMApvDt,
-    r.DGMUserId,
-    r.IsReceived,
-    r.RecvDt,
-    r.TechInChargeId,
-    r.Status,
-    r.TechInChargeAppStatus,
-    r.TechInChargeAppDate,
-    r.TechnicalOfficerAppStatus,
-    r.TechnicalOfficerAppDate,
-    r.TechnicalOfficerAppId,
-    r.TechnicalManagerAppStatus,
-    r.TechnicalManagerAppDate,
-    r.TechnicalManagerAppId,
-    r.CrDt,
-    r.CrBy,
-    r.EditDt,
-    r.EditBy,
-    r.StoreDeliveryChallanNo, 
-    r.StoreDeliveryDate,
-    r.StoreSPIssuedPerson,
-    r.StoreissueCreatedById,
-    r.RecvPersonId,
-    r.DGMRejectDate,
-    r.DGMremarks,
-    r.PMRejectDate,
-    r.PMremarks,
-    r.TechnicalOfficerRejectDate,
-    r.TechnicalOfficerremarks,
-    r.TechnicalManagerRejectDate,
-    r.TechnicalManagerremarks,
-    r.TechInChargeRejectDate,
-    r.TechInChargeremarks,
-    r.MachineID,
+                                    SELECT 
+                                r.RepairId,
+                                r.CompId,
+                                r.DamagePart,
+                                r.ProblemDescription,
+                                r.AvailableInHouse,
+                                r.RepairableInHouse,
+                                r.PurchaseNew,
+                                r.PartsPriority,
+                                r.RootCause,
+                                r.PMApvStatus,
+                                r.PMApvDt,
+                                r.PMUserId,
+                                r.DGMApvStatus,
+                                r.DGMApvDt,
+                                r.DGMUserId,
+                                r.IsReceived,
+                                r.RecvDt,
+                                r.TechInChargeId,
+                                r.Status,
+                                r.TechInChargeAppStatus,
+                                r.TechInChargeAppDate,
+                                r.TechnicalOfficerAppStatus,
+                                r.TechnicalOfficerAppDate,
+                                r.TechnicalOfficerAppId,
+                                r.TechnicalManagerAppStatus,
+                                r.TechnicalManagerAppDate,
+                                r.TechnicalManagerAppId,
+                                r.CrDt,
+                                r.CrBy,
+                                r.EditDt,
+                                r.EditBy,
+                                r.StoreDeliveryChallanNo, 
+                                r.StoreDeliveryDate,
+                                r.StoreSPIssuedPerson,
+                                r.StoreissueCreatedById,
+                                r.RecvPersonId,
+                                r.DGMRejectDate,
+                                r.DGMremarks,
+                                r.PMRejectDate,
+                                r.PMremarks,
+                                r.TechnicalOfficerRejectDate,
+                                r.TechnicalOfficerremarks,
+                                r.TechnicalManagerRejectDate,
+                                r.TechnicalManagerremarks,
+                                r.TechInChargeRejectDate,
+                                r.TechInChargeremarks,
+                                r.MachineID,
 
-    m.MachineCode
+                                m.MachineCode
 
-FROM RepairInfo r
+                            FROM RepairInfo r
 
-OUTER APPLY (
-    SELECT TOP 1 
-        m.MachineCode
-    FROM Machine m
-    WHERE m.MachineID = r.MachineID
-) m
+                            OUTER APPLY (
+                                SELECT TOP 1 
+                                    m.MachineCode
+                                FROM Machine m
+                                WHERE m.MachineID = r.MachineID
+                            ) m
 
-WHERE r.IsActive = 1
+                            WHERE r.IsActive = 1
 
-        ");
+                                    ");
 
                 // =========================
                 // 3. Apply filter if ApprovalType matched
