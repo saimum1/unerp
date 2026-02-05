@@ -17,17 +17,17 @@
 
       <!-- LEFT INFO -->
       <div class="space-y-1">
-        <div><span class="font-bold">Buyer :</span> M&S</div>
-        <div><span class="font-bold">Style :</span> 1435</div>
-        <div><span class="font-bold">Supplier :</span> SHARREE</div>
-        <div><span class="font-bold">QTY / PCS :</span> 2888</div>
+        <div><span class="font-bold">Buyer :</span> {{this.selectedStyle?.BuyerName}}</div>
+        <div><span class="font-bold">Style :</span> {{this.selectedStyle?.StyleName}}</div>
+        <div><span class="font-bold">Supplier :</span> {{this.selectedStyle?.SupplierName}}</div>
+        <div><span class="font-bold">QTY / PCS :</span> {{this.selectedStyle?.StyleQty}}</div>
       </div>
 
       <!-- RIGHT INFO -->
       <div class="text-right space-y-1">
         <div><span class="font-bold">Factory Name :
 
-        </span>   <p-select  optionLabel="label" optionValue="value" filter="true" placeholder="Factory Name" class="w-[14rem]" />
+        </span>   <p-select  [options]="companylist"  optionLabel="CompanyName" optionValue="CompanyId" filter="true" placeholder="Factory Name" class="w-[10rem]" />
 </div>
         <div><span class="font-bold">Date :</span> 21/01/26</div>
       </div>
@@ -35,10 +35,33 @@
 
     <div class="flex gap-1   text-xs">
        
-                    <p-select  optionLabel="label" optionValue="value" filter="true" placeholder="Buyer" class="w-[14rem]" />
+            <p-select
+            [options]="buyerlist"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Buyer"
+            filter="true"
+            class="w-[14rem]"
+            [virtualScroll]="true"
+            [virtualScrollItemSize]="38"
+            [(ngModel)]="formData.buyer"
+            (onChange)="onBuyerChange($event.value)">
+          </p-select>
 
+              <p-select
+            [options]="styleslist"
+            optionLabel="StyleName"
+            placeholder="Style"
+            filter="true"
+             [virtualScroll]="true"
+           [virtualScrollItemSize]="38"
+            class="w-[14rem]"
+            [(ngModel)]="selectedStyle"
+           (onChange)="onStyleSelect($event)"
+            >
+          </p-select>
         
-                    <p-select  optionLabel="label" optionValue="value" filter="true" placeholder="Style" class="w-[14rem]" />
+                   
 
      
     </div>
@@ -70,7 +93,9 @@
                 <td class="px-3 py-1 border border-gray-300 text-sm text-right">500</td>
                 <td class="px-3 py-1 border border-gray-300 text-sm text-right">420</td>
                 <td class="px-3 py-1 border border-gray-300 text-sm text-right">100</td>
-                <td class="px-3 py-1 border border-gray-300 text-sm text-right">500</td>
+                <td class="px-3 py-1 border border-gray-300 text-sm text-right">
+                  <input type="number" class="w-full text-right border border-gray-300 rounded px-2 py-1 text-sm" />
+                </td>
                 <td class="px-3 py-1 border border-gray-300 text-sm text-right">0</td>
               </tr>
             </tbody>

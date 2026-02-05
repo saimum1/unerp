@@ -148,7 +148,7 @@ originalRepairInfo: any[] = [];
 
     case 'TECH_IN_CHARGE':
       return this.actionOptions.filter(a =>
-        ['APPS', 'DOWNLOAD', 'EDIT', 'PARTS_INFO'].includes(a.value)
+        ['APPS', 'DOWNLOAD', 'EDIT'].includes(a.value)
       );
 
     case 'STORE_OFFICER':
@@ -226,10 +226,12 @@ originalRepairInfo: any[] = [];
 
     loadRepairInfo() {
         const userId = this.user?.id ?? 0;
+        //  const zoneId = this.user?.zoneId?.toString() ?? '';
+
             console.log("compiddd",this.selectedcompid)
         this.http
             .get<any>(`${this.apiUrl}/api/v1/SpareParts/details`, {
-                params: { approvalType: this.approvalType, userId: userId.toString() ,compId: this.selectedcompid}
+                params: { approvalType: this.approvalType, userId: userId.toString() ,compId: this.selectedcompid, zoneId: this.user?.zoneId ?? 0 }
             })
             .subscribe({
                 next: (data) => {

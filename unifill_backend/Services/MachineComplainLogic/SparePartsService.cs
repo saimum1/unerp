@@ -95,7 +95,7 @@ namespace garmentsiq.Services
         ";
 
                 // This will return the generated RepairId
-                
+
                 var repairId = await _dapper.QueryFirstOrDefaultAsync<int>(
                     repairSql,
                     Data.DatabaseConnectionName.Maintenance,
@@ -748,68 +748,68 @@ namespace garmentsiq.Services
                 // =========================
                 // 2. Base Repair query
                 // =========================
-        //         var repairSql = new StringBuilder(@"
-        //     SELECT 
-        //         RepairId,
-        //         CompId,
-        //         DamagePart,
-        //         ProblemDescription,
-        //         AvailableInHouse,
-        //         RepairableInHouse,
-        //         PurchaseNew,
-        //         PartsPriority,
-        //         RootCause,
-        //         PMApvStatus,
-        //         PMApvDt,
-        //         PMUserId,
-        //         DGMApvStatus,
-        //         DGMApvDt,
-        //         DGMUserId,
-        //         IsReceived,
-        //         RecvDt,
-        //         TechInChargeId,
-        //         Status,
-        //         TechInChargeAppStatus,
-        //         TechInChargeAppDate,
-        //         TechnicalOfficerAppStatus,
-        //         TechnicalOfficerAppDate,
-        //         TechnicalOfficerAppId,
-        //         TechnicalManagerAppStatus,
-        //         TechnicalManagerAppDate,
-        //         TechnicalManagerAppId,
-        //         CrDt,
-        //         CrBy,
-        //         EditDt,
-        //         EditBy,
-        //         StoreDeliveryChallanNo, 
-        //         StoreDeliveryDate,
-        //         StoreSPIssuedPerson,
-        //         StoreissueCreatedById,
-        //          IsReceived ,
-        //         RecvDt ,
-        //         RecvPersonId ,
-        //         DGMRejectDate ,
-        //         DGMremarks ,
+                //         var repairSql = new StringBuilder(@"
+                //     SELECT 
+                //         RepairId,
+                //         CompId,
+                //         DamagePart,
+                //         ProblemDescription,
+                //         AvailableInHouse,
+                //         RepairableInHouse,
+                //         PurchaseNew,
+                //         PartsPriority,
+                //         RootCause,
+                //         PMApvStatus,
+                //         PMApvDt,
+                //         PMUserId,
+                //         DGMApvStatus,
+                //         DGMApvDt,
+                //         DGMUserId,
+                //         IsReceived,
+                //         RecvDt,
+                //         TechInChargeId,
+                //         Status,
+                //         TechInChargeAppStatus,
+                //         TechInChargeAppDate,
+                //         TechnicalOfficerAppStatus,
+                //         TechnicalOfficerAppDate,
+                //         TechnicalOfficerAppId,
+                //         TechnicalManagerAppStatus,
+                //         TechnicalManagerAppDate,
+                //         TechnicalManagerAppId,
+                //         CrDt,
+                //         CrBy,
+                //         EditDt,
+                //         EditBy,
+                //         StoreDeliveryChallanNo, 
+                //         StoreDeliveryDate,
+                //         StoreSPIssuedPerson,
+                //         StoreissueCreatedById,
+                //          IsReceived ,
+                //         RecvDt ,
+                //         RecvPersonId ,
+                //         DGMRejectDate ,
+                //         DGMremarks ,
 
-        //         PMRejectDate ,
-        //         PMremarks ,
+                //         PMRejectDate ,
+                //         PMremarks ,
 
-        //         TechnicalOfficerRejectDate ,
-        //         TechnicalOfficerremarks ,
+                //         TechnicalOfficerRejectDate ,
+                //         TechnicalOfficerremarks ,
 
-        //         TechnicalManagerRejectDate ,
-        //         TechnicalManagerremarks,
+                //         TechnicalManagerRejectDate ,
+                //         TechnicalManagerremarks,
 
-        //         TechInChargeRejectDate ,
-        //         TechInChargeremarks ,
-        //         machineID
-        //     FROM RepairInfo
-        //     WHERE IsActive = 1
-        // ");
+                //         TechInChargeRejectDate ,
+                //         TechInChargeremarks ,
+                //         machineID
+                //     FROM RepairInfo
+                //     WHERE IsActive = 1
+                // ");
 
 
- 
-               var repairSql = new StringBuilder(@"
+
+                var repairSql = new StringBuilder(@"
                                     SELECT 
                                 r.RepairId,
                                 r.CompId,
@@ -858,19 +858,20 @@ namespace garmentsiq.Services
                                 r.TechInChargeRejectDate,
                                 r.TechInChargeremarks,
                                 r.MachineID,
-
-                                m.MachineCode
+                                m.MachineCode,
+                                mc.TechResponsId as TechResponsId,
+                                u.FullName as TechResponsName,
+                                u.Phone as TechResponsPhone,
+                                ut.UnitName as UnitName
 
                             FROM RepairInfo r
-
-                            OUTER APPLY (
-                                SELECT TOP 1 
-                                    m.MachineCode
-                                FROM Machine m
-                                WHERE m.MachineID = r.MachineID
-                            ) m
+                            Left join Machine m on r.MachineID = m.MachineID
+                            Left join MachineComplain mc on r.CompId = mc.CompId
+                            Left join userinfo u on mc.TechResponsId = u.Id
+                            Left join Unit ut on ut.UnitId = mc.UnitId
 
                             WHERE r.IsActive = 1
+                             AND (@zoneId IS NULL OR mc.ZoneId = @zoneId)
 
                                     ");
 
@@ -952,13 +953,13 @@ namespace garmentsiq.Services
                     {
                         repairSql.Append(" AND CAST(CompId AS NVARCHAR(50)) = @CompId ");
                         parameters.Add("@CompId", dto.CompId);
-                    }
 
+                    }
                 }
 
- 
-                repairSql.Append(" ORDER BY ReqDate DESC;");
 
+                repairSql.Append(" ORDER BY ReqDate DESC;");
+                parameters.Add("@zoneId", dto.ZoneId);
                 // =========================
                 // 5. Execute query
                 // =========================

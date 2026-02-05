@@ -145,9 +145,9 @@ public async Task<(bool Success, string Message)> RegisterUserAsync(UserRegister
         // 4️⃣ Insert the user
         string sql = @"
             INSERT INTO userinfo
-            (UserCode, Email, PasswordHash, FullName, PhotoUrl, PermissionGroupId, IsActive, CreatedAt, RoleId , ZoneId, UnitId ,UserType)
+            (UserCode, Email, PasswordHash, FullName,PhotoUrl, Phone, PermissionGroupId, IsActive, CreatedAt, RoleId , ZoneId, UnitId ,UserType)
             VALUES
-            (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
+            (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @Phone, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
 
         var result = await _dapper.ExecuteAsync(sql, 
             Data.DatabaseConnectionName.Maintenance,
@@ -158,6 +158,7 @@ public async Task<(bool Success, string Message)> RegisterUserAsync(UserRegister
                 PasswordHash = dto.Password, 
                 dto.FullName,
                 dto.PhotoUrl,
+                dto.Phone,
                 dto.PermissionGroupId,
                 dto.RoleId,
                 dto.ZoneId,
@@ -259,6 +260,7 @@ public async Task<IEnumerable<dynamic>> GetListOfUser(string userType, int roleI
                         FullName,
                         PasswordHash as Password,
                         PhotoUrl,
+                        Phone,
                         PermissionGroupId,
                         RoleId,
                         IsActive,
@@ -284,6 +286,7 @@ SELECT DISTINCT
     u.FullName,
     u.PasswordHash as Password,
     u.PhotoUrl,
+    u.Phone,
     u.PermissionGroupId,
     u.RoleId,
     u.UnitId,
@@ -317,6 +320,61 @@ WHERE pgp.ProjectId IN
     catch (Exception ex)
     {
         _logger.LogError(ex, "Error fetching users");
+        return Enumerable.Empty<UserListDto>();
+    }
+}
+
+
+
+
+
+
+public async Task<IEnumerable<UserListDto>> GetUsersByProjectId(int projectId)
+{
+    try
+    {
+        _logger.LogInformation(
+            "Fetching users for ProjectId: {ProjectId}", projectId
+        );
+
+        const string sql = @"
+            SELECT DISTINCT
+                u.Id,
+                u.Guid,
+                u.UserCode,
+                u.Email,
+                u.FullName,
+                u.PasswordHash AS Password,
+                u.PhotoUrl,
+                u.Phone,
+                u.PermissionGroupId,
+                u.RoleId,
+                u.UnitId,
+                u.ZoneId,
+                u.IsActive,
+                u.UserType
+            FROM userinfo u
+            INNER JOIN UserRoles ur
+                ON ur.Id = u.RoleId
+            INNER JOIN PermissionGroupProjects pgp
+                ON pgp.PermissionGroupId = ur.PermissionGroupId
+            WHERE pgp.ProjectId = @ProjectId
+              AND u.IsActive = 1
+              AND u.UserType != 'SUPER_ADMIN';
+        ";
+
+        return await _dapper.QueryAsync<UserListDto>(
+            sql,
+            Data.DatabaseConnectionName.Maintenance,
+            new { ProjectId = projectId }
+        );
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(
+            ex,
+            "Error fetching users for ProjectId: {ProjectId}", projectId
+        );
         return Enumerable.Empty<UserListDto>();
     }
 }
@@ -471,6 +529,7 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 Email = ISNULL(@Email, Email),
                 FullName = ISNULL(@FullName, FullName),
                 PhotoUrl = ISNULL(@PhotoUrl, PhotoUrl),
+                Phone = ISNULL(@Phone, Phone),
                 Passwordhash = @Password,    
                 PermissionGroupId = ISNULL(@PermissionGroupId, PermissionGroupId),
                 UpdatedAt = GETDATE(),
@@ -490,6 +549,7 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 dto.UserCode,
                 dto.Email,
                 dto.FullName,
+                dto.Phone,
                 dto.PhotoUrl,
                 dto.Password,
                 dto.PermissionGroupId,

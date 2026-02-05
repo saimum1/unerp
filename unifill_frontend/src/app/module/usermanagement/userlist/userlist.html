@@ -1,5 +1,4 @@
-<div class="card "
-  style="width: calc(100vw - 19vw); height: 600px; overflow: auto;border-radius: 5px;">
+<div class="card">
   <!-- Register / Update Dialog -->
   <p-dialog
     (onHide)="handleDialogClose()"
@@ -34,6 +33,7 @@
     <ng-template #caption>
       <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
 
+      <div class="flex items-center gap-2">
         <p-icon-field class="w-full sm:w-80">
           <input
             pInputText
@@ -42,7 +42,23 @@
             (input)="onGlobalFilter(dt, $event)"
             placeholder="Search user..."
             class="w-full" />
+
+                
           </p-icon-field>
+
+          <p-select
+            *ngIf="usertype === 'SUPER_ADMIN' "
+            [options]="projects"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Project"
+            class="w-64"
+            filter="true"
+            [(ngModel)]="selectedProjectId"
+            (onChange)="onProjectChange($event)">
+          </p-select>
+ </div>
+    
 
 
           <button
@@ -78,6 +94,7 @@
             Email
             <p-sortIcon field="email"></p-sortIcon>
           </th>
+          <th>Phone</th>
           <th>Photo</th>
           <th pSortableColumn="roleId">
             Role Id
@@ -115,10 +132,13 @@
             {{ item.fullName }}
           </td>
 
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
-            {{ item.email }}
-          </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+                {{ item.email }}
+              </td>
 
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+                {{ item.phone }}
+              </td>
           <!-- Photo -->
           <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
             @if (item.photoUrl) {

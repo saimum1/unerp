@@ -23,10 +23,28 @@ namespace garmentsiq.Controllers
             return Ok(data);
         }
 
+        [HttpGet("buyerlist")]
+        public async Task<IActionResult> GetBuyerList()
+        {
+            var data = await _nocyarnservice.GetBuyerListAsync();
+            return Ok(data);
+        }
 
-    
 
+     [HttpGet("buyerwisestylelist/{buyerId}")]
+        public async Task<IActionResult> GetBuyerWiseStyleList(int buyerId)
+        {
+            var data = await _nocyarnservice.GetBuyerWiseStyleListAsync(buyerId);
+            return Ok(data);
+        }
 
+        
+        [HttpGet("companylist")]
+        public async Task<IActionResult> GetCompanyList( )
+        {
+            var data = await _nocyarnservice.GetCompanyListAsync();
+            return Ok(data);
+        }
     
     }
 }

@@ -44,7 +44,8 @@ export class RegisterUserComponent implements OnInit {
     zoneid: null as number | null,
     permissionGroupId: null as number | null,
     roleid: null as number | null,
-    userType: ''
+    userType: '',
+    phone: '',
   };
 
   zoneOptions: any[] = [];
@@ -81,7 +82,8 @@ export class RegisterUserComponent implements OnInit {
         photoUrl: this.selectedata.photoUrl || '',
         permissionGroupId: this.selectedata.permissionGroupId || null,
         roleid: this.selectedata.roleId || null,
-        userType: this.selectedata.userType || ''
+        userType: this.selectedata.userType || '',
+        phone: this.selectedata.phone || '',
       };
       this.loadZones(this.selectedata.unitId || 0);
       this.updatemode = true;
@@ -126,7 +128,8 @@ export class RegisterUserComponent implements OnInit {
       photoUrl: '',
       permissionGroupId: null,
       roleid: null,
-      userType: ''
+      userType: '',
+      phone: '',
     };
     this.updatemode = false;
     this.submitted = false;

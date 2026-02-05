@@ -3,6 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { RadioButton } from 'primeng/radiobutton';
 import { DatePicker } from 'primeng/datepicker';
 import { Select } from 'primeng/select';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
+import { CommonModule } from '@angular/common';
 
 /* =======================
    MODELS (STRONGLY TYPED)
@@ -69,7 +73,8 @@ export interface YarnFormData {
 @Component({
   selector: 'app-nocform',
   standalone: true,
-  imports: [FormsModule, Select],
+  imports: [FormsModule, Select, CommonModule, RadioButton, DatePicker],
+  providers: [ConfirmationService],
   templateUrl: './nocform.html',
   styleUrl: './nocform.scss'
 })
@@ -108,15 +113,19 @@ export class Nocform implements OnInit {
     yc: '',
     process: 'ASM&TECH'
   };
+      private apiUrl = environment.productionApiUrl;
+  
 
   /* =======================
      TABLE DATA
      ======================= */
 
   millDetails: MillDetail[] = [];
-
+  buyerlist: { label: any; value: any; }[] = [];
+  styleslist: any[] = [];
+  companylist: any[] = [];
   cottonBlendItems: CottonBlendItem[] = [];
-
+selectedStyle: any = null;
   countBlue!: CountData;
   countGrey!: CountData;
 
@@ -134,7 +143,15 @@ export class Nocform implements OnInit {
      LIFECYCLE
      ======================= */
 
+         constructor(
+        private http: HttpClient,
+        private msg: MessageService,
+        private confirmationService: ConfirmationService
+    ) {}
+
   ngOnInit(): void {
+    this.loadCompanylist();
+    this.loadBuyerlist();
     this.initMillDetails();
     this.initCottonBlend();
     this.initCountTables();
@@ -206,6 +223,93 @@ export class Nocform implements OnInit {
       .reduce((sum, v) => sum + (v ?? 0), 0);
   }
 
+
+
+
+    loadCompanylist() {
+         
+          this.http
+              .get<any>(`${this.apiUrl}/api/v1/styleandnoc/companylist`)
+              .subscribe({
+                  next: (data) => {
+                   
+                    this.companylist = data
+  
+                      console.log('company list', this.companylist);
+                  },
+                  error: (err) => {
+                      this.msg.add({
+                          severity: 'error',
+                          summary: 'Error',
+                          detail: 'Failed to load company list'
+                      });
+                  }
+              });
+      }
+
+
+
+
+    loadBuyerlist() {
+         
+          this.http
+              .get<any>(`${this.apiUrl}/api/v1/styleandnoc/buyerlist`)
+              .subscribe({
+                  next: (data) => {
+                   
+                         this.buyerlist = data.map((  b : any) => ({
+                    label: b.BuyerName,
+                    value: b.BuyerId
+                  }));
+  
+                      console.log('buyer list', this.buyerlist);
+                  },
+                  error: (err) => {
+                      this.msg.add({
+                          severity: 'error',
+                          summary: 'Error',
+                          detail: 'Failed to load buyer list'
+                      });
+                  }
+              });
+      }
+
+
+onBuyerChange(buyerId: number) {
+  this.formData.style = '';
+
+
+  if (!buyerId) return;
+
+  this.http
+    .get<any[]>(`${this.apiUrl}/api/v1/styleandnoc/buyerwisestylelist/${buyerId}`)
+    .subscribe({
+      next: (data) => {
+
+         this.styleslist = data
+
+
+        console.log('styles for buyer', this.styleslist);
+
+      },
+      error: () => {
+        this.msg.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'Failed to load styles'
+        });
+      }
+    });
+}
+
+     onStyleSelect(event: any) {
+        const style = event.value; // FULL OBJECT
+        console.log('Selected style object:', style);
+
+        // Example usage
+        this.formData.style = style.StyleCode;
+        this.formData.supplier = style.SupplierName;
+      }
   /* =======================
      TABLE ACTIONS
      ======================= */

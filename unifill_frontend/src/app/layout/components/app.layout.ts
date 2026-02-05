@@ -17,14 +17,14 @@ import { AuthService } from '@/pages/auth/AuthGurd/auth.service';
     standalone: true,
     imports: [CommonModule, AppTopbar, AppSidebar, RouterModule, AppConfigurator, AppBreadcrumb, AppFooter, AppSearch, AppRightMenu],
     template: `
-        <div class="layout-wrapper" [ngClass]="containerClass()">
+        <!-- <div class="layout-wrapper" [ngClass]="containerClass()">
             <div app-sidebar></div>
               <div style="display: flex;flex-direction: column;width: 100vw;">
                     <div app-topbar></div>
                         <div class="layout-content-wrapper">
                             <div class="layout-content-wrapper-inside">
                                 <div class="layout-content">
-                                    <div app-breadcrumb></div>
+                                    <div app-breadcrumb></div> 
                                     <router-outlet></router-outlet>
                                 </div>
                                 <div app-footer></div>
@@ -35,7 +35,37 @@ import { AuthService } from '@/pages/auth/AuthGurd/auth.service';
             <div app-search></div>
             <div app-rightmenu></div>
             <div class="layout-mask animate-fadein"></div>
-        </div>
+        </div> -->
+
+
+
+
+
+
+
+
+        <div
+  class="layout-wrapper flex h-screen overflow-hidden"
+  [ngClass]="containerClass()"
+>
+  <div app-sidebar class="flex-shrink-0"></div>
+  <div class="flex flex-col flex-1 min-w-0">
+    <div app-topbar class="flex-shrink-0"></div>
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="flex-1 min-h-0 overflow-y-auto rounded   p-4">
+        <router-outlet></router-outlet>
+      </div>
+      <div app-footer class="flex-shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Global overlays (unchanged) -->
+  <app-configurator />
+  <div app-search></div>
+  <div app-rightmenu></div>
+  <div class="layout-mask animate-fadein"></div>
+</div>
+
     `
 })
 export class AppLayout {

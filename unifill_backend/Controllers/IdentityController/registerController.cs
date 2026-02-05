@@ -69,6 +69,33 @@ public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
 
  
 
+                [HttpGet("users-by-project")]
+                public async Task<IActionResult> GetUsersByProject(
+                    [FromQuery] int projectId
+                )
+                {
+                    if (projectId <= 0)
+                    {
+                        return BadRequest(new
+                        {
+                            success = false,
+                            message = "Invalid project id."
+                        });
+                    }
+
+                    var result = await _registrationService
+                        .GetUsersByProjectId(projectId);
+
+                    return Ok(new
+                    {
+                        success = true,
+                        message = "Users fetched successfully.",
+                        data = result
+                    });
+                }
+
+
+
         [HttpDelete("user/{userCode}")]
         public async Task<IActionResult> DeleteUser(string userCode)
         {

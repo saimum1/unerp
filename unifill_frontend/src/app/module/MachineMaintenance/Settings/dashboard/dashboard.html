@@ -1,4 +1,4 @@
-<div class="card"   style="width: calc(100vw - 19vw); overflow-x: auto;border-radius: 5px;">
+<div class="card"  >
     <!-- Section 1 -->
     <!-- Downtime Bar Chart -->
     <div class="card p-4 shadow-sm bg-white mb-4">
@@ -41,7 +41,7 @@
                 <tr>
                     <td>{{ r.UnitName }}</td>
                     <td>
-                        <a style="color: red; text-decoration: underline;cursor: pointer;"  (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </a>
+                        <span style="color: red; text-decoration: underline;cursor: pointer;"  (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </span>
                     </td>
                     <td class="text-red-600">{{ getDownTimeString(r.TotalDownTimeMinutes) }}</td>
                 </tr>

@@ -155,7 +155,7 @@
           @if (userStore.hasFunctionPermission('can_Create_Update')) {
             <button pButton type="button" [label]="editingGroupId ? 'Update Group' : 'Create Group'" class="p-button-success float-right" (click)="submitCreateGroup()"></button>
           }
-          <button   pButton type="button" label="Cancel" class=" p-button-label ng-star-inserted" (click)="showCreateForm=false; editingGroupId=null; resetSelectedProjects()">cancel</button>
+          <button   pButton type="button" label="Cancel" class=" p-button-label ng-star-inserted" (click)="showCreateForm=false; editingGroupId=null; resetSelectedProjects()"></button>
         </div>
       </div>
     }

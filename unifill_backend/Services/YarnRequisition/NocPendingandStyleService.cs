@@ -22,7 +22,7 @@ namespace garmentsiq.Services
         {
             _logger.LogInformation("Fetching NocPendingList data");
 
-string sql = @"
+            string sql = @"
 SELECT 
     sm.StlCode, 
     sm.StlDesc AS Style,
@@ -67,8 +67,87 @@ ORDER BY sm.StlCode DESC;
             return await _dapper.QueryAsync<dynamic>(
                 sql,
                 Data.DatabaseConnectionName.Planning
-             
+
             );
         }
-    }
+
+
+
+
+
+
+
+
+
+
+           public async Task<IEnumerable<dynamic>> GetBuyerListAsync()
+            {
+                _logger.LogInformation("Fetching BuyerList data");
+
+                string sql = @"
+                    SELECT 
+                        Bur_Code AS BuyerId,
+                        Bur_Name AS BuyerName
+                    FROM [Planning_NW].[dbo].[VW_Buyerlist]
+
+
+                    ";
+                return await _dapper.QueryAsync<dynamic>(
+                    sql,
+                    Data.DatabaseConnectionName.Planning
+
+                );
+            }
+    
+    
+
+     public async Task<IEnumerable<dynamic>> GetBuyerWiseStyleListAsync(int buyerId)
+            {
+                _logger.LogInformation("Fetching BuyerList data");
+
+                string sql = @"
+                    SELECT DISTINCT 
+                        BuyerId AS BuyerId,
+                        Bur_Name AS BuyerName,
+                        SupName as SupplierName,
+                        StlCode AS StyleCode,
+                        StlDesc AS StyleName,
+                        StlQty as StyleQty
+                    FROM [Planning_NW].[dbo].[VW_StyleMaster]
+                    WHERE BuyerId = @BuyerId
+
+
+                    ";
+                return await _dapper.QueryAsync<dynamic>(
+                    sql,
+                    Data.DatabaseConnectionName.Planning,
+                    new { BuyerId = buyerId }
+
+                );
+            }
+    
+    
+
+
+       public async Task<IEnumerable<dynamic>> GetCompanyListAsync()
+            {
+                _logger.LogInformation("Fetching CompanyList data");
+
+                string sql = @"
+                    SELECT DISTINCT 
+                        CompID AS CompanyId,
+                        Comp_Name AS CompanyName,
+                        ShortForm AS ShortForm
+                    FROM [Planning_NW].[dbo].[VW_Company]
+                
+
+
+                    ";
+                return await _dapper.QueryAsync<dynamic>(
+                    sql,
+                    Data.DatabaseConnectionName.Planning,null
+                );
+            }
+    
+    }  
 }

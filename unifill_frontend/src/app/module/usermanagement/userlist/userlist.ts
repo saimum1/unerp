@@ -14,6 +14,8 @@ import { Tooltip } from "primeng/tooltip";
 import { IconField } from "primeng/iconfield";
 import { InputIcon } from "primeng/inputicon";
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+import { Select } from "primeng/select";
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-userlist',
@@ -26,10 +28,11 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
     RegisterUserComponent,
     ButtonModule,
     ConfirmDialogModule,
-    ToastModule 
-    ,
+    ToastModule,
     Tooltip,
-    IconField
+    IconField,
+    Select,
+    FormsModule 
 ],
   providers: [ConfirmationService, MessageService],
   templateUrl: './userlist.html',
@@ -37,6 +40,8 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 })
 export class Userlist implements OnInit {
 
+projects: any[] = [];
+selectedProjectId: number | null = null;
 
   apiUrl = environment.productionApiUrl;
   users: any[] = [];
@@ -44,7 +49,10 @@ export class Userlist implements OnInit {
   showloader = false;
   showRegisterPopup: boolean = false;
   userStore = inject(UserStore);
+  
  public user = this.userStore?.user();
+ usertype=this.user?.user?.userType || '';
+ role=this.user?.userContext?.Role?.Id || '';
 
   constructor(
     private http: HttpClient,
@@ -53,18 +61,79 @@ export class Userlist implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.loadProjects();
+
     this.loadUsers();
   }
 
+
+
+
+  onProjectChange(event: any) {
+  const projectId = event.value;
+
+  if (!projectId) {
+    this.loadUsers(); // fallback to role-based
+    return;
+  }
+
+  this.loadUsersByProject(projectId);
+}
+
+
+
+  loadProjects() {
+ 
+    this.http.get<any>(`${this.apiUrl}/api/v1/permissions/projects`)
+      .subscribe({
+        next: (res) => {
+          console.log("project  list from user",res)
+          // Ensure the structure matches { project: {...}, menus: [...] }
+          this.projects = (res?.data || []).map((p: any) => ({
+            label: p.project.name,
+            value: p.project.id || []
+          }));
+   
+        },
+        error: (err) => {
+          console.error('Error fetching projects:', err);
+   
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to load projects.' });
+        }
+      });
+  }
+
+  loadUsersByProject(projectId: number) {
+  this.showloader = true;
+
+  this.http.get<any>(
+    `${this.apiUrl}/api/v1/identity/users-by-project`,
+    { params: { projectId } }
+  ).subscribe({
+    next: (res) => {
+      this.users = res?.data || [];
+      this.showloader = false;
+    },
+    error: (err) => {
+      console.error('Error loading project users', err);
+      this.showloader = false;
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Error',
+        detail: 'Failed to load users for project'
+      });
+    }
+  });
+}
+
+
   loadUsers() {
-    console.log("thisuser",this.user?.userContext)
-    let usertype=this.user?.user?.userType || '';
-    let role=this.user?.userContext?.Role?.Id || '';
+  
     this.showloader = true;
     this.http.get<any>(`${this.apiUrl}/api/v1/identity/user`,{
       params: {
-        userType: usertype,
-        role: role.toString()
+        userType: this.usertype,
+        role: this.role.toString()
       }
     })
       .subscribe({

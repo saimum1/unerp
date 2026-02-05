@@ -1,4 +1,5 @@
 using garmentsiq.Models;
+using Microsoft.OpenApi.Any;
 
 namespace garmentsiq.Dto
 {
@@ -20,6 +21,8 @@ namespace garmentsiq.Dto
         public int CompId { get; set; }
         public string? DamagePart { get; set; }
         public string? PartsName { get; set; }
+        public string? UnitName { get; set; }
+        public string? TechResponsPhone { get; set; }
         public string? ProblemDescription { get; set; }
         public bool AvailableInHouse { get; set; }
         public bool RepairableInHouse { get; set; }
@@ -48,6 +51,8 @@ namespace garmentsiq.Dto
         public string? TechInChargeAppStatus { get; set; }
         public DateTime? TechInChargeAppDate { get; set; }
         public int TechInChargeId { get; set; }
+        public int? TechResponsId { get; set; }
+        public string? TechResponsName { get; set; }
 
 
         
@@ -155,6 +160,7 @@ namespace garmentsiq.Dto
                 public string ApprovalType { get; set; } = default!;
                 public string? UserId { get; set; }
                 public string? CompId { get; set; }
+                public int? ZoneId { get; set; } = null!;
             }
 
 public class RepairApprovalWaitingDto

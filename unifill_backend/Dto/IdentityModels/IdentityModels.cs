@@ -7,6 +7,7 @@ namespace garmentsiq.IdentityModels
         public string Password { get; set; } = string.Empty;
         public string? FullName { get; set; }
         public string? PhotoUrl { get; set; }
+        public string? Phone { get; set; }
         public int? PermissionGroupId { get; set; }
         public int? RoleId { get; set; }
         public bool? SendMail { get; set; } = false;
@@ -25,6 +26,7 @@ namespace garmentsiq.IdentityModels
         public string Email { get; set; } = string.Empty;
         public string? FullName { get; set; }
         public string? PhotoUrl { get; set; }
+        public string? Phone { get; set; }
         public int? PermissionGroupId { get; set; }
         public int? RoleId { get; set; }
         public bool isActive { get; set; }
@@ -41,6 +43,7 @@ namespace garmentsiq.IdentityModels
         public string? Email { get; set; }
         public string? FullName { get; set; }
         public string? PhotoUrl { get; set; }
+        public string? Phone { get; set; }
         public string? SignatureUrl { get; set; }
     
         public int? PermissionGroupId { get; set; }

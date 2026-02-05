@@ -1,9 +1,11 @@
-<div class="card">
+<div  class="card">
     <p-table
         #dt
         [value]="repairInfo"
         [paginator]="true"
         [rows]="10"
+        [scrollable]="true"
+        scrollDirection="horizontal"
         styleClass="p-datatable-sm p-datatable-striped bg-transparent"
         [showCurrentPageReport]="true"
         responsiveLayout="scroll"
@@ -59,13 +61,15 @@
                 <th pSortableColumn="repairId">Parts Requisition ID<p-sortIcon field="repairId"></p-sortIcon></th>
 
                 <th pSortableColumn="compId">Complain ID<p-sortIcon field="compId"></p-sortIcon></th>
+                <th pSortableColumn="repairId">Unit</th>
                 <th pSortableColumn="repairId">Machine Code</th>
                 <th pSortableColumn="repairId">Complain Date</th>
                 <th pSortableColumn="crDt">Requisition Date<p-sortIcon field="crDt"></p-sortIcon></th>
                 <th pSortableColumn="aging">Machine Downtime<p-sortIcon field="aging"></p-sortIcon></th>
                 <th>Damage Part</th>
                 <th>Problem Description</th>
-                <th>Available</th>
+                <th>Technician</th>
+                <!-- <th>Available</th> -->
                 <th>Repairable</th>
                 <th>Purchase New</th>
                 <th>Parts Priority</th>
@@ -101,6 +105,7 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.repairId }}</td>
 
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.compId === 0? '-' : repair.compId }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.unitName }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.machineCode  }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ (repair?.compliandetails?.crDt | date:'dd/MM/yyyy') ?? '-' }}</td>
 
@@ -108,7 +113,8 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ repair.aging }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.damagePart }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.problemDescription }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.availableInHouse ? 'Yes' : 'No' }}</td>
+                <!-- <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.availableInHouse ? 'Yes' : 'No' }}</td> -->
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.techResponsName}}<br/>{{repair.techResponsPhone}}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.repairableInHouse ? 'Yes' : 'No' }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.purchaseNew ? 'Yes' : 'No' }}</td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.partsPriority }}</td>

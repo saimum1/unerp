@@ -124,7 +124,7 @@ namespace garmentsiq.Services
                 const string sql = @"
                     SELECT 
                         Id, Guid, UserCode, Email, PasswordHash, FullName,
-                        RoleId, ProjectListId, PhotoUrl, PermissionGroupId,
+                        RoleId, ProjectListId, PhotoUrl,Phone, PermissionGroupId,
                         IsActive, CreatedAt, UpdatedAt, ZoneId, UnitId,UserType,SignatureUrl
                     FROM UserInfo
                     WHERE Email = @UserCode OR UserCode = @UserCode 
@@ -197,7 +197,7 @@ namespace garmentsiq.Services
                 const string sql = @"
                     SELECT 
                         Id, Guid, UserCode, Email, PasswordHash, FullName,
-                        RoleId, ProjectListId, PhotoUrl, PermissionGroupId,
+                        RoleId, ProjectListId, PhotoUrl,Phone, PermissionGroupId,
                         IsActive, CreatedAt, UpdatedAt, ZoneId, UnitId,UserType,SignatureUrl
                     FROM UserInfo
                     WHERE Email = @UserCode OR UserCode = @UserCode 
