@@ -1,12 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { FaIconLibrary, FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faChartLine, faChartPie, faUsers, faSwatchbook, faDollarSign, faGear, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 
 interface DashboardCard {
   id: number;
   title: string;
-  icon: string;
+  icon: IconDefinition;
   route: string;
   color: string;
 }
@@ -14,7 +16,7 @@ interface DashboardCard {
 @Component({
   selector: 'app-landingdashboard',
   standalone: true,
-  imports: [],
+  imports: [FaIconComponent],
   templateUrl: './landingdashboard.html',
   styleUrl: './landingdashboard.scss'
 })
@@ -59,14 +61,26 @@ export class Landingdashboard implements OnInit {
     this.router.navigate([card.route]);
   }
 
-  private getProjectIcon(name: string): string {
-    if (name.toLowerCase().includes('machine')) return '📈';
-    if (name.toLowerCase().includes('check')) return '📊';
-    if (name.toLowerCase().includes('user')) return '👥';
-    if (name.toLowerCase().includes('yarn')) return '🧵';
-    if (name.toLowerCase().includes('finbit')) return '$';
-    return '⚙️';
-  }
+  private getProjectIcon(name: string) {
+    name = name.toLowerCase();
+    if (name.includes('machine')) return faChartLine;
+    if (name.includes('check')) return faChartPie;
+    if (name.includes('user')) return faUsers;
+    if (name.includes('yarn')) return faSwatchbook;
+    if (name.includes('finbit')) return faDollarSign;
+    return faGear;
+  } 
+
+//   private getProjectIcon(name: string): string {
+//   name = name.toLowerCase();
+//   if (name.includes('machine')) return 'fa-solid fa-chart-line';
+//   if (name.includes('check')) return 'fa-solid fa-chart-pie';
+//   if (name.includes('user')) return 'fa-solid fa-users';
+//   if (name.includes('yarn')) return 'fa-solid fa-swatchbook';
+//   if (name.includes('finbit')) return 'fa-solid fa-dollar-sign';
+//   return 'fa-solid fa-gear';
+// }
+
 
   private getProjectRoute(name: string): string {
     if (name.toLowerCase().includes('machine')) return '/machine';

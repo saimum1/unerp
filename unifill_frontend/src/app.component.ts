@@ -5,10 +5,11 @@ import { Toast } from "primeng/toast";
 import { provideRouter, withHashLocation } from '@angular/router';
 import { GlobalUserInfo, UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
 import { AuthService } from '@/pages/auth/AuthGurd/auth.service';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 @Component({
     selector: 'app-root',
     standalone: true,
-    imports: [RouterModule, Toast],
+    imports: [RouterModule, Toast ,FontAwesomeModule],
     template: `
       <p-toast></p-toast>
     <router-outlet></router-outlet>`,

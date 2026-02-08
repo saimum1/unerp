@@ -29,10 +29,14 @@
           [style.background]="'linear-gradient(135deg, ' + card.color + '15, ' + card.color + '05)'">
         </div>
         <div class="relative z-10 flex flex-col items-center">
-          <div class="card-icon text-5xl sm:text-6xl mb-4 transform transition-transform duration-300 group-hover:scale-110"
-            [style.filter]="'drop-shadow(0 4px 6px ' + card.color + '20)'">
-            {{ card.icon }}
+        
+
+          <div class="card-icon  mb-4 transform transition-transform duration-300 group-hover:scale-110"
+              [style.filter]="'drop-shadow(0 4px 6px ' + card.color + '20)'">
+            <fa-icon [icon]="card.icon" class="text-[5.5rem]"></fa-icon>
           </div>
+
+
         <h3 class="card-title text-lg sm:text-xl font-semibold text-center text-gray-800 dark:text-gray-100 
                    transition-colors duration-300 group-hover:text-current m-0">
             {{ card.title }}
