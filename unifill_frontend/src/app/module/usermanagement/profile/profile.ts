@@ -35,6 +35,7 @@ export class ProfileComponent implements OnInit {
     userType: string = '';
     unitName: string = '';
     zoneName: string = '';
+    phone: string = '';
     apiUrl = environment.productionApiUrl;
 
     isEditMode: boolean = false;
@@ -57,10 +58,12 @@ export class ProfileComponent implements OnInit {
         email: '',
         userCode: '',
         photoUrl: '',
+        phone: '',
         unitId: null as number | null,
         zoneId: null as number | null,
         roleId: null as number | null,
         signatureUrl: '',
+
     };
 
     ngOnInit() {
@@ -72,6 +75,7 @@ export class ProfileComponent implements OnInit {
             this.roleName = userData.userContext?.Role?.RoleName || 'N/A';
             this.permissionGroup = userData.userContext?.PermissionGroup?.GroupName || 'N/A';
             this.userType = userData.user.userType || 'N/A';
+            this.phone = userData.user?.phone || 'N/A';
       
             // this.unitName = userData.userContext?.UnitName || 'N/A';
             // this.zoneName = userData.userContext?.ZoneName || 'N/A';
@@ -92,6 +96,7 @@ export class ProfileComponent implements OnInit {
             zoneId: this.user?.zoneId || null,
             roleId: this.user?.roleId || null,
             signatureUrl: this.user?.signatureUrl || '',
+            phone: this.user?.phone || '',
         };
 
         // Load zones if unit is already selected
@@ -173,7 +178,8 @@ export class ProfileComponent implements OnInit {
             roleid: this.editableData.roleId,
             permissionGroupId: this.user.permissionGroupId,
             userType: this.user.userType,
-            signatureUrl: this.editableData.signatureUrl
+            signatureUrl: this.editableData.signatureUrl,
+            phone: this.editableData.phone,
         };
 
         console.log('payload profile', payload, this.user);

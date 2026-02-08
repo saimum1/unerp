@@ -46,6 +46,7 @@ namespace garmentsiq.Controllers
    [HttpGet("details")]
         public async Task<IActionResult> GetRepairWithSparePartsAll( [FromQuery] RepairApprovalFilterDto dto)
         {
+            _logger.LogInformation("Fetching repair with spare parts for ApprovalType: {ApprovalType}, UserId: {UserId}, CompId: {CompId}, UnitId: {UnitId}", dto.ApprovalType, dto.UserId, dto.CompId, dto.UnitId);
             var repair = await _service.GetRepairsWithSparePartsAllAsync(dto);
 
             if (repair == null)

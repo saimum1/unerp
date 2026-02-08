@@ -80,7 +80,7 @@ export class InProgressMachine implements OnInit {
   }
 
   loadWaitingMachines() {
-     const zoneId = this.user?.zoneId?.toString() ?? '';
+     const zoneId = this.user?.unitId?.toString() ?? '';
 
     this.http.get<RepairTicketI[]>(`${this.apiUrl}/api/v1/WaitingMachine`, { params: { status: 'InProgress', areaid: zoneId } }).subscribe({
       next: data => {

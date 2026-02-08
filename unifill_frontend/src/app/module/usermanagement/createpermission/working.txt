@@ -10,8 +10,8 @@
     </div>
 
     <div class="body mt-4">
-      <table class="min-w-full bg-white ">
-        <thead class="bg-gray-100">
+      <table class="min-w-full">
+        <thead class="bg-100">
           <tr>
             <th class="px-4 py-2 text-left">ID</th>
             <th class="px-4 py-2 text-left">Group Name</th>
@@ -20,580 +20,146 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let g of groups"> 
-            <td class="px-4 py-2">{{ g.id ?? '-' }}</td>
-            <td class="px-4 py-2">
-              <a href="javascript:void(0)" (click)="toggleGroupCollapse(g)">{{ g.groupName }}</a>
-            </td>
+          @if (groups && groups.length > 0) {
+            @for (g of groups; track g) {
+              <tr>
+                <td class="px-4 py-2">{{ g.id ?? '-' }}</td>
                 <td class="px-4 py-2">
-            {{ g.createdAt ? (g.createdAt | date:'dd-MMM-yyyy HH:mm') : '-' }}
-          </td>
-
-            <td class="px-4 py-2 flex gap-2">
-              <!-- <button pButton type="button" class="p-button-warning" (click)="editGroup(g)">Edit</button> -->
-              <!-- <button pButton type="button" class="p-button-danger" (click)="deleteGroup(g)">Delete</button> -->
-              <p-button label="Edit" icon="pi pi-pencil" styleClass="p-button-warning" (click)="editGroup(g)"></p-button>
-              <p-button label="Delete" icon="pi pi-trash" styleClass="p-button-danger" (click)="deleteGroup(g)"></p-button>
-              <p-button label="Duplicate" icon="pi pi-copy" styleClass="p-button-info" 
-          (click)="duplicateGroup(g)"></p-button>
-
-
-            </td>
-          </tr>
+                  <a href="javascript:void(0)" (click)="toggleGroupCollapse(g)">{{ g.groupName }}</a>
+                </td>
+                <td class="px-4 py-2">
+                  {{ g.createdAt ? (g.createdAt | date:'dd-MMM-yyyy HH:mm') : '-' }}
+                </td>
+                <td class="px-4 py-2 flex gap-2">
+                  <!-- <button pButton type="button" class="p-button-warning" (click)="editGroup(g)">Edit</button> -->
+                  <!-- <button pButton type="button" class="p-button-danger" (click)="deleteGroup(g)">Delete</button> -->
+                  <p-button label="Edit" icon="pi pi-pencil" styleClass="p-button-warning" (click)="editGroup(g)"></p-button>
+                  @if (userStore.hasFunctionPermission('can_delete')) {
+                    <p-button label="Delete" icon="pi pi-trash" styleClass="p-button-danger" (click)="deleteGroup(g)"></p-button>
+                  }
+                  <p-button label="Duplicate" icon="pi pi-copy" styleClass="p-button-info"
+                  (click)="duplicateGroup(g)"></p-button>
+                </td>
+              </tr>
+            }
+          } @else {
+            <tbody>
+              <tr>
+                @if (loading) {
+                  <app-csloader></app-csloader>
+                }
+                <td colspan="3" class="px-6 py-4 text-center text-sm text-500">
+                  {{ loading ? '' : 'No projects available.' }}
+                </td>
+              </tr>
+            </tbody>
+          }
 
           <!-- Expanded Group Details -->
-          <tr *ngFor="let g of groups">
-            <td colspan="4" class="p-0" style="border-top: none;">
-              <div *ngIf="g.id != null && !groupsCollapsed[g.id]" class="p-4 bg-gray-50 border-t">
-                <div><strong>Group:</strong> {{ g.groupName }}</div>
-                <div class="mt-2"><em>Assigned projects and menus can be displayed here</em></div>
-              </div>
-            </td>
-          </tr>
+          @for (g of groups; track g) {
+            <tr>
+              <td colspan="4" class="p-0" style="border-top: none;">
+                @if (g.id != null && !groupsCollapsed[g.id]) {
+                  <div class="p-4  border-t">
+                    <div><strong>Group:</strong> {{ g.groupName }}</div>
+                    <div class="mt-2"><em>Assigned projects and menus can be displayed here</em></div>
+                  </div>
+                }
+              </td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
 
   <!-- ===== Create / Edit Permission Group Form ===== -->
-  <div *ngIf="showCreateForm" class="card mb-6 p-4">
-    <h3>{{ editingGroupId ? 'Edit Permission Group' : 'Create Permission Group' }}</h3>
-
-    <div class="form-grid mt-4 mb-4">
-      <div class="field flex items-center gap-4">
-        <label>Group Name</label>
-        <input type="text" class="p-inputtext p-component pl-10 flex-1 w-[25rem]" [(ngModel)]="groupName" placeholder="Enter group name"/>
-      </div>
-    </div>
-
-    <hr class="my-4" />
-
-    <div>
-      <h4>Projects (select one or more)</h4>
-      <!-- <div *ngIf="projects?.length === 0" class="text-gray-500">No projects available.</div> -->
-       <div *ngIf="projects.length === 0" class="text-gray-500">No projects available.</div>
-
-      <div *ngFor="let p of selectedProjects" class="project-block border rounded mb-3 p-3">
-        <div class="project-header flex items-center justify-between">
-          <label class="flex items-center cursor-pointer">
-            <input type="checkbox" [(ngModel)]="p.checked" (ngModelChange)="toggleProject(p)" />
-            <strong class="ml-2">{{ p.projectName }}</strong>
-          </label>
-
-          <button pButton type="button" class="p-button-text p-mr-2" (click)="toggleProjectCollapsed(p)">
-            {{ p.collapsed == false ? 'Expand' : 'Collapse' }}
-          </button>
+  @if (showCreateForm) {
+    <div class="card mb-6 p-4">
+      <h3>{{ editingGroupId ? 'Edit Permission Group' : 'Create Permission Group' }}</h3>
+      <div class="form-grid mt-4 mb-4">
+        <div class="field flex items-center gap-4">
+          <label>Group Name</label>
+          <input type="text" class="p-inputtext p-component pl-10 flex-1 w-[25rem]" [(ngModel)]="groupName" placeholder="Enter group name"/>
         </div>
-
-        <!-- Menus Section -->
-        <div *ngIf="p.collapsed == false" class="mt-3 pl-4">
-          <!-- <div *ngIf="p.menus?.length === 0" class="text-gray-500">No menus for this project.</div> -->
-           <div *ngIf="!p.menus || p.menus.length === 0" class="text-gray-500">No menus for this project.</div>
-
-          <div *ngFor="let m of p.menus" class="menu-row border-b py-2">
-            <div class="flex items-start gap-3">
-              <div style="min-width: 220px;">
-                <label class="flex items-center">
-                  <input type="checkbox" [(ngModel)]="m.checked" (ngModelChange)="toggleMenu(p,m)" />
-                  <span class="ml-2">{{ m.name }}</span>
-                </label>
-              </div>
-
-              <div class="flex-1">
-                <label class="block text-sm text-gray-600">Permission key(s)</label>
-                <textarea rows="2" class="p-inputtextarea border border-gray-300 p-component w-full"
-                  [(ngModel)]="m.permissionKeysText"
-                  placeholder="e.g. users.create; users.export; custom:bulk-assign"></textarea>
-                <small class="text-gray-500">Separate multiple keys with semicolon or comma.</small>
-              </div> 
-
-
-
-
-
-
-
-              
+      </div>
+      <hr class="my-4" />
+      <div>
+        <h4>Projects (select one or more)</h4>
+        <!-- <div *ngIf="projects?.length === 0" class="text-gray-500">No projects available.</div> -->
+        @if (projects.length === 0) {
+          <div class="text-500">No projects available.</div>
+        }
+        @for (p of selectedProjects; track p) {
+          <div class="project-block border rounded mb-3 p-3">
+            <div class="project-header flex items-center justify-between">
+              <label class="flex items-center cursor-pointer">
+                <input type="checkbox" [(ngModel)]="p.checked" (ngModelChange)="toggleProject(p)" />
+                <strong class="ml-2">{{ p.projectName }}</strong>
+              </label>
+              <button pButton type="button" class="p-button-text p-mr-2" (click)="toggleProjectCollapsed(p)">
+                {{ p.collapsed == false ? 'Expand' : 'Collapse' }}
+              </button>
             </div>
-          </div>
-
+            <!-- Menus Section -->
+            @if (p.collapsed == false) {
+              <div class="mt-3 pl-4">
+                <!-- <div *ngIf="p.menus?.length === 0" class="text-gray-500">No menus for this project.</div> -->
+                @if (!p.menus || p.menus.length === 0) {
+                  <div class="text-500">No menus for this project.</div>
+                }
+                @for (m of p.menus; track m) {
+                  <div class="menu-row border-b py-2">
+                    <div class="flex items-start gap-3 w-full">
+                      <div style="min-width: 220px;">
+                        <label class="flex items-center">
+                          <input type="checkbox" [(ngModel)]="m.checked" (ngModelChange)="toggleMenu(p,m)" />
+                          <span class="ml-2">{{ m.name }}</span>
+                        </label>
+                      </div>
+                      <!-- Checkboxes -->
+                      <div class="flex-1">
+                        <label class="block text-sm text-600 mb-2">Permissions</label>
+                        @if (m.availablePermissions.length === 0) {
+                          <div class="text-sm text-400 italic">
+                            No function permission keys defined for this menu.
+                          </div>
+                        }
+                        <div class="flex flex-wrap gap-4">
+                          @for (key of m.availablePermissions; track key) {
+                            <label
+                  class="    flex items-center gap-2 cursor-pointer select-none
+      px-3 py-1.5 rounded-md
+      border border-gray-300
+   
+      hover:bg-gray-100
+      transition-colors
+      text-800">
+                              <input type="checkbox"
+                                [checked]="isKeyChecked(m, key)"
+                                (change)="updatePermissionKeys(m, key, $any($event.target).checked)"/>
+                                <span class="text-sm">{{ key }}</span>
+                              </label>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <div class="mt-4 flex gap-2 justify-end">
+          @if (userStore.hasFunctionPermission('can_Create_Update')) {
+            <button pButton type="button" [label]="editingGroupId ? 'Update Group' : 'Create Group'" class="p-button-success float-right" (click)="submitCreateGroup()"></button>
+          }
+          <button   pButton type="button" label="Cancel" class=" p-button-label ng-star-inserted" (click)="showCreateForm=false; editingGroupId=null; resetSelectedProjects()"></button>
         </div>
       </div>
-    </div>
+    }
 
-    <div class="mt-4 flex gap-2 justify-end">
-      <button pButton type="button" [label]="editingGroupId ? 'Update Group' : 'Create Group'" class="p-button-success float-right" (click)="submitCreateGroup()"></button>
-      <button pButton type="button" label="Cancel" class=" p-button-label ng-star-inserted" (click)="showCreateForm=false; editingGroupId=null; resetSelectedProjects()">cancel</button>
-    </div>
+    <p-confirmDialog appendTo="body"></p-confirmDialog>
+
   </div>
-
-<p-confirmDialog appendTo="body"></p-confirmDialog>
-
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-import { ButtonModule } from 'primeng/button';
-import { ToastModule } from 'primeng/toast';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { environment } from 'src/environments/environment';
-import { ConfirmDialog } from "primeng/confirmdialog";
-
-interface MenuItem {
-  id: number;
-  name: string;
-  checked: boolean;
-  permissionKeysText: string;
-}
-
-interface ProjectEntry {
-  projectId: number;
-  projectName: string;
-  checked: boolean;
-  collapsed: boolean;
-  menus: MenuItem[];
-}
-
-interface ProjectFromApi {
-  project: { id: number; name: string; description?: string };
-  menus: Array<{ id: number; name: string; permissionKey?: string; route?: string }>;
-}
-
-
-export interface MenuModel {
-  id: number;
-  name: string;
-  checked: boolean;            // maps to IsSelected
-  permissionKeysText: string;  // maps to PermissionKeys
-  
-}
-
-export interface ProjectModel {
-  projectId: number;
-  projectName: string;
-  checked: boolean;
-  collapsed: boolean;
-  menus: MenuModel[];
-}
-
-export interface GroupModel {
-  id?: number;
-  groupName: string;
-  createdAt?: string;
-  projects?: {
-    projectId: number;
-    menus?: {
-      id: number;
-      permissionKeysText?: string;
-      checked?: boolean;       // optional for editing
-    }[];
-  }[];
-}
-
-interface BackendMenu {
-  menuId: number;
-  menuName: string;
-  permissionKeys: string;
-  functionPermissionKeys: string;
-  isSelected: boolean;
-}
-
-interface BackendProject {
-  projectId: number;
-  projectName: string;
-  groupProjectId: number;
-  menus: BackendMenu[];
-}
-
-interface BackendGroup {
-  id: number;
-  groupName: string;
-  createdAt: string;
-  projects: BackendProject[];
-}
-
-@Component({
-  selector: 'app-createpermission',
-  standalone: true,
-  imports: [CommonModule, FormsModule, ButtonModule, ToastModule, ConfirmDialog],
-  templateUrl: './createpermission.html',
-  styleUrls: ['./createpermission.scss'],
-  providers: [ConfirmationService]
-})
-export class CreatePermissionComponent implements OnInit {
-  apiUrl = environment.productionApiUrl;
-
-  groups: GroupModel[] = [];
-  groupsCollapsed: { [id: number]: boolean } = {};
-
-  projects: ProjectFromApi[] = [];
-  selectedProjects: ProjectEntry[] = [];
-
-  showCreateForm = false;
-  editingGroupId: number | null = null;
-  
-  groupName = '';
-  loading = false;
-
-  constructor(private http: HttpClient, private messageService: MessageService ,  private confirmationService: ConfirmationService) {}
-
-  ngOnInit(): void {
-    this.loadGroups();
-    this.loadProjects();
-  }
-
-  // ----------------- Load Groups -----------------
-  loadGroups() {
-    this.loading = true;
-    this.http.get<{ data: GroupModel[] }>(`${this.apiUrl}/api/v1/permission-groups`)
-      .subscribe({
-        next: res => {
-          console.log("this group",res)
-          this.groups = res?.data ?? [];
-          this.groups.forEach(g => {
-            if (g.id != null) this.groupsCollapsed[g.id] = true;
-          });
-          this.loading = false;
-        },
-        error: err => {
-          console.error(err);
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to load groups.' });
-          this.loading = false;
-        }
-      });
-  }
-
-  // ----------------- Load Projects -----------------
-  loadProjects() {
-    this.http.get<{ data: ProjectFromApi[] }>(`${this.apiUrl}/api/v1/permissions/projects`)
-      .subscribe({
-        next: res => {
-        
-          console.log('project list', res);
-          this.projects = res?.data ?? [];
-          this.resetSelectedProjects();
-        },
-        error: err => {
-          console.error(err);
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to load projects.' });
-        }
-      });
-  }
-
-  // ----------------- Reset Selected Projects -----------------
-  resetSelectedProjects() {
-    this.selectedProjects = this.projects.map(p => ({
-      projectId: p.project.id,
-      projectName: p.project.name,
-      checked: false,
-      collapsed: true,
-      menus: (p.menus || []).map(m => ({
-        id: m.id,
-        name: m.name,
-        checked: false,
-        permissionKeysText: ''
-      }))
-    }));
-  }
-
-  // ----------------- UI Helpers -----------------
-  toggleGroupCollapse(group: GroupModel) {
-    if (!group.id) return;
-    this.groupsCollapsed[group.id] = !this.groupsCollapsed[group.id];
-  }
-
-  toggleProject(project: ProjectEntry) {
-    if (project.checked) {
-      project.collapsed = false;
-    } else {
-      project.collapsed = true;
-      project.menus.forEach(m => m.checked = false);
-    }
-  }
-
-  toggleProjectCollapsed(project: ProjectEntry) {
-    project.collapsed = !project.collapsed;
-    console.log("project collapese",project)
-
-  }
-
-  toggleMenu(project: ProjectEntry, menu: MenuItem) {
-    if (menu.checked) {
-      project.checked = true;
-      project.collapsed = false;
-    } else {
-      if (!project.menus.some(m => m.checked)) {
-        project.checked = false;
-        project.collapsed = true;
-      }
-    }
-  }
-
-
-
-duplicateGroup(group: GroupModel) {
-  if (!group.id) return;
-
-  this.showCreateForm = true;
-  this.editingGroupId = null; // make it new
-  this.groupName = '';
-  this.resetSelectedProjects();
-  this.loading = true;
-
-  // Fetch full group details from backend
-  this.http.get<{ success: boolean, data: BackendGroup }>(`${this.apiUrl}/api/v1/permission-groups/${group.id}`)
-    .subscribe({
-      next: res => {
-        if (!res.success) return;
-        const fullGroup = res.data;
-
-        // Pre-fill group name
-        this.groupName = fullGroup.groupName ?? '';
-
-        // Pre-fill projects and menus
-        fullGroup.projects?.forEach((proj: BackendProject) => {
-          const selProj = this.selectedProjects.find(p => p.projectId === proj.projectId);
-          if (!selProj) return;
-
-          selProj.checked = true;
-          selProj.collapsed = false;
-
-          proj.menus?.forEach((menu: BackendMenu) => {
-            const selMenu = selProj.menus.find(m => m.id === menu.menuId);
-            if (!selMenu) return;
-
-            selMenu.checked = menu.isSelected ?? false;
-            selMenu.permissionKeysText = menu.permissionKeys ?? '';
-            selMenu.name = menu.menuName ?? selMenu.name;
-          });
-        });
-
-        this.loading = false;
-      },
-      error: err => {
-        console.error(err);
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to fetch group data.' });
-        this.loading = false;
-      }
-    });
-}
-
-
-
-// ----------------- Edit Group -----------------
-editGroup(group: GroupModel): void {
-  if (!group.id) return;
-
-  this.editingGroupId = group.id;
-  this.showCreateForm = true;
-  this.loading = true;
-
-  // Reset form
-  this.groupName = '';
-  this.resetSelectedProjects();
-
-  // Fetch full group details
- this.http.get<{ success: boolean, data: BackendGroup }>(`${this.apiUrl}/api/v1/permission-groups/${group.id}`)
-  .subscribe({
-    next: res => {
-      if (!res.success) return;
-      console.log("data for edit",res)
-      const fullGroup: BackendGroup = res.data;
-      this.groupName = fullGroup.groupName ?? '';
-
-      fullGroup.projects?.forEach((proj: BackendProject) => {
-        const selProj = this.selectedProjects.find(p => p.projectId === proj.projectId);
-        if (!selProj) return;
-
-        selProj.checked = true;
-        selProj.collapsed = false;
-
-        proj.menus?.forEach((menu: BackendMenu) => {
-          const selMenu = selProj.menus.find(m => m.id === menu.menuId);
-          if (!selMenu) return;
-
-          selMenu.checked = menu.isSelected ?? false;
-          selMenu.permissionKeysText = menu.permissionKeys ?? '';
-          selMenu.name = menu.menuName ?? selMenu.name;
-        });
-      });
-
-      this.loading = false;
-    },
-    error: err => {
-      console.error(err);
-      this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to load group details.' });
-      this.loading = false;
-    }
-  });
-
-}
-
-
-
-
-// Split permissionKeysText into array
-getPermissionKeysArray(menu: MenuItem): string[] {
-  if (!menu.permissionKeysText) return [];
-  return menu.permissionKeysText.split(/[,;]+/).map(k => k.trim()).filter(k => k);
-}
-
-// Update permissionKeysText when checkbox changes
-updatePermissionKeys(menu: MenuItem, key: string, checked: boolean) {
-  let keys = this.getPermissionKeysArray(menu);
-  if (checked) {
-    if (!keys.includes(key)) keys.push(key);
-  } else {
-    keys = keys.filter(k => k !== key);
-  }
-  menu.permissionKeysText = keys.join('; ');
-}
-
-  // ----------------- Create / Update Group -----------------
-  submitCreateGroup() {
-    if (!this.groupName?.trim()) {
-      this.messageService.add({ severity: 'warn', summary: 'Validation', detail: 'Group name is required.' });
-      return;
-    }
-
-
-
-    const projectsPayload = this.selectedProjects
-  .filter(p => p.checked)
-  .map(p => ({
-    projectId: p.projectId,
-    menus: p.menus
-      // .filter(m => m.checked)
-      .map(m => ({
-        menuId: m.id,
-        permissionKeysText: m.permissionKeysText.trim(), 
-        permissionKeys: m.permissionKeysText.trim(),
-        isSelected: m.checked  // <-- Add this so backend knows it's selected
-      }))
-  }));
-
-
-    if (projectsPayload.length === 0) {
-      this.messageService.add({ severity: 'warn', summary: 'Validation', detail: 'Select at least one project and menu.' });
-      return;
-    }
-
-    const payload = {
-      groupName: this.groupName.trim(),
-      projects: projectsPayload
-    };
-
-    this.loading = true;
-
-    console.log("updategroupPermission",payload)
-
-    if (this.editingGroupId) {
-      // PUT request for editing
-      this.http.put<any>(`${this.apiUrl}/api/v1/permission-groups/${this.editingGroupId}`, payload)
-        .subscribe({
-          next: () => {
-            this.messageService.add({ severity: 'success', summary: 'Updated', detail: 'Permission group updated.' });
-            this.resetFormAfterSubmit();
-            this.loadGroups();
-          },
-          error: err => {
-            console.error(err);
-            this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to update permission group.' });
-            this.loading = false;
-          }
-        });
-    } else {
-      // POST request for creating
-      console.log("payload to create ",payload)
-      this.http.post<any>(`${this.apiUrl}/api/v1/permission-groups`, payload)
-        .subscribe({
-          next: () => {
-            this.messageService.add({ severity: 'success', summary: 'Created', detail: 'Permission group created.' });
-            this.resetFormAfterSubmit();
-            this.loadGroups();
-          },
-          error: err => {
-            console.error(err);
-            this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to create permission group.' });
-            this.loading = false;
-          }
-        });
-    }
-  }
-
-  private resetFormAfterSubmit() {
-    this.groupName = '';
-    this.editingGroupId = null;
-    this.resetSelectedProjects();
-    this.showCreateForm = false;
-    this.loading = false;
-  }
-
-
-
-  deleteGroup(group: GroupModel) {
-  if (!group?.id) return;
-
-  this.confirmationService.confirm({
-    message: `Are you sure you want to delete the group "${group.groupName}"?`,
-    header: 'Confirm Deletion',
-    icon: 'pi pi-exclamation-triangle',
-    accept: () => this.deleteGroupConfirmed(group),
-    reject: () => {
-      this.messageService.add({
-        severity: 'info',
-        summary: 'Cancelled',
-        detail: 'Deletion cancelled.'
-      });
-    }
-  });
-}
-
-
-deleteGroupConfirmed(group: GroupModel) {
-  if (!group.id) return;
-
-  this.http.delete<any>(`${this.apiUrl}/api/v1/permission-groups/${group.id}`)
-    .subscribe({
-      next: () => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Deleted',
-          detail: 'Group deleted.'
-        });
-        this.loadGroups();
-      },
-      error: err => {
-        console.error(err);
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Failed to delete group.'
-        });
-      }
-    });
-}
-
-
-}
-
-
-
-
-
-
-
-

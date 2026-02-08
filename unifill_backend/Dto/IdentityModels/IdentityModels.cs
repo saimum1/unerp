@@ -14,7 +14,7 @@ namespace garmentsiq.IdentityModels
         public string? ClientDomain { get; set; }= string.Empty;
         public string? UserType { get; set; }= string.Empty; 
          public int? ZoneId { get; set; }= null;
-
+        public int? CreatedBy { get; set; }= null;
         public int? UnitId { get; set; }= null;
     } 
 
@@ -33,6 +33,8 @@ namespace garmentsiq.IdentityModels
          public int? ZoneId { get; set; }= null;
         public int? UnitId { get; set; }= null;
         public string? UserType { get; set; }= string.Empty;
+        public string? CreatedBy { get; set; }= string.Empty;
+
     }
 
     public class UserEditDto
@@ -55,6 +57,8 @@ namespace garmentsiq.IdentityModels
         public int? UnitId { get; set; }= null;
         public string? UserType { get; set; } = string.Empty;
         public string? Password { get; set; } = string.Empty;   
+        public int? CreatedBy { get; set; }= null;
+
     }
 
     public class UserImageUploadResultDto

@@ -57,6 +57,15 @@
             [(ngModel)]="selectedProjectId"
             (onChange)="onProjectChange($event)">
           </p-select>
+
+          <p-button
+            *ngIf="usertype === 'SUPER_ADMIN' "
+
+            pRipple
+            label="Refresh"
+            icon="pi pi-refresh"
+            (click)="reloadUsers()">
+          </p-button>
  </div>
     
 

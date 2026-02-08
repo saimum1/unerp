@@ -55,6 +55,7 @@ export class Approvalpage {
 
     userStore = inject(UserStore);
     public user = this.userStore?.user()?.user;
+     userType = this.user?.userType;
     showApprovalDialog = false;
     selectedRepair: any = null;
 
@@ -132,7 +133,7 @@ originalRepairInfo: any[] = [];
 
     ngOnChanges(changes: SimpleChanges): void {
         // this.loadRepairInfo();
-        console.log('approval type', this.approvalType);
+        console.log('approval type', this.approvalType,this.userType);
     }
 
     ngOnInit(): void {
@@ -146,10 +147,22 @@ originalRepairInfo: any[] = [];
 
   switch (approvalType) {
 
+    // case 'TECH_IN_CHARGE':
+    //   return this.actionOptions.filter(a =>
+        
+    //     ['APPS', 'DOWNLOAD', 'EDIT'].includes(a.value)
+    //   );
+
     case 'TECH_IN_CHARGE':
-      return this.actionOptions.filter(a =>
-        ['APPS', 'DOWNLOAD', 'EDIT'].includes(a.value)
-      );
+  return this.actionOptions.filter(option => {
+    if (option.value === 'EDIT') {
+      return this.userStore.hasFunctionPermission('sparepart_create');
+      // or 'sparepart_edit'
+    }
+
+    return ['APPS', 'DOWNLOAD'].includes(option.value);
+  });
+
 
     case 'STORE_OFFICER':
       return this.actionOptions.filter(a =>
@@ -227,12 +240,18 @@ originalRepairInfo: any[] = [];
     loadRepairInfo() {
         const userId = this.user?.id ?? 0;
         //  const zoneId = this.user?.zoneId?.toString() ?? '';
+        const params: any = {
+        approvalType: this.approvalType,
+        userId: userId.toString(),
+        compId: this.selectedcompid
+        };
 
+        if (this.user?.unitId && this.user.unitId !== 0) {
+        params.unitId = this.user.unitId;
+        }
             console.log("compiddd",this.selectedcompid)
         this.http
-            .get<any>(`${this.apiUrl}/api/v1/SpareParts/details`, {
-                params: { approvalType: this.approvalType, userId: userId.toString() ,compId: this.selectedcompid, zoneId: this.user?.zoneId ?? 0 }
-            })
+            .get<any>(`${this.apiUrl}/api/v1/SpareParts/details`,{params})
             .subscribe({
                 next: (data) => {
                     this.repairInfo = data.map((r: any) => {

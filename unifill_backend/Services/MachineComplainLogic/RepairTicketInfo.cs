@@ -93,7 +93,7 @@ LEFT JOIN userinfo usr2
     ON mc.TechResponsePunchOutId = usr2.Id
 
 WHERE mc.Status = @Status 
-   AND (@areaid IS NULL OR mc.ZoneId = @areaid)
+   AND (@areaid IS NULL OR mc.UnitId = @areaid)
 AND mc.IsActive = 1
 ORDER BY mc.CrDt DESC;
 

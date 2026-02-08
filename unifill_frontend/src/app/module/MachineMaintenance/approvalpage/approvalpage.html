@@ -47,9 +47,14 @@
                     <!-- Clear Filters -->
                     <p-button pButton icon="pi pi-trash" label="Clear Filters" severity="danger" (click)="clearFilters()"></p-button>
                 </div>
-                <!-- <div style="width: 20%;display: flex; justify-content: flex-end;"> -->
-                <p-button *ngIf="this.approvalType === 'TECH_IN_CHARGE'" pButton icon="pi pi-file-plus" label="Spare Parts" severity="info" (click)="showsparepartdialog = true"> </p-button>
-                <!-- </div> -->
+
+                @if (approvalType === 'TECH_IN_CHARGE' && userStore.hasFunctionPermission('sparepart_create') ) {
+                      <p-button 
+                       pButton icon="pi pi-file-plus" 
+                       label="Spare Parts" severity="info" 
+                       (click)="showsparepartdialog = true"> </p-button>
+                }
+              
             </div>
         </ng-template>
 
@@ -74,20 +79,38 @@
                 <th>Purchase New</th>
                 <th>Parts Priority</th>
                 <th>Root Cause</th>
-                @if (approvalType === 'STORE_OFFICER') {
-                <th pSortableColumn="isReceived">Is Received</th>
+                @if (approvalType === 'STORE_OFFICER' ) {
+                <th pSortableColumn="isReceived" >Is Received</th>
                 } @if (userStore.hasFunctionPermission(['tech_officer_approval','sprecive_status_permission','tech_in_charge_approval','product_manager_approval','technical_manager_approval','tech_in_approval','tech_dgm_approval','storeOfficerForm'])
-                && approvalType !== 'TECHNICIAN' ) {
+                && approvalType !== 'TECHNICIAN' && approvalType !== 'DASHBOARD'  ) {
                 <th>Action</th>
-                } @if (approvalType === 'TECHNICIAN' ) {
-                <th pSortableColumn="approvalStatus">Approval Status</th>
-                } @if (approvalType === 'TECHNICIAN' || approvalType === 'TECH_IN_CHARGE') {
+                } 
+          
+
+                <th pSortableColumn="approvalStatus" *ngIf="  approvalType === 'TECHNICIAN' || approvalType === 'DASHBOARD' ||
+                                 ( userType === 'ADMIN' && approvalType !== 'STORE_OFFICER')   ">Approval Status</th>
+                
+
+                @if (approvalType === 'TECHNICIAN' || approvalType === 'TECH_IN_CHARGE') {
                 <th [attr.colspan]="approvalType === 'TECH_IN_CHARGE' ? 2 : 1"></th>
-                } @if (userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER') {
+                } 
+                
+                @if (userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER') {
                 <th>Approval List</th>
                 }
             </tr>
         </ng-template>
+
+
+
+
+
+
+
+
+
+
+
 
         <ng-template #body let-repair let-i="rowIndex">
             <tr class="hover:bg-50">
@@ -121,11 +144,27 @@
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ repair.rootCause }}</td>
 
                 <!-- STORE_OFFICER Received -->
-                @if (approvalType === 'STORE_OFFICER') {
-                <td class="px-6 py-4 whitespace-nowrap text-sm" [ngClass]="repair.isReceived ? 'text-green-600' : 'text-red-600'">{{ repair.isReceived ? 'Received' : 'Not Received' }}</td>
-                } @if (repair.currentUserStatus === 'APPROVED') {
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-500">{{ repair.currentUserStatus }}</td>
-                }
+           
+                <td *ngIf="approvalType !== 'DASHBOARD' && approvalType === 'STORE_OFFICER'
+                 || (userType === 'ADMIN' && (approvalType === 'STORE_OFFICER'
+                  || approvalType === 'SP_RECEIVING_OFFICER')  )
+                   " class="px-6 py-4 whitespace-nowrap text-sm"
+                    [ngClass]="repair.isReceived ? 'text-green-600' : 'text-red-600'">
+                    {{ repair.isReceived ? 'Received' : 'Not Received' }}</td>
+               
+
+             
+                <td
+                 *ngIf="(userType === 'ADMIN' || (userType === 'SUPER_ADMIN' && repair.currentUserStatus === 'APPROVED') && approvalType !== 'DASHBOARD' )"
+                class="px-6 py-4 whitespace-nowrap text-sm " 
+                  [ngClass]="{
+                        'text-green-600 ': repair.currentUserStatus === 'APPROVED',
+                        'text-yellow-600 ': repair.currentUserStatus === 'PENDING',
+                        'text-red-600': repair.currentUserStatus === 'REJECTED',
+                        'text-gray-500 ': !repair.currentUserStatus
+                    }"
+                >{{ repair.currentUserStatus }}</td>
+                                
 
                 <!-- Action Dropdown -->
                 @if (userStore.hasFunctionPermission([ 'tech_officer_approval','sprecive_status_permission','tech_in_charge_approval', 'product_manager_approval' , 'technical_manager_approval','tech_in_approval', 'tech_dgm_approval']) && approvalType
@@ -169,15 +208,16 @@
                         </select>
                     </div>
                 </td>
-                } @if (userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && repair.isReceived === true ) {
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-500">Received</td>
+                }
+                 @if (  userStore.hasFunctionPermission('sprecive_status_permission') && approvalType === 'SP_RECEIVING_OFFICER' && repair.isReceived === true ) {
+                <td *ngIf="" class="px-6 py-4 whitespace-nowrap text-sm text-green-500">Received</td>
                 }
 
                 <!-- TECHNICIAN Approval Status -->
                 @if (approvalType === 'TECHNICIAN' || approvalType === 'DASHBOARD') {
-                <td style="padding: 12px; white-space: nowrap; font-size: 14px">
+                <td style="padding: 12px; white-space: nowrap; font-size: 14px " >
                     <span
-                        style="display: inline-block; padding: 4px 10px; border-radius: 14px; font-weight: 600; font-size: 12px"
+                        style="display:flex; padding: 4px 10px; border-radius: 14px; font-weight: 600; font-size: 12px"
                         [style.background-color]="repair.technicianApprovalUI.bg"
                         [style.color]="repair.technicianApprovalUI.color"
                         [style.opacity]="repair.technicianApprovalUI.opacity"
@@ -187,30 +227,11 @@
                 </td>
                 }
 
-                <!-- TECH_IN_CHARGE View/Download -->
-                <!-- @if (approvalType === 'TECH_IN_CHARGE' || approvalType === 'TECHNICIAN') {
-                <td>
-                    <div class="flex">
-                        @if (approvalType === 'TECH_IN_CHARGE' || approvalType === 'TECHNICIAN') {
-                        <i class="pi pi-eye cursor-pointer text-blue-600 hover:text-blue-800" (click)="openApprovalDetails(repair)"></i>
-                        } @if (approvalType === 'TECH_IN_CHARGE' ) {
-                        <i class="pi pi-download cursor-pointer text-green-600 hover:text-green-800 ml-2" title="Download Report" (click)="openReport(repair)"></i>
-                        }
-                    </div>
-                </td>
-                } -->
-
-                <!-- STORE_OFFICER Form View -->
-                <!-- @if (userStore.hasFunctionPermission('storeOfficerForm') && approvalType === 'STORE_OFFICER') {
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
-                    <i class="pi pi-eye cursor-pointer text-blue-600 hover:text-blue-800" (click)="openStoreForm(repair)"></i>
-                </td>
-                } -->
-
-                <!-- TECHNICAL_OFFICER Approval List -->
             
 
-                <td class="px-6 py-4 whitespace-nowrap text-sm w-[9%]" *ngIf=" approvalType === 'TECH_IN_CHARGE' || approvalType === 'STORE_OFFICER' ">
+         
+                <td class="px-6 py-4 whitespace-nowrap text-sm w-[9%]" 
+                *ngIf=" approvalType === 'TECH_IN_CHARGE' || (approvalType === 'STORE_OFFICER' && userType !== 'ADMIN')  ">
                         <div class="field">
                           <select
                             class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md shadow-sm
@@ -228,15 +249,8 @@
                         </div>
                       </td>
 
-
-                
-                 <!-- @if ( approvalType === 'TECH_IN_CHARGE') {
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
-                    <i class="pi pi-pencil cursor-pointer text-blue-600 hover:text-blue-800" (click)="openSpareParts(repair)"></i>
-                </td>
-                } -->
-
-
+       
+              
 
                      <!-- TECHNICAL_OFFICER Approval List -->
           @if (userStore.hasFunctionPermission('approvalchecklist') && approvalType === 'TECHNICAL_OFFICER') {

@@ -11,6 +11,8 @@ import { Csloader } from '@/elements/cloader/csloader/csloader';
 import { environment } from 'src/environments/environment';
 import { createrole } from "../createrole/createrole";
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+import { Select } from "primeng/select";
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
@@ -24,9 +26,11 @@ import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
     ButtonModule,
     ConfirmDialogModule,
     ToastModule,
-    createrole
+    createrole,
+    Select,
+    FormsModule
 ],
-  providers: [ConfirmationService, MessageService],
+  providers: [ConfirmationService, MessageService , FormsModule],
   templateUrl: './userrolelist.html',
   styleUrls: ['./userrolelist.scss']
 })
@@ -38,6 +42,11 @@ export class Userrolelist implements OnInit {
   selectedRole: any = null;
   showLoader = false;
   showRolePopup = false;
+  selectedoptions: any = null;
+
+
+  selectedProjectFilter: number | null = null;
+projectFilterOptions: { label: string; value: number | null }[] = [];
 
   constructor(
     private http: HttpClient,
@@ -60,7 +69,7 @@ export class Userrolelist implements OnInit {
           // this.roles = res?.data || [];
           // this.showLoader = false;
 
-           const isSuperAdmin = usertype === 'SuperAdmin';
+           const isSuperAdmin = usertype === 'SUPER_ADMIN';
       const allowedIds = allowedProjectIds || [];
 
       let roles = res?.data ?? [];
@@ -76,6 +85,17 @@ export class Userrolelist implements OnInit {
       }
 
       this.roles = roles;
+     const projectMap = new Map<number, string>();
+      roles.forEach((role: any) => {
+        role.projects?.forEach((p: any) => projectMap.set(p.projectId, p.projectName));
+      });
+
+            this.projectFilterOptions = [
+        { label: 'All Projects', value: null },
+        ...Array.from(projectMap.entries()).map(([id, name]) => ({ label: name, value: id }))
+      ];
+
+            this.selectedProjectFilter = null;
       this.showLoader = false;
         },
         error: (err) => {
@@ -86,18 +106,47 @@ export class Userrolelist implements OnInit {
       });
   }
 
-  onAction(event: any, role: any) {
-    const action = (event.target as HTMLSelectElement).value;
-    (event.target as HTMLSelectElement).value = '';
 
-    if (action === 'edit') {
-      this.editRole(role);
-    } else if (action === 'delete') {
-      this.confirmDelete(role);
-    }
+
+
+
+  applyProjectFilter() {
+  if (!this.selectedProjectFilter) {
+    this.roles = [...this.roles]; // show all
+    this.loadRoles(); // Or keep original list if you store it
+    return;
   }
 
+  // Filter roles by projectId
+  this.roles = this.roles
+    .map(role => ({
+      ...role,
+      projects: role.projects?.filter((p : any) => p.projectId === this.selectedProjectFilter)
+    }))
+    .filter(role => (role.projects?.length ?? 0) > 0);
+}
+
+
+
+onAction(action: string, role: any) {
+  if (!action) return; // do nothing if user selects placeholder
+
+  if (action === 'edit') {
+    this.editRole(role);
+  } else if (action === 'delete') {
+    this.confirmDelete(role);
+  }
+
+  setTimeout(() => {
+    this.selectedoptions = null; // reset dropdown after action
+   }, 300);
+
+
+}
+
+
   editRole(role: any) {
+    console.log("role popup",role)
     this.selectedRole = role;
     this.showRolePopup = true;
     this.messageService.add({ severity: 'info', summary: 'Edit', detail: `Editing role "${role.roleName}"` });
@@ -133,6 +182,10 @@ export class Userrolelist implements OnInit {
     console.log("rol section")
       this.selectedRole = null;
     this.reloadRoles();
+
+
+
+
   }
 
   reloadRoles() {

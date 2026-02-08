@@ -235,6 +235,7 @@ selectedProjectId: number | null = null;
   }
 
   reloadUsers() {
+    this.selectedProjectId = null;
     this.loadUsers();
   }
 

@@ -871,7 +871,7 @@ namespace garmentsiq.Services
                             Left join Unit ut on ut.UnitId = mc.UnitId
 
                             WHERE r.IsActive = 1
-                             AND (@zoneId IS NULL OR mc.ZoneId = @zoneId)
+                             AND (@unitId IS NULL OR mc.UnitId = @unitId)
 
                                     ");
 
@@ -959,7 +959,7 @@ namespace garmentsiq.Services
 
 
                 repairSql.Append(" ORDER BY ReqDate DESC;");
-                parameters.Add("@zoneId", dto.ZoneId);
+                parameters.Add("@unitId", dto.UnitId);
                 // =========================
                 // 5. Execute query
                 // =========================

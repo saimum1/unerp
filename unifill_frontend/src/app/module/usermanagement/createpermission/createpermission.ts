@@ -12,6 +12,9 @@ import { environment } from 'src/environments/environment';
 import { ConfirmDialog } from "primeng/confirmdialog";
 import { Csloader } from "@/elements/cloader/csloader/csloader";
 import { UserStore } from '@/pages/auth/AuthGurd/userinfo/user.service';
+import { TableModule } from "primeng/table";
+import { Select } from "primeng/select";
+import { Dialog } from "primeng/dialog";
 
 // --- INTERFACES ---
 
@@ -63,6 +66,7 @@ export interface GroupModel {
   createdAt?: string;
   projects?: {
     projectId: number;
+    projectName: string;
     menus?: {
       id: number;
       permissionKeysText?: string;
@@ -96,7 +100,7 @@ interface BackendGroup {
 @Component({
   selector: 'app-createpermission',
   standalone: true,
-  imports: [CommonModule, FormsModule, ButtonModule, ToastModule, ConfirmDialog, Csloader],
+  imports: [CommonModule, FormsModule, ButtonModule, ToastModule, ConfirmDialog, Csloader, TableModule, Select, Dialog],
   templateUrl: './createpermission.html',
   styleUrls: ['./createpermission.scss'],
   providers: [ConfirmationService]
@@ -118,6 +122,15 @@ export class CreatePermissionComponent implements OnInit {
   groupName = '';
   loading = false;
 
+
+
+  filteredGroups: GroupModel[] = [];
+selectedProjectFilter: number | null = null;
+
+projectFilterOptions: { label: string; value: number | null }[] = [];
+
+
+
   constructor(private http: HttpClient, private messageService: MessageService ,  private confirmationService: ConfirmationService) {}
 
   ngOnInit(): void {
@@ -125,39 +138,99 @@ export class CreatePermissionComponent implements OnInit {
     this.loadProjects();
   }
 
+
+
   // ----------------- Load Groups -----------------
-  loadGroups() {
-    this.loading = true;
-    this.http.get<{ data: GroupModel[] }>(`${this.apiUrl}/api/v1/permission-groups`)
-      .subscribe({
-        next: res => {
-             let groups = res?.data ?? [];
-          console.log("this group",res?.data,this.usertype,this.allowedProjectIds)
-        
-          if (this.usertype !== 'SUPER_ADMIN') {
-          const allowedIds = this.allowedProjectIds || [];
+loadGroups() {
+  this.loading = true;
+  this.http.get<{ data: GroupModel[] }>(`${this.apiUrl}/api/v1/permission-groups`)
+    .subscribe({
+      next: res => {
+        let groups: GroupModel[] = res?.data ?? [];
 
-                   groups.forEach(group => {
-            group.projects = (group.projects ?? []).filter(p => allowedIds.includes(p.projectId));
-          });
+        // if (this.usertype !== 'SUPER_ADMIN') {
+        //   const allowedIds = this.allowedProjectIds || [];
+        //   console.log("allowed",allowedIds)
 
-          // Remove groups with no allowed projects
-          groups = groups.filter(group => (group.projects ?? []).length > 0);
-        }
-          // this.groups = res?.data ?? [];
-              this.groups = groups;
-          this.groups.forEach(g => {
-            if (g.id != null) this.groupsCollapsed[g.id] = true;
-          });
-          this.loading = false;
-        },
-        error: err => {
-          console.error(err);
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to load groups.' });
-          this.loading = false;
-        }
-      });
+
+        //       groups.forEach(group => {
+        //       group.projects = (group.projects ?? []).filter(p => allowedIds.map(Number).includes(Number(p.projectId)));
+        //       console.log(`Group ${group.groupName} filtered projects:`, group.projects);
+        //     });
+
+        //         // Keep only groups that have at least one allowed project
+        //   groups = groups.filter(group => (group.projects?.length ?? 0) > 0);
+
+        //   console.log("Filtered groups for normal user:", groups);
+        // }
+
+        this.groups = groups;
+
+        // Initialize collapse states
+        this.groups.forEach(g => {
+          if (g.id != null) this.groupsCollapsed[g.id] = true;
+        });
+
+        // For table rendering
+        this.filteredGroups = [...this.groups];
+
+        // Prepare dropdown for filter
+        this.prepareProjectFilterOptions();
+
+        this.loading = false;
+      },
+      error: err => {
+        console.error(err);
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to load groups.' });
+        this.loading = false;
+      }
+    });
+}
+
+
+
+
+
+prepareProjectFilterOptions() {
+  const projectMap = new Map<number, string>();
+
+  // Map projectId → projectName, only from available projects
+  this.groups.forEach(group => {
+    group.projects?.forEach(p => {
+      if (!projectMap.has(p.projectId)) {
+        projectMap.set(p.projectId, p.projectName);
+      }
+    });
+  });
+
+  console.log("[rojects]",projectMap)
+
+  // Build dropdown options
+  this.projectFilterOptions = [
+    { label: 'All Projects', value: null },
+    ...Array.from(projectMap.entries()).map(([id, name]) => ({
+      label: name,  // show actual project name
+      value: id
+    }))
+  ];
+}
+
+applyProjectFilter() {
+  if (!this.selectedProjectFilter) {
+    this.filteredGroups = [...this.groups];
+    return;
   }
+
+  this.filteredGroups = this.groups
+    .map(group => ({
+      ...group,
+      projects: group.projects?.filter(
+        p => p.projectId === this.selectedProjectFilter
+      )
+    }))
+    .filter(group => (group.projects?.length ?? 0) > 0);
+}
+
 
   // ----------------- Load Projects -----------------
   loadProjects() {
@@ -185,6 +258,15 @@ export class CreatePermissionComponent implements OnInit {
         }
       });
   }
+
+
+
+  openCreateDialog() {
+  this.showCreateForm = true;
+  this.editingGroupId = null;
+  this.groupName = '';
+  this.resetSelectedProjects();
+}
 
   // ----------------- Reset Selected Projects -----------------
   resetSelectedProjects() {

@@ -22,6 +22,7 @@ export interface GlobalUserInfo {
     guid?: string
     zoneId?: number;
     unitId?: number;
+    phone?: string;
   };
   token: string;
   userContext?: {

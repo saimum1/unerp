@@ -145,9 +145,9 @@ public async Task<(bool Success, string Message)> RegisterUserAsync(UserRegister
         // 4️⃣ Insert the user
         string sql = @"
             INSERT INTO userinfo
-            (UserCode, Email, PasswordHash, FullName,PhotoUrl, Phone, PermissionGroupId, IsActive, CreatedAt, RoleId , ZoneId, UnitId ,UserType)
+            (UserCode, Email, PasswordHash, FullName,PhotoUrl, Phone, PermissionGroupId, IsActive, CreatedAt, RoleId , ZoneId, UnitId ,UserType,CreatedBy)
             VALUES
-            (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @Phone, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType);";
+            (@UserCode, @Email, @PasswordHash, @FullName, @PhotoUrl, @Phone, @PermissionGroupId, 1, GETDATE() ,@RoleId, @ZoneId, @UnitId,@UserType,@CreatedBy);";
 
         var result = await _dapper.ExecuteAsync(sql, 
             Data.DatabaseConnectionName.Maintenance,
@@ -163,7 +163,8 @@ public async Task<(bool Success, string Message)> RegisterUserAsync(UserRegister
                 dto.RoleId,
                 dto.ZoneId,
                 dto.UnitId,
-                dto.UserType
+                dto.UserType,
+                dto.CreatedBy
             });
 
         if (result > 0)
@@ -537,7 +538,8 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 RoleId = @RoleId,
                 ZoneId = @ZoneId,
                 UnitId = @UnitId,
-                UserType = @UserType
+                UserType = @UserType,
+                UpdatedBy = @UpdatedBy
             WHERE Id = @Id";
 
         var rowsAffected = await _dapper.ExecuteAsync(
@@ -557,7 +559,8 @@ public async Task<(bool Success, string Message)> UpdateUserAsync(UserEditDto dt
                 dto.ZoneId,
                 dto.UnitId,
                 dto.UserType,
-                dto.SignatureUrl
+                dto.SignatureUrl,
+                UpdatedBy = dto.CreatedBy
                
             });
 
