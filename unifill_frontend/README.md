@@ -60,5 +60,8 @@ For more information on using the Angular CLI, including detailed command refere
 
 
 
-to build file
- ng build --configuration production --base-href /MMA/ --deploy-url /MMA/
+to build client file
+    ng build --configuration production --base-href /unifillerp/ --deploy-url /unifillerp/
+
+to build server file
+    dotnet publish garmentsiq.csproj -c Release -o ./publish
